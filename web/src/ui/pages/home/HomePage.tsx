@@ -36,8 +36,10 @@ const HomePage = () => {
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* A see-through blue layer over the photo, so the white text stays easy to read. */}
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/55 to-primary/85" />
+        {/* A light dark layer: the photo stays clear, only the top and bottom edges are darker. */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/45" />
+        {/* A soft shadow only behind the words in the middle, so they stay easy to read. */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(10,18,45,0.55),transparent_62%)]" />
 
         <div className="container mx-auto px-4 text-center relative z-10 py-20">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
@@ -50,10 +52,13 @@ const HomePage = () => {
 
             <motion.h1
               variants={fadeInUp}
-              className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg"
+              className="text-white mb-6 leading-none [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]"
             >
-              {t("welcome")}{" "}
-              <span className="text-accent relative">
+              {/* A small, thin line first, then the name in large letters. */}
+              <span className="block font-display italic font-normal text-2xl sm:text-3xl md:text-4xl text-white/95 mb-2">
+                {t("welcome")}
+              </span>
+              <span className="text-accent relative inline-block font-display font-semibold text-6xl sm:text-7xl md:text-8xl tracking-tight">
                 senbet
                 <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
                   <path d="M2 8C50 2 150 2 198 8" stroke="hsl(52, 94%, 54%)" strokeWidth="3" strokeLinecap="round" />
@@ -63,7 +68,7 @@ const HomePage = () => {
 
             <motion.p
               variants={fadeInUp}
-              className="text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto text-white/90 mb-10 leading-relaxed drop-shadow"
+              className="text-base sm:text-lg md:text-xl max-w-xl mx-auto text-white mb-10 leading-relaxed [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]"
             >
               {t("fellowship_desc")}
             </motion.p>

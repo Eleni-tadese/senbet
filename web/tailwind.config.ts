@@ -43,6 +43,8 @@ export default {
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        // The elegant letters used for big headlines.
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
       },
       boxShadow: {
         soft: "0 2px 8px -2px hsl(var(--primary) / 0.08)",
