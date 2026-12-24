@@ -327,7 +327,7 @@ function RoomCodeTool({ session }: { session: AttendanceSession }) {
 
   return (
     <Card className="text-center">
-      <p className="text-sm text-muted-foreground">{t("att_code_hint", "Show this on a screen. Students open Finot > Check in and scan it or type the code.")}</p>
+      <p className="text-sm text-muted-foreground">{t("att_code_hint", "Show this on a screen. Students open Senbet > Check in and scan it or type the code.")}</p>
       {code ? (
         <>
           <div className="mx-auto my-4 w-fit rounded-xl bg-white p-4">
@@ -391,7 +391,7 @@ function HelpersTool({ session, onChange }: { session: AttendanceSession; onChan
 
   return (
     <Card>
-      <p className="mb-3 text-sm text-muted-foreground">{t("att_helpers_hint", "Helpers may scan badges for this session from their own phone (Finot > Check in > Scan for the organizer). Tick them.")}</p>
+      <p className="mb-3 text-sm text-muted-foreground">{t("att_helpers_hint", "Helpers may scan badges for this session from their own phone (Senbet > Check in > Scan for the organizer). Tick them.")}</p>
       {session.helpers.length > 0 && (
         <p className="mb-3 text-sm text-foreground">{t("att_helpers_now", "Helpers now:")} {session.helpers.map((h) => h.name).join(", ")}</p>
       )}

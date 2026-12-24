@@ -4,16 +4,14 @@ import PhotoFrame from "../ui/PhotoFrame";
 
 const photos = [
 // ... (rest of the file stays same)
-  { src: "/images/service-groups/group1.jpg", alt: "Fellowship group 1" },
-  { src: "/images/service-groups/group2.jpg", alt: "Fellowship group 2" },
-  { src: "/images/service-groups/group3.jpg", alt: "Fellowship group 3" },
-  { src: "/images/service-groups/group4.jpg", alt: "Fellowship group 4" },
-  { src: "/images/service-groups/group5.jpg", alt: "Fellowship group 5" },
-  { src: "/images/service-groups/t1.jpg", alt: "Fellowship activity" },
-  { src: "/images/service-groups/t2.jpg", alt: "Fellowship activity" },
-  { src: "/images/service-groups/m1.jpg", alt: "Ministry work" },
-  { src: "/images/service-groups/m2.jpg", alt: "Ministry work" },
-  { src: "/images/service-groups/l1.jpg", alt: "Liturgy" },
+  { src: "/images/photos/photo1.jpg", alt: "Sunday school photo 1" },
+  { src: "/images/photos/photo2.jpg", alt: "Sunday school photo 2" },
+  { src: "/images/photos/photo3.jpg", alt: "Sunday school photo 3" },
+  { src: "/images/photos/photo4.jpg", alt: "Sunday school photo 4" },
+  { src: "/images/photos/photo5.jpg", alt: "Sunday school photo 5" },
+  { src: "/images/photos/photo6.jpg", alt: "Sunday school photo 6" },
+  { src: "/images/photos/photo7.jpg", alt: "Sunday school photo 7" },
+  { src: "/images/photos/photo8.jpg", alt: "Sunday school photo 8" },
 ];
 
 // Duplicate for seamless loop
@@ -27,7 +25,7 @@ const PhotoCarousel = () => {
         <div className="text-center">
           <span className="text-accent font-semibold text-sm uppercase tracking-wider">{t("our_students")}</span>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-2">
-            {t("finot_community_prefix")} <span className="text-primary">{t("finot_community_suffix")}</span>
+            {t("senbet_community_prefix")} <span className="text-primary">{t("senbet_community_suffix")}</span>
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
             {t("community_moments")}

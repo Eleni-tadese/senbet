@@ -9,7 +9,7 @@ import { FiDownload, FiPrinter, FiShield } from "react-icons/fi";
 import { Card, SectionHeader } from "../../../components/ui/Card";
 import { attendanceApi } from "../api";
 
-const STORAGE_KEY = "finot.attendance.badge";
+const STORAGE_KEY = "senbet.attendance.badge";
 
 export default function MyBadgePage() {
   const { t } = useTranslation();
@@ -43,7 +43,7 @@ export default function MyBadgePage() {
     if (!canvas || !badge) return;
     const a = document.createElement("a");
     a.href = canvas.toDataURL("image/png");
-    a.download = `finot-badge-${badge.name.replace(/\s+/g, "-").toLowerCase()}.png`;
+    a.download = `senbet-badge-${badge.name.replace(/\s+/g, "-").toLowerCase()}.png`;
     a.click();
   };
 

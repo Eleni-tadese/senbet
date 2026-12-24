@@ -14,7 +14,7 @@ const GetAccountPage = () => {
   return (
     <div className="flex min-h-full items-center justify-center bg-background px-4 py-6">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card w-full max-w-lg">
-        <h1 className="mb-1 text-center text-2xl font-bold text-foreground">{t("ga_title", "Get your finot account")}</h1>
+        <h1 className="mb-1 text-center text-2xl font-bold text-foreground">{t("ga_title", "Get your senbet account")}</h1>
         <p className="mb-5 text-center text-sm text-muted-foreground">{t("ga_sub", "Accounts are given by the organization. You do not create one yourself.")}</p>
         <ol className="mb-5 space-y-3">
           {steps.map((text, i) => (

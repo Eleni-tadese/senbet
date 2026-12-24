@@ -35,7 +35,7 @@ export const Avatar = ({
 
   const handleError = (e: SyntheticEvent<HTMLImageElement>) => {
     setImageError(true);
-    e.currentTarget.src = "/images/default-avatar.jpg";
+    e.currentTarget.src = "/images/default-avatar.svg";
   };
 
   const initials = fallback || getInitials(alt);

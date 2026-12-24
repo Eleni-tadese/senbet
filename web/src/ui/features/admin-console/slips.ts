@@ -17,7 +17,7 @@ export function slipsHtml(list: Credential[], graceDays: number, loginUrl: strin
   const until = new Date(Date.now() + graceDays * 86400000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const slip = (c: Credential) => `
     <div class="slip">
-      <div class="top"><span class="logo">F</span><b>Finot</b><span class="small">Gibi Gubae fellowship</span></div>
+      <div class="top"><span class="logo">S</span><b>Senbet</b><span class="small">Senbet Timhirt Bet</span></div>
       <div class="name">${esc(c.name || "Slip no. " + (c.row || ""))}</div>
       <table>
         <tr><td>Website</td><td>${esc(loginUrl)}</td></tr>
@@ -26,7 +26,7 @@ export function slipsHtml(list: Credential[], graceDays: number, loginUrl: strin
       </table>
       <div class="note">Keep this slip. It works until <b>${esc(until)}</b>. Before then, sign in, write your name, complete your profile, and add your own real email and a new password.</div>
     </div>`;
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Finot login slips</title><style>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Senbet login slips</title><style>
     @page { size: A4; margin: 8mm; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "Segoe UI", Arial, "Noto Sans Ethiopic", sans-serif; color: #111827; }

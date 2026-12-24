@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import PhotoFrame from "../../components/ui/PhotoFrame";
 
 const aboutImages = [
-  { src: "/images/gibi1.jpg", alt: "Community 1" },
-  { src: "/images/gibi2.jpg", alt: "Community 2" },
-  { src: "/images/gibi3.jpg", alt: "Community 3" },
-  { src: "/images/gibi4.jpg", alt: "Community 4" },
+  { src: "/images/photos/photo1.jpg", alt: "Community 1" },
+  { src: "/images/photos/photo2.jpg", alt: "Community 2" },
+  { src: "/images/photos/photo3.jpg", alt: "Community 3" },
+  { src: "/images/photos/photo4.jpg", alt: "Community 4" },
 ];
 
 const variants = {

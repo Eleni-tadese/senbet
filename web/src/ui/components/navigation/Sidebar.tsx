@@ -75,8 +75,8 @@ const Sidebar = ({ notifCount = 0, onLogout }: SidebarProps) => {
       >
         {!collapsed && (
           <div className="flex items-center space-x-2">
-            <img src="/images/logo.png" alt="finot" className="h-8 w-8" />
-            <span className="text-lg font-bold text-white">finot</span>
+            <img src="/images/logo.svg" alt="senbet" className="h-8 w-8" />
+            <span className="text-lg font-bold text-white">senbet</span>
           </div>
         )}
         <button

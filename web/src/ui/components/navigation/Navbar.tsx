@@ -39,8 +39,8 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
           <div className="flex items-center space-x-6">
             <Link to="/" className="flex items-center space-x-2 group">
               <img
-                src="/images/logo.png"
-                alt="finot"
+                src="/images/logo.svg"
+                alt="senbet"
                 className="h-9 w-9"
               />
               <span
@@ -48,7 +48,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
                   scrolled ? "text-primary" : "text-white"
                 } group-hover:text-accent`}
               >
-                finot
+                senbet
               </span>
             </Link>
 

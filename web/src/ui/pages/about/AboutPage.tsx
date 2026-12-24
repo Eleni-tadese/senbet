@@ -41,11 +41,11 @@ export default function AboutPage() {
   const serviceGroups = overview?.groups ?? [];
 
   const galleryImages = [
-    "/images/gibi1.jpg",
-    "/images/gibi2.jpg",
-    "/images/gibi3.jpg",
-    "/images/gibi4.jpg",
-    "/images/gibi5.jpg",
+    "/images/photos/photo1.jpg",
+    "/images/photos/photo2.jpg",
+    "/images/photos/photo3.jpg",
+    "/images/photos/photo4.jpg",
+    "/images/photos/photo5.jpg",
   ];
   return (
     <div className="min-h-screen bg-background">
@@ -62,7 +62,7 @@ export default function AboutPage() {
               {t("our_story_desc")}
             </motion.span>
             <motion.h1 variants={fadeInUp} className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-              {t("about")} <span className="text-accent">{t("astu_gibi_gubae")}</span>
+              {t("about")} <span className="text-accent">{t("school_name")}</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-white/80 max-w-2xl mx-auto">
               {t("fellowship_desc")}
@@ -123,9 +123,9 @@ export default function AboutPage() {
             <div className="grid lg:grid-cols-2 gap-10 items-start">
               {/* Images */}
               <motion.div variants={fadeInUp} className="grid grid-cols-2 gap-4">
-                {["/images/gibi1.jpg", "/images/gibi2.jpg", "/images/gibi3.jpg", "/images/gibi4.jpg"].map((src, i) => (
+                {["/images/photos/photo1.jpg", "/images/photos/photo2.jpg", "/images/photos/photo3.jpg", "/images/photos/photo4.jpg"].map((src, i) => (
                   <motion.div key={src} whileHover={{ scale: 1.03 }} className={`${i === 1 ? 'mt-6' : i === 2 ? '-mt-4' : ''}`}>
-                    <PhotoFrame src={src} alt={`Gibi Gubae fellowship ${i + 1}`} zoom className="h-48 w-full rounded-2xl shadow-card sm:h-56" />
+                    <PhotoFrame src={src} alt={`Sunday school photo ${i + 1}`} zoom className="h-48 w-full rounded-2xl shadow-card sm:h-56" />
                   </motion.div>
                 ))}
               </motion.div>
@@ -227,7 +227,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* About Finot Platform */}
+      {/* About Senbet Platform */}
       <section className="py-16 bg-muted">
         <div className="container mx-auto px-4">
           <motion.div
@@ -241,7 +241,7 @@ export default function AboutPage() {
               <SparklesIcon className="h-4 w-4 mr-1.5 text-accent" />
               {t("the_platform")}
             </div>
-            <h3 className="text-2xl font-bold text-foreground mb-4">{t("about")} finot</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-4">{t("about")} senbet</h3>
             <p className="text-muted-foreground leading-relaxed mb-4">
               {t("platform_desc")}
             </p>

@@ -13,12 +13,12 @@ import {
 import ImageSlideshow from "../../components/ui/ImageSlideshow";
 import { api } from "../../lib/api";
 
-const HERO_IMAGES = [1, 2, 3, 4, 5].map((n) => `/images/gibi${n}.jpg`);
+const HERO_IMAGES = [1, 2, 3, 4, 5].map((n) => `/images/photos/photo${n}.jpg`);
 const STEP_IMAGES = [
-  "/images/service-groups/group1.jpg",
-  "/images/service-groups/group2.jpg",
-  "/images/service-groups/group3.jpg",
-  "/images/service-groups/group4.jpg",
+  "/images/photos/photo5.jpg",
+  "/images/photos/photo6.jpg",
+  "/images/photos/photo7.jpg",
+  "/images/photos/photo8.jpg",
 ];
 
 const AnonymousIntro = () => {

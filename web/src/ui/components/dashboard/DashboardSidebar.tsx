@@ -28,7 +28,7 @@ type DashboardSidebarProps = {
   lockCollapsed?: boolean;
 };
 
-const OPEN_KEY = "finot_sidebar_student_pages_open";
+const OPEN_KEY = "senbet_sidebar_student_pages_open";
 
 const readOpen = () => {
   try { return localStorage.getItem(OPEN_KEY) === "1"; } catch { return false; }
@@ -171,11 +171,11 @@ const DashboardSidebar = ({
       >
         {!collapsed && (
           <div className="flex items-center space-x-2">
-            <img src="/images/logo.png" alt="finot" className="h-8 w-8" />
-            <span className="text-base font-semibold text-white">Finot</span>
+            <img src="/images/logo.svg" alt="senbet" className="h-8 w-8" />
+            <span className="text-base font-semibold text-white">Senbet</span>
           </div>
         )}
-        {lockCollapsed && <img src="/images/logo.png" alt="finot" className="h-8 w-8" />}
+        {lockCollapsed && <img src="/images/logo.svg" alt="senbet" className="h-8 w-8" />}
         <button
           onClick={onToggle}
           hidden={lockCollapsed}

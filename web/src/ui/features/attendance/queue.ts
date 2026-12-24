@@ -7,7 +7,7 @@ export interface QueuedScan {
   scanned_at: string; // ISO time on the phone
 }
 
-const key = (sessionId: number) => `finot.attendance.queue.${sessionId}`;
+const key = (sessionId: number) => `senbet.attendance.queue.${sessionId}`;
 
 export function readQueue(sessionId: number): QueuedScan[] {
   try {

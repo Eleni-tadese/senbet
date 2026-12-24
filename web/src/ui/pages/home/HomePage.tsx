@@ -47,7 +47,7 @@ const HomePage = () => {
             >
               {t("welcome")}{" "}
               <span className="text-accent relative">
-                finot
+                senbet
                 <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
                   <path d="M2 8C50 2 150 2 198 8" stroke="hsl(52, 94%, 54%)" strokeWidth="3" strokeLinecap="round" />
                 </svg>
@@ -115,7 +115,7 @@ const HomePage = () => {
           >
             <span className="text-accent font-semibold text-sm uppercase tracking-wider">{t("our_story")}</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mt-2 mb-4">
-              {t("about")} <span className="text-primary">{t("astu_gibi_gubae")}</span>
+              {t("about")} <span className="text-primary">{t("school_name")}</span>
             </h2>
             <div className="w-16 h-1 bg-accent mx-auto rounded-full" />
           </motion.div>

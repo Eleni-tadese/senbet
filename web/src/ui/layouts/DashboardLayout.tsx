@@ -64,7 +64,7 @@ const DashboardLayout = () => {
     return (
       <div className="min-h-screen bg-background">
         <div className="flex items-center justify-between bg-primary px-4 py-3 text-white">
-          <span className="font-semibold">Finot</span>
+          <span className="font-semibold">Senbet</span>
           <button onClick={handleLogout} className="rounded-lg px-3 py-1.5 text-sm hover:bg-white/10">{t("logout")}</button>
         </div>
         <div className="p-4 md:p-8"><YearChoiceStep /></div>
@@ -78,7 +78,7 @@ const DashboardLayout = () => {
     return (
       <div className="min-h-screen bg-background">
         <div className="flex items-center justify-between bg-primary px-4 py-3 text-white">
-          <span className="font-semibold">Finot</span>
+          <span className="font-semibold">Senbet</span>
           <button onClick={handleLogout} className="rounded-lg px-3 py-1.5 text-sm hover:bg-white/10">{t("logout")}</button>
         </div>
         <div className="p-4 md:p-8"><Outlet /></div>

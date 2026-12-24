@@ -15,7 +15,7 @@ const fadeIn = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
-const HERO_IMAGES = [1, 2, 3, 4, 5].map((n) => `/images/gibi${n}.jpg`);
+const HERO_IMAGES = [1, 2, 3, 4, 5].map((n) => `/images/photos/photo${n}.jpg`);
 const QUICK_AMOUNTS = [100, 250, 500, 1000];
 
 const DonationOutside = () => {
@@ -92,7 +92,7 @@ const DonationOutside = () => {
         <ImageSlideshow images={HERO_IMAGES} overlay>
           <div className="flex h-full flex-col justify-end p-10 pb-14 text-white">
             <motion.h1 initial="hidden" animate="visible" variants={fadeIn} className="text-4xl font-bold leading-tight">
-              {t("support_gibigubae", "Support our Gibi Gubae")}
+              {t("support_school", "Support our Sunday school")}
             </motion.h1>
             <p className="mt-3 max-w-md text-white/85">{t("donation_intro_desc")}</p>
             <ul className="mt-8 space-y-5">
@@ -116,7 +116,7 @@ const DonationOutside = () => {
       <section className="flex items-center justify-center bg-background px-4 py-6 sm:px-8">
         <motion.div initial="hidden" animate="visible" variants={fadeIn} className="w-full max-w-md">
           <div className="mb-4 lg:hidden">
-            <h1 className="text-2xl font-bold text-primary">{t("support_gibigubae", "Support our Gibi Gubae")}</h1>
+            <h1 className="text-2xl font-bold text-primary">{t("support_school", "Support our Sunday school")}</h1>
             <p className="mt-1 text-sm text-muted-foreground">{t("donation_intro_desc")}</p>
           </div>
           <div className="mb-4 flex items-center gap-3">

@@ -53,7 +53,7 @@ const YearChoiceStep = () => {
   return (
     <form onSubmit={submit} className="card mx-auto w-full max-w-lg space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">{t("yc_title", "Welcome to Finot")}</h1>
+        <h1 className="text-2xl font-bold text-foreground">{t("yc_title", "Welcome to Senbet")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {t("yc_intro", "First choose your year of study and your department. You can choose them only once; after that only the Super Admin can change them.")}
         </p>

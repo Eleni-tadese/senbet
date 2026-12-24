@@ -109,7 +109,7 @@ const StudentDashboard = () => {
   const department = profile.department || "";
   const batch = profile.batch || "";
   const assignedGroup = profile.assignedGroup || t("not_assigned");
-  const profileImage = profile.profile_image || "/images/default-avatar.jpg";
+  const profileImage = profile.profile_image || "/images/default-avatar.svg";
 
   return (
     <div className="flex min-h-screen bg-background">

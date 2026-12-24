@@ -44,7 +44,7 @@ const StudentDashboard = () => {
   const department = profile.department || "";
   const batch = profile.batch || "";
   const assignedGroup = profile.assignedGroup || t("not_assigned");
-  const profileImage = profile.profile_image || "/images/default-avatar.jpg";
+  const profileImage = profile.profile_image || "/images/default-avatar.svg";
 
   return (
     <div className="flex min-h-screen ">
@@ -70,7 +70,7 @@ const StudentDashboard = () => {
                 src={profileImage}
                 alt={fullName}
                 className="w-24 h-24 rounded-full object-cover border-4 border-yellow-400"
-                onError={(e) => (e.target.src = "/images/default-avatar.jpg")}
+                onError={(e) => (e.target.src = "/images/default-avatar.svg")}
               />
               <div>
                 <h1 className="text-3xl font-bold text-yellow-400">

@@ -14,7 +14,7 @@ interface Props {
 let counter = 0;
 
 export default function QrScanner({ onDecoded, onError, paused = false, className = "" }: Props) {
-  const idRef = useRef(`finot-qr-${++counter}`);
+  const idRef = useRef(`senbet-qr-${++counter}`);
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const decodedRef = useRef(onDecoded);
   const errorRef = useRef(onError);

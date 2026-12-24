@@ -137,7 +137,7 @@ const EmailOutboxPanel = () => {
         <hr className="my-5 border-border" />
 
         <label className="block text-sm font-medium text-foreground" htmlFor="email-notice">{t("adm_email_notice", "Notice at the top of every email")}</label>
-        <p className="mb-2 text-xs text-muted-foreground">{t("adm_email_notice_hint", "While this box is not empty, every email starts with this text in a yellow box. Use it while testing, for example: \"This is only a test of the Finot platform. Please ignore it, and thank you for your patience.\" Clear it when you go live.")}</p>
+        <p className="mb-2 text-xs text-muted-foreground">{t("adm_email_notice_hint", "While this box is not empty, every email starts with this text in a yellow box. Use it while testing, for example: \"This is only a test of the Senbet platform. Please ignore it, and thank you for your patience.\" Clear it when you go live.")}</p>
         <textarea id="email-notice" maxLength={500} rows={2} value={notice} onChange={(e) => setNotice(e.target.value)} className="input w-full" />
         <div className="mt-2 flex items-center gap-2">
           <button onClick={saveNotice} disabled={busy || !noticeChanged} className="btn-primary px-4 py-2 text-sm">{t("save")}</button>

@@ -105,7 +105,7 @@ const RegisterPage = () => {
           className="card"
         >
           <h1 className="text-2xl font-bold text-center text-foreground mb-1">
-            {t("join_finot")}
+            {t("join_senbet")}
           </h1>
           <p className="text-center text-muted-foreground mb-4 text-sm">
             {t("create_account_to_start")}

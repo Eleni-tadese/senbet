@@ -127,7 +127,7 @@ const AccountPage = () => {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <SectionHeader
-        title={needsName ? t("acc_welcome", "Welcome to Finot") : pending ? t("acc_finish_title", "Finish your account") : t("acc_title", "Email and password")}
+        title={needsName ? t("acc_welcome", "Welcome to Senbet") : pending ? t("acc_finish_title", "Finish your account") : t("acc_title", "Email and password")}
         description={needsName ? t("acc_welcome_desc", "First tell us who you are. After that you can complete your profile.") : pending
           ? (setup?.must_replace_password && !setup?.expired
             ? t("acc_replace_pw", "Your email is confirmed. For your safety the password on the slip must go now: choose your own new password to continue.")
