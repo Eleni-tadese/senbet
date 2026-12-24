@@ -1,0 +1,101 @@
+# Senbet — instructions for the assistant
+
+This file is loaded at the start of every session in this folder. Read it fully before doing
+anything.
+
+## What this project is
+
+**Senbet** is a management system for a *Senbet Timhirt Bet* (ሰንበት ትምህርት ቤት), the Sunday
+school of an Ethiopian Orthodox Tewahedo parish church. It manages members, grades and
+lessons, attendance, exams, service departments, hymns, events, announcements, follow-up of
+absent members, and monthly contributions.
+
+The full requirements are in `docs/SENBET_DOCUMENTATION.md`. **Read it before any design
+work.** It marks each fact as CONFIRMED, LOCAL or DECIDE. Anything marked DECIDE must be a
+setting, never a fixed value in code.
+
+## Where it comes from: Finot
+
+The owner already built **Finot**, a management system for a campus fellowship (Gibi Gubae):
+Django backend, React website, Expo phone app, 650 backend tests. Much of Senbet does the
+same things (sign-in, roles, attendance, events, groups, materials, exports).
+
+A clean copy of Finot's code is in `reference/finot/`:
+
+| Folder | What it is |
+|---|---|
+| `reference/finot/backend/` | Django + Django REST backend (Python). Apps: `student`, `course`, `attendance`, `service`, `resources`, `questionanswer`, `donation`, `notifications`, `analytics`, `core` |
+| `reference/finot/frontend/` | React + Vite + Tailwind website (TypeScript). Pages in `src/pages`, features in `src/features` |
+| `reference/finot/mobile/` | Expo / React Native phone app |
+| `reference/finot/docs/` | Finot's own documents (API list, database design, roles) |
+
+Rules for the reference:
+
+- It is **read-only**. Never edit it, never run it, never import from it. It is there to read how something was solved.
+- The live Finot project lives elsewhere (`D:\Eleni\project\fnot_local`, `D:\Eleni\project\Finot_Full`, and its websites and database). **Never touch any of those.** Senbet shares nothing with Finot: not the database, not the hosting, not the repo.
+- When Senbet is complete, `reference/` is deleted.
+
+Section 10 of the documentation maps each Finot part to its Senbet part, and lists what is
+dropped (families, payment slips, year choice) and what is new.
+
+## Decisions already made by the owner (2026-12-24)
+
+1. **Stack**: one **Next.js** app (App Router, TypeScript) running on **Node.js**. Pages and the API (route handlers) live in the same project. No separate backend server.
+2. **Database**: a **new PostgreSQL** database (a new Neon project, separate from Finot's) with **Prisma**.
+3. **Repo**: a **new GitHub repo** with a fresh history. The Finot repo is left exactly as it is.
+4. **Phone app**: website first. The phone app is adapted later, once the API is stable.
+5. The name is **Senbet** everywhere: package names, page titles, texts. The word "Finot" must not appear outside `reference/`.
+
+The app is to be created in the folder `web/`.
+
+## Honest scope note
+
+The Django backend cannot be copied into Node.js; its logic has to be **rewritten** in
+TypeScript, using the Django code and its tests as the guide. The React website pages can
+mostly be carried over into Next.js with changes. Do this module by module, in the build
+order of section 10 of the documentation, and write a test for each rule as it is ported.
+
+## How to port one piece
+
+1. Find it in `reference/finot/backend/<app>/` (models, views, permissions, tests) and the matching page in `reference/finot/frontend/src/`.
+2. Check the documentation: is it kept, changed or dropped for Senbet?
+3. Write the Prisma model, then the route handler, then the page.
+4. Port the matching tests (the Finot tests say exactly what each rule is).
+5. Type-check, run the tests, commit that one piece.
+
+Rules carried over from Finot (the owner decided them; keep them):
+
+- Nobody, not even an administrator, takes attendance for something that has not started yet.
+- An event organiser takes attendance only for events they created.
+- The server decides permissions; the screens only hide.
+- Dangerous actions use preview first, then confirm.
+- Times are Ethiopian time (Africa/Addis_Ababa); texts in Amharic and English (Afaan Oromo ready to add).
+- No record of a member, attendance, mark or follow-up case is ever deleted.
+
+## How to work with the owner
+
+- The owner is a beginner and is learning. Give **short plain answers in very simple words**.
+- **One small step at a time, and small commits** (one detail per commit). Show **where** each change is written (file and lines) and explain the idea.
+- When a step is finished, give the **test**: what to click, what the owner should see.
+- Every step ends type-checked and tested. Report results honestly.
+- Ask before risky design changes. Read a file before overwriting it.
+- **Secrets**: the owner pastes secrets into `.env` files. Never ask for a secret or password in the chat. If one must be shown, mask it as the first 3 characters plus `***`. Never print `DATABASE_URL`.
+- **Data**: never delete data unless the owner orders it (preview, verify a backup first, the owner runs the delete). The owner runs database migrations against any real database: give the command.
+- **Commands**: use Git Bash syntax for your own commands; for anything long, write a script file. The owner's terminal is **PowerShell**: give PowerShell commands.
+- Start local servers only if the owner asks.
+- The internet is unstable: retry a failed push several times, then verify with `git ls-remote origin`.
+- There is no tablet; skip tablet work.
+
+## Git
+
+- Commits carry **only the owner's name**. Never add a `Co-Authored-By` line, a "Generated with" line, or any mention of an assistant, in commit messages or pull requests.
+- Never commit `.env` files, databases, or `node_modules`.
+- Work on branch `dev`; move `main` forward only when checks pass.
+
+## State
+
+- 2026-12-24: documentation written; Finot reference copied in; git started. **No Senbet code exists yet.**
+- Next step: create the Next.js app in `web/` (TypeScript, App Router, Tailwind), then Prisma with the first models (member, role, grade, department).
+- Open questions for the Sunday school committee are in section 11 of the documentation. Until they are answered, use the starting values in the documentation and keep them as settings.
+
+Keep this "State" section up to date at the end of each working session.
