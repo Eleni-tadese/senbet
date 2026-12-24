@@ -9,6 +9,8 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolledState, setScrolled] = useState(false);
   const scrolled = scrolledState || solid;
+  // Over the hero photo the two halves of the bar sit in see-through "glass" pills.
+  const pill = scrolled ? "" : "rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -30,13 +32,13 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
       className={`${solid ? "sticky" : "fixed"} top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-card/90 backdrop-blur-lg shadow-card border-b border-border"
-          : "bg-transparent border-b border-white/10"
+          : "bg-transparent"
       }`}
     >
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center py-3">
           {/* Left: Logo + primary nav links */}
-          <div className="flex items-center space-x-6">
+          <div className={`flex items-center space-x-6 px-4 py-1.5 transition-all ${pill}`}>
             <Link to="/" className="flex items-center space-x-2 group">
               <img
                 src="/images/logo.svg"
@@ -80,7 +82,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
           </div>
 
           {/* Right: About, Contact, Auth buttons */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className={`hidden md:flex items-center space-x-1 px-2 py-1.5 transition-all ${pill}`}>
             <Link
               to="/about"
               className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
