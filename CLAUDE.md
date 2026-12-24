@@ -98,7 +98,12 @@ Rules carried over from Finot (the owner decided them; keep them):
 - 2026-12-24: the Next.js app exists in `web/` (Next.js 16, React 19, Tailwind 4, TypeScript). It only shows a home page with the name. Type-check and build pass.
 - Next.js 16 differs from older versions: read `web/AGENTS.md` and the guides in `web/node_modules/next/dist/docs/` before writing Next.js code.
 - Checks for every step, run inside `web/`: `npx tsc --noEmit` and `npm run build`.
-- Next step: add Prisma and the first models (member, role, grade, department). The owner must first create a new Neon database and paste its address into `web/.env`.
+- 2026-12-24: all Finot website screens are carried into `web/src/ui/` unchanged (165 files). They still use react-router inside one catch-all page, `web/src/app/[[...slug]]/`. The alias `@/` points to `web/src/ui/`. Styles use Tailwind 3 (`tailwind.config.ts`, `postcss.config.mjs`), `strict` is off in `tsconfig.json` because the screens were written that way.
+- The screens call the same API addresses as Finot (`/api/...`, `/auth/...`) on the same site. `web/src/app/api/[...path]/route.ts` and `web/src/app/auth/[...path]/route.ts` answer 404 for everything not built yet. **Plan: build each API route in Next.js with the same address and the same JSON shape as Finot's Django API, so the screens work without changes.** Then change screens for Senbet.
+- Not carried over on purpose: Finot's Firebase push worker (it points at Finot's Firebase project). Push notices need a new Senbet Firebase project later.
+- Texts and pictures still say Finot / Gibi Gubae (`web/src/ui/assets/locales/*.json`, `web/public/images/`). Renaming them to Senbet is a coming step.
+- The owner has created the new Neon database; its address is in `web/.env` (never print it).
+- Next step: add Prisma and the first models (user/member, role), then sign-up and sign-in routes (`/auth/users/`, `/auth/jwt/create/`) matching `reference/finot/backend/student`.
 - Open questions for the Sunday school committee are in section 11 of the documentation. Until they are answered, use the starting values in the documentation and keep them as settings.
 
 Keep this "State" section up to date at the end of each working session.
