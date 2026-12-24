@@ -6,6 +6,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { FaTelegram, FaInstagram, FaTiktok } from "react-icons/fa";
+import { SITE } from "@/lib/site";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -18,8 +19,8 @@ const Footer = () => {
           {/* About */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <img src="/images/logo.png" alt="finot" className="h-8 w-8" />
-              <h3 className="text-2xl font-bold text-accent">finot</h3>
+              <img src="/images/logo.svg" alt="senbet" className="h-8 w-8" />
+              <h3 className="text-2xl font-bold text-accent">senbet</h3>
             </div>
             <p className="text-white/70 text-sm leading-relaxed">
               {t("contact_desc")}
@@ -50,10 +51,10 @@ const Footer = () => {
             <h3 className="text-lg font-semibold text-accent">{t("contact")}</h3>
             <div className="space-y-3 text-sm">
               {[
-                { icon: EnvelopeIcon, text: "info@finot.org" },
-                { icon: PhoneIcon, text: "+251 911 223344" },
-                { icon: MapPinIcon, text: "Adama, Ethiopia" },
-              ].map(({ icon: Icon, text }) => (
+                { icon: EnvelopeIcon, text: SITE.email },
+                { icon: PhoneIcon, text: SITE.phone },
+                { icon: MapPinIcon, text: t("site_location") },
+              ].filter((row) => row.text).map(({ icon: Icon, text }) => (
                 <p key={text} className="flex items-center space-x-3 text-white/70">
                   <Icon className="h-4 w-4 text-accent flex-shrink-0" />
                   <span>{text}</span>
@@ -67,10 +68,10 @@ const Footer = () => {
             <h3 className="text-lg font-semibold text-accent">{t("follow_us")}</h3>
             <div className="flex space-x-3">
               {[
-                { href: "https://t.me/Astugibigubae", icon: FaTelegram, label: "Telegram" },
-                { href: "https://www.instagram.com/astu_gbigubae", icon: FaInstagram, label: "Instagram" },
-                { href: "https://www.tiktok.com/@astu_gbigubae", icon: FaTiktok, label: "TikTok" },
-              ].map(({ href, icon: Icon, label }) => (
+                { href: SITE.socials.telegram, icon: FaTelegram, label: "Telegram" },
+                { href: SITE.socials.instagram, icon: FaInstagram, label: "Instagram" },
+                { href: SITE.socials.tiktok, icon: FaTiktok, label: "TikTok" },
+              ].filter((row) => row.href).map(({ href, icon: Icon, label }) => (
                 <a
                   key={label}
                   href={href}
@@ -87,7 +88,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-white/10 pt-6 text-center text-white/50 text-sm">
-          <p>&copy; {currentYear} finot. {t("all_rights_reserved")}</p>
+          <p>&copy; {currentYear} senbet. {t("all_rights_reserved")}</p>
           <p className="mt-1">{t("built_with_heart")}</p>
         </div>
       </div>

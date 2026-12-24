@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { SITE } from "@/lib/site";
 import {
   MapPinIcon,
   EnvelopeIcon,
@@ -20,22 +21,22 @@ export default function ContactPage() {
     {
       id: "location",
       title: t("our_location"),
-      subtitle: t("adama_ethiopia"),
+      subtitle: t("site_location"),
       Icon: MapPinIcon,
     },
     {
       id: "mail",
       title: t("email_us"),
-      subtitle: "info@finot.org",
+      subtitle: SITE.email,
       Icon: EnvelopeIcon,
     },
     {
       id: "phone",
       title: t("call_us"),
-      subtitle: "+251 911 223344",
+      subtitle: SITE.phone,
       Icon: PhoneIcon,
     },
-  ];
+  ].filter((card) => card.subtitle);
 
   return (
     <div className="relative bg-[#F8FAFC] text-slate-900">
@@ -98,7 +99,7 @@ export default function ContactPage() {
               </p>
               <div className="mb-4">
                 <a
-                  href="https://maps.google.com/?q=Adama,Ethiopia"
+                  href={`https://maps.google.com/?q=${encodeURIComponent(SITE.mapQuery)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="text-[#253D7F] hover:underline text-sm"
@@ -108,8 +109,8 @@ export default function ContactPage() {
               </div>
               <div className="rounded-lg overflow-hidden border border-[#253D7F]">
                 <iframe
-                  title="finot-location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15985.127073385102!2d39.268539!3d8.544455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b8571f6e0f3d1%3A0xf9d9b2f5a1d7c1a!2sAdama%2C%20Ethiopia!5e0!3m2!1sen!2sus!4v1670000000000!5m2!1sen!2sus"
+                  title="senbet-location"
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`}
                   className="w-full h-80 md:h-96 border-0"
                   loading="lazy"
                 />
