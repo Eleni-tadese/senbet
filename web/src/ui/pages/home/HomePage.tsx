@@ -28,9 +28,16 @@ const HomePage = () => {
       {/* Hero Section */}
       <section
         id="join"
-        className="relative bg-gradient-to-br from-primary to-primary-light min-h-[90vh] flex items-center"
+        className="relative bg-primary min-h-[90vh] flex items-center"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(247,223,30,0.08),transparent_60%)]" />
+        {/* The photo fills the whole hero. */}
+        <img
+          src="/images/photos/photo2.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        {/* A see-through blue layer over the photo, so the white text stays easy to read. */}
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/55 to-primary/85" />
 
         <div className="container mx-auto px-4 text-center relative z-10 py-20">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
@@ -43,7 +50,7 @@ const HomePage = () => {
 
             <motion.h1
               variants={fadeInUp}
-              className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
+              className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg"
             >
               {t("welcome")}{" "}
               <span className="text-accent relative">
@@ -56,7 +63,7 @@ const HomePage = () => {
 
             <motion.p
               variants={fadeInUp}
-              className="text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto text-white/80 mb-10 leading-relaxed"
+              className="text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto text-white/90 mb-10 leading-relaxed drop-shadow"
             >
               {t("fellowship_desc")}
             </motion.p>
