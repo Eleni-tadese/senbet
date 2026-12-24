@@ -94,8 +94,11 @@ Rules carried over from Finot (the owner decided them; keep them):
 
 ## State
 
-- 2026-12-24: documentation written; Finot reference copied in; git started. **No Senbet code exists yet.**
-- Next step: create the Next.js app in `web/` (TypeScript, App Router, Tailwind), then Prisma with the first models (member, role, grade, department).
+- 2026-12-24: documentation written; Finot reference copied in; git started.
+- 2026-12-24: the Next.js app exists in `web/` (Next.js 16, React 19, Tailwind 4, TypeScript). It only shows a home page with the name. Type-check and build pass.
+- Next.js 16 differs from older versions: read `web/AGENTS.md` and the guides in `web/node_modules/next/dist/docs/` before writing Next.js code.
+- Checks for every step, run inside `web/`: `npx tsc --noEmit` and `npm run build`.
+- Next step: add Prisma and the first models (member, role, grade, department). The owner must first create a new Neon database and paste its address into `web/.env`.
 - Open questions for the Sunday school committee are in section 11 of the documentation. Until they are answered, use the starting values in the documentation and keep them as settings.
 
 Keep this "State" section up to date at the end of each working session.
