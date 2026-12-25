@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
 import { AuthUser } from "../../types";
 import { hasRole } from "../../features/auth/roles";
-import { FiGrid, FiUser, FiCalendar, FiCamera, FiCheckCircle, FiUsers, FiBriefcase, FiHeart, FiMessageCircle, FiLogOut, FiChevronLeft, FiChevronRight, FiChevronDown, FiSettings, FiFile, FiShield, FiSmartphone, FiDownload, FiUpload, FiExternalLink, FiBookOpen, FiTrendingUp, FiLayers } from "react-icons/fi";
-import { ChatBubbleLeftRightIcon, RectangleGroupIcon, ShieldCheckIcon, UserGroupIcon } from "@heroicons/react/24/outline";
+import { FiGrid, FiUser, FiCalendar, FiCamera, FiCheckCircle, FiUsers, FiBriefcase, FiHeart, FiMessageCircle, FiLogOut, FiChevronLeft, FiChevronRight, FiChevronDown, FiSettings, FiFile, FiShield, FiSmartphone, FiDownload, FiExternalLink, FiBookOpen, FiTrendingUp, FiLayers } from "react-icons/fi";
+import { ChatBubbleLeftRightIcon, RectangleGroupIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 
 type NavItem = {
   to: string;
@@ -56,12 +56,12 @@ const DashboardSidebar = ({
     { to: "/dashboard/check-in", label: t("checkin_title", "Check in"), icon: FiCamera },
     { to: "/dashboard/my-badge", label: t("badge_title", "My badge"), icon: FiShield },
     { to: "/dashboard/my-courses", label: t("mc_title", "My courses"), icon: FiBookOpen },
-    { to: "/dashboard/family", label: t("tab_family"), icon: FiUsers },
     { to: "/dashboard/questions", label: t("qa"), icon: FiMessageCircle },
     { to: "/dashboard/service", label: t("tab_groups"), icon: FiBriefcase },
-    { to: "/dashboard/donations", label: t("donation"), icon: FiHeart },
+    { to: "/dashboard/donations", label: t("nav_contributions", "Contributions"), icon: FiHeart },
     { to: "/dashboard/resources", label: t("resources"), icon: FiFile },
   ];
+  const memberPageCount = navItems.length; // the pages every member sees (before role pages are added)
 
   // Add admin routes
   if (hasRole(user, "service_admin")) {
@@ -76,9 +76,6 @@ const DashboardSidebar = ({
   if (hasRole(user, "QA_moderator")) {
     navItems.push({ to: "/dashboard/counselor/approve", label: t("moderator_queue"), icon: ShieldCheckIcon });
   }
-  if (hasRole(user, "family_admin") && !hasRole(user, "Super_admin")) {
-    navItems.push({ to: "/dashboard/admin/families", label: t("adm_nav_families", "Families"), icon: UserGroupIcon });
-  }
   if (hasRole(user, "Event_manager")) {
     navItems.push({ to: "/dashboard/event-management", label: t("event_management"), icon: FiCalendar });
   }
@@ -87,13 +84,11 @@ const DashboardSidebar = ({
   const isSuperAdmin = hasRole(user, "Super_admin");
   let studentPages: NavItem[] = [];
   if (isSuperAdmin) {
-    studentPages = navItems.slice(1, 12);
+    studentPages = navItems.slice(1, memberPageCount);
     navItems.splice(0, navItems.length,
       { to: "/dashboard/admin", label: t("adm_nav_overview", "Overview"), icon: FiGrid, end: true },
       { to: "/dashboard/admin/users", label: t("adm_nav_users", "Users & roles"), icon: FiUsers, heading: t("adm_nav_h_people", "People") },
-      { to: "/dashboard/admin/import", label: t("adm_nav_import", "Register students"), icon: FiUpload },
       { to: "/dashboard/admin/sub-admins", label: t("adm_nav_sub_admins", "Sub-admins"), icon: FiShield },
-      { to: "/dashboard/admin/families", label: t("adm_nav_families", "Families"), icon: UserGroupIcon },
       { to: "/dashboard/admin/groups", label: t("adm_nav_groups", "Service groups"), icon: FiBriefcase, heading: t("adm_nav_h_fellowship", "Fellowship") },
       { to: "/dashboard/admin/courses", label: t("adm_nav_courses", "Courses"), icon: FiBookOpen },
       { to: "/dashboard/admin/events", label: t("adm_nav_events", "Events"), icon: FiCalendar },
