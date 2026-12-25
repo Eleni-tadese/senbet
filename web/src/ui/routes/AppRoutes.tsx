@@ -14,7 +14,7 @@ import AdminOverviewPage from "../features/admin-console/components/OverviewPage
 import AdminSubAdminsPage from "../features/admin-console/components/SubAdminsPage";
 import AdminGroupsPage from "../features/admin-console/components/ServiceGroupsAdminPage";
 import AdminCoursesPage from "../features/admin-console/components/CoursesAdminPage";
-import AdminYearPage from "../features/admin-console/components/AcademicYearPage";
+import AdminYearPage from "../features/admin-console/components/AcademicYearsPage";
 import AdminDepartmentsPage from "../features/admin-console/components/DepartmentsPage";
 import AdminLevelsPage from "../features/admin-console/components/LevelsPage";
 import AdminUsersPage from "../features/admin-console/components/UsersPage";

@@ -150,6 +150,9 @@ export const adminApi = {
   retryFailedEmails: () => axiosInstance.post<{ retried: number }>(`${C}/email/outbox/retry/`).then((r) => r.data),
   sendEmailsNow: () => axiosInstance.post<{ started: boolean }>(`${C}/email/outbox/send/`).then((r) => r.data),
   // Departments and the yearly rollover
+  academicYears: () => axiosInstance.get<{ id: number; year: number; start_date: string; end_date: string; is_current: boolean }[]>(`${C}/academic-years/`).then((r) => r.data),
+  createAcademicYear: (body: Record<string, unknown>) => axiosInstance.post(`${C}/academic-years/`, body).then((r) => r.data),
+  updateAcademicYear: (id: number, body: Record<string, unknown>) => axiosInstance.patch(`${C}/academic-years/${id}/`, body).then((r) => r.data),
   levels: () => axiosInstance.get<Level[]>(`${C}/levels/`).then((r) => r.data),
   createLevel: (body: Record<string, unknown>) => axiosInstance.post<Level>(`${C}/levels/`, body).then((r) => r.data),
   updateLevel: (id: number, body: Record<string, unknown>) => axiosInstance.patch<Level>(`${C}/levels/${id}/`, body).then((r) => r.data),

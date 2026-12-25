@@ -2086,5 +2086,19 @@
   "lvl_kind_COURSE": "Step course",
   "lvl_not_placed": "Not placed yet",
   "lvl_place_hint": "Only an administrator places a member in a grade. Promotion at the end of the year will move it.",
-  "usr_identity_hint2": "Correct a name or gender that was typed wrongly."
+  "usr_identity_hint2": "Correct a name or gender that was typed wrongly.",
+  "yr_title": "Academic year",
+  "yr_desc": "The school years of your Sunday school. One year is the current one; lessons, attendance and results belong to a year. A year is never deleted.",
+  "yr_add": "Add a year",
+  "yr_edit": "Correct the year",
+  "yr_none": "No school year yet.",
+  "yr_year": "Year (Ethiopian)",
+  "yr_year_hint": "Type the Ethiopian year. The dates are filled in from Meskerem 1 to the last day of Pagume; change them if your school starts or ends on other days.",
+  "yr_starts": "Starts",
+  "yr_ends": "Ends",
+  "yr_current": "Current year",
+  "yr_make_current": "Make current",
+  "yr_make_current_q": "Make {{year}} the current school year?",
+  "yr_year_required": "Type the year with four digits, for example 2020.",
+  "yr_dates_required": "Choose the day the year starts and the day it ends."
 }

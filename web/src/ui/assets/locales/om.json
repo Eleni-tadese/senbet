@@ -2086,5 +2086,19 @@
   "lvl_kind_COURSE": "Barnoota walitti aanu",
   "lvl_not_placed": "Ammas hin ramadamne",
   "lvl_place_hint": "Miseensa kutaa keessatti kan ramadu bulchaa qofa. Dhuma waggaatti guddisuun ni jijjiira.",
-  "usr_identity_hint2": "Maqaa ykn saala dogoggoraan barreeffame sirreessi."
+  "usr_identity_hint2": "Maqaa ykn saala dogoggoraan barreeffame sirreessi.",
+  "yr_title": "Bara barnootaa",
+  "yr_desc": "Baroota barnootaa Mana Barumsaa Sanbataa keessanii. Barri tokko kan ammaati; barnoonni, argamuu fi bu'aan kan bara tokkooti. Barri gonkumaa hin haqamu.",
+  "yr_add": "Bara dabali",
+  "yr_edit": "Bara sirreessi",
+  "yr_none": "Hanga ammaatti barri barnootaa hin jiru.",
+  "yr_year": "Bara (A.L.I)",
+  "yr_year_hint": "Bara Itoophiyaa barreessi. Guyyoonni Fulbaana 1 irraa hanga dhuma Qaammeetti ni guutamu; yoo barbaachise jijjiiri.",
+  "yr_starts": "Kan itti jalqabu",
+  "yr_ends": "Kan itti xumuramu",
+  "yr_current": "Bara ammaa",
+  "yr_make_current": "Kan ammaa godhi",
+  "yr_make_current_q": "{{year}} bara barnootaa ammaa haa ta'u?",
+  "yr_year_required": "Bara lakkoofsa afuriin barreessi, fakkeenyaaf 2020.",
+  "yr_dates_required": "Guyyaa barri itti jalqabuu fi itti xumuramu fili."
 }
