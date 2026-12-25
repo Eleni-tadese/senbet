@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { api } from "../../lib/api";
 import { Card, StatsCard, SectionHeader } from "../../components/ui/Card";
-import { Avatar, AvatarGroup } from "../../components/ui/Avatar";
 import Badge from "../../components/ui/Badge";
 import EmptyState from "../../components/ui/EmptyState";
 import { SkeletonCard } from "../../components/ui/SkeletonLoader";
@@ -42,8 +41,6 @@ const DashboardOverview = () => {
   const { user } = useAuth();
   const [events, setEvents] = useState<DashboardEvent[]>([]);
   const [loadingEvents, setLoadingEvents] = useState(true);
-  const [family, setFamily] = useState<any | null>(null);
-  const [familyError, setFamilyError] = useState<string | null>(null);
   const [attendance, setAttendance] = useState<any[]>([]);
   const [loadingAttendance, setLoadingAttendance] = useState(true);
   const [donationReminder, setDonationReminder] = useState(false);
@@ -54,18 +51,6 @@ const DashboardOverview = () => {
       try {
         const upcomingEvents = await api.getEvents();
         setEvents((upcomingEvents || []) as DashboardEvent[]);
-
-        try {
-          const fam = await api.getMyFamily();
-          setFamily(fam);
-        } catch (err: any) {
-          setFamily(null);
-          setFamilyError(
-            err?.response?.status === 404
-              ? t("no_family_assigned")
-              : t("failed_load_family")
-          );
-        }
 
         try {
           const attendanceHistory = await api.getAttendance();
@@ -143,8 +128,8 @@ const DashboardOverview = () => {
           icon={<FiCalendar className="h-5 w-5 text-amber-500" />}
         />
         <StatsCard
-          title={t("tab_family", "My Family")}
-          value={family?.siblings?.length || 0}
+          title={t("prof_member_status", "Membership")}
+          value={t(`mstatus_${user?.profile?.member_status || "LEARNER"}`)}
           icon={<FiUsers className="h-5 w-5 text-emerald-500" />}
         />
         <StatsCard
@@ -275,58 +260,6 @@ const DashboardOverview = () => {
                        <span className="text-sm font-semibold text-slate-700">{action.label}</span>
                     </Link>
                  ))}
-               </div>
-             </div>
-           </Card>
-           
-           {/* Family Card styled softly */}
-           <Card className="flex flex-col" padding="none">
-             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
-               <h3 className="text-base font-semibold text-slate-900">{t("my_family", "My Family")}</h3>
-               <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-             </div>
-             <div className="p-6">
-               {familyError ? (
-                 <EmptyState icon={<FiUsers className="h-6 w-6" />} title={t("no_family_yet", "No Family")} description={familyError} />
-               ) : !family ? (
-                 <div className="space-y-3">
-                   {[1, 2].map((i) => <div key={i} className="skeleton h-12 rounded-xl" />)}
-                 </div>
-               ) : (
-                 <div className="space-y-4">
-                   {[
-                     { label: t("spiritual_father", "Father"), name: family.father?.name },
-                     { label: t("spiritual_mother", "Mother"), name: family.mother?.name },
-                   ].map((parent) => (
-                     <div key={parent.label} className="flex items-center gap-4">
-                       <Avatar src={null} alt={parent.name || "?"} size="md" />
-                       <div>
-                         <p className="text-sm font-semibold text-slate-900">{parent.name || "—"}</p>
-                         <p className="text-[11px] font-medium text-slate-500 uppercase tracking-widest mt-0.5">{parent.label}</p>
-                       </div>
-                     </div>
-                   ))}
-                   {family.siblings?.length > 0 && (
-                     <div className="pt-5 border-t border-slate-100">
-                       <p className="mb-3 text-xs font-semibold text-slate-500">
-                         {t("siblings_count", { count: family.siblings.length })}
-                       </p>
-                       <AvatarGroup
-                         avatars={family.siblings.map((sib: any) => ({
-                           src: null,
-                           alt: sib.name || "?",
-                         }))}
-                         max={6}
-                         size="sm"
-                       />
-                     </div>
-                   )}
-                 </div>
-               )}
-               <div className="mt-6 text-center">
-                 <Link to="/dashboard/family" className="text-sm font-semibold text-[#253D7F] hover:underline flex items-center justify-center gap-1">
-                   {t("ui_view_full_details")}
-                 </Link>
                </div>
              </div>
            </Card>
