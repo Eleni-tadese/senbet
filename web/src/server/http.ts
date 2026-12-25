@@ -29,3 +29,18 @@ export function text(body: Record<string, unknown>, key: string): string {
   const value = body[key];
   return typeof value === "string" ? value.trim() : "";
 }
+
+/** The fields of a request, whether it was sent as JSON or as a form (the profile page sends a form). */
+export async function readFields(request: Request): Promise<Record<string, unknown>> {
+  const type = request.headers.get("content-type") ?? "";
+  if (type.includes("multipart/form-data") || type.includes("application/x-www-form-urlencoded")) {
+    try {
+      const fields: Record<string, unknown> = {};
+      for (const [key, value] of (await request.formData()).entries()) if (typeof value === "string") fields[key] = value;
+      return fields;
+    } catch {
+      return {};
+    }
+  }
+  return readBody(request);
+}
