@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
 import { AuthUser } from "../../types";
 import { hasRole } from "../../features/auth/roles";
-import { FiGrid, FiUser, FiCalendar, FiCamera, FiCheckCircle, FiUsers, FiBriefcase, FiHeart, FiMessageCircle, FiLogOut, FiChevronLeft, FiChevronRight, FiChevronDown, FiSettings, FiFile, FiShield, FiSmartphone, FiDownload, FiExternalLink, FiBookOpen, FiTrendingUp, FiLayers } from "react-icons/fi";
+import { FiGrid, FiUser, FiCalendar, FiCamera, FiCheckCircle, FiUsers, FiBriefcase, FiHeart, FiMessageCircle, FiLogOut, FiChevronLeft, FiChevronRight, FiChevronDown, FiSettings, FiFile, FiShield, FiSmartphone, FiDownload, FiBookOpen, FiTrendingUp, FiLayers } from "react-icons/fi";
 import { ChatBubbleLeftRightIcon, RectangleGroupIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 
 type NavItem = {
@@ -100,7 +100,6 @@ const DashboardSidebar = ({
       { to: "/dashboard/admin/exports", label: t("adm_nav_exports", "Export to Excel"), icon: FiDownload },
     );
   }
-  const advancedAdminUrl = `${process.env.NEXT_PUBLIC_API_URL ?? ""}/admin/`;
 
   // Open the drop-down by itself when the Super Admin is on one of the student pages.
   const onStudentPage = studentPages.some((p) => pathname === p.to || pathname.startsWith(p.to + "/"));
@@ -210,18 +209,6 @@ const DashboardSidebar = ({
           </div>
         )}
 
-        {isSuperAdmin && (
-          <a
-            href={advancedAdminUrl}
-            target="_blank"
-            rel="noreferrer"
-            title={collapsed ? t("adm_nav_advanced", "Advanced (Django admin)") : undefined}
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-normal text-white/50 transition hover:bg-white/10 hover:text-white ${collapsed ? "justify-center" : ""}`}
-          >
-            <FiExternalLink className="h-5 w-5 flex-shrink-0" />
-            {!collapsed && <span>{t("adm_nav_advanced", "Advanced (Django admin)")}</span>}
-          </a>
-        )}
       </nav>
 
       {/* Logout Button */}

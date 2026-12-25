@@ -26,7 +26,7 @@ const UsersPage = () => {
   const [debounced, setDebounced] = useState("");
   const [role, setRole] = useState("");
   // the list opens on real accounts: students still on a slip email are followed in "Register students > Slip progress"
-  const [filters, setFilters] = useState<Record<string, string>>({ account: "real" });
+  const [filters, setFilters] = useState<Record<string, string>>({});
   const [options, setOptions] = useState<UserFilterOptions | null>(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<AdminUser | null>(null);
@@ -89,19 +89,11 @@ const UsersPage = () => {
       toast.error(t("export_failed", "Could not download the file."));
     }
   };
-  const clearFilters = () => { setFilters({ account: "real" }); setRole(""); setPage(1); };
+  const clearFilters = () => { setFilters({}); setRole(""); setPage(1); };
 
   const n = (key: string, value: string) => options?.counts?.[key]?.[value] ?? (options?.counts ? 0 : undefined);
   const filterFields: FilterField[] = [
-    { key: "account", label: t("flt_account", "Accounts"), options: [{ value: "real", label: t("flt_acc_real", "Real accounts"), count: n("account", "real") }, { value: "slip", label: t("flt_acc_slip", "Still on a slip"), count: n("account", "slip") }] },
     { key: "gender", label: t("flt_gender", "Gender"), options: [{ value: "M", label: t("flt_male", "Male"), count: n("gender", "M") }, { value: "F", label: t("flt_female", "Female"), count: n("gender", "F") }] },
-    { key: "batch", label: t("flt_batch", "Batch"), options: (options?.batches ?? []).map((b) => ({ value: String(b), label: t("flt_batch_n", "Batch {{n}}", { n: b }), count: n("batch", String(b)) })) },
-    { key: "department", label: t("flt_department", "Department"), options: (options?.departments ?? []).map((d) => ({ value: d, label: d, count: n("department", d.toLowerCase()) })) },
-    { key: "group", label: t("flt_group", "Service group"), options: [{ value: "none", label: t("flt_no_group", "No group"), count: n("group", "none") }, ...(options?.groups ?? []).map((g) => ({ value: String(g.id), label: g.name, count: n("group", String(g.id)) }))] },
-    { key: "family", label: t("flt_family", "Family"), options: [{ value: "has", label: t("flt_has_family", "In a family"), count: n("family", "has") }, { value: "none", label: t("flt_no_family", "Not in a family"), count: n("family", "none") }] },
-    { key: "dorm_block", label: t("flt_dorm", "Dorm block"), options: (options?.dorm_blocks ?? []).map((b) => ({ value: String(b), label: t("adm_block_n", "Block {{n}}", { n: b }), count: n("dorm_block", String(b)) })) },
-    { key: "section", label: t("flt_section", "Section"), options: (options?.sections ?? []).map((s) => ({ value: String(s), label: t("adm_section_n", "Section {{n}}", { n: s }), count: n("section", String(s)) })) },
-    { key: "stage", label: t("usr_stage", "Stage"), options: [{ value: "student", label: t("usr_stage_student", "Student"), count: n("stage", "student") }, { value: "graduated", label: t("usr_stage_graduated", "Graduated"), count: n("stage", "graduated") }] },
     { key: "status", label: t("flt_status", "Status"), options: [{ value: "active", label: t("adm_active", "Active"), count: n("status", "active") }, { value: "inactive", label: t("adm_inactive", "Inactive"), count: n("status", "inactive") }] },
   ];
 

@@ -1143,7 +1143,7 @@
   "crs_pick_curriculum": "Choose a curriculum first.",
   "crs_confirm_delete_cur": "Delete \"{{title}}\" and every semester course, session and attendance record under it?",
   "crs_confirm_delete_off": "Delete this semester course with its sessions and attendance?",
-  "adm_nav_my_pages": "My student pages",
+  "adm_nav_my_pages": "My member pages",
   "sub_stat_people": "People with an admin role",
   "sub_stat_roles": "Roles in use",
   "sub_stat_groups": "Service groups without an admin",
