@@ -58,7 +58,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
             <div className="hidden md:flex items-center space-x-1">
               <Link
                 to="/donate"
-                className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
+                className={`whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
                   scrolled
                     ? "text-foreground hover:text-accent hover:bg-muted"
                     : "text-white/90 hover:text-accent hover:bg-white/10"
@@ -69,7 +69,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
               </Link>
               <Link
                 to="/anonymous"
-                className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
+                className={`whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
                   scrolled
                     ? "text-foreground hover:text-accent hover:bg-muted"
                     : "text-white/90 hover:text-accent hover:bg-white/10"
@@ -85,7 +85,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
           <div className={`hidden md:flex items-center space-x-1 px-2 py-1.5 transition-all ${pill}`}>
             <Link
               to="/about"
-              className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                 scrolled
                   ? "text-foreground hover:text-accent hover:bg-muted"
                   : "text-white/90 hover:text-accent hover:bg-white/10"
@@ -96,7 +96,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
             {/* <a
               href="#footer"
               onClick={(e) => scrollToSection(e, "footer")}
-              className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                 scrolled ? "text-foreground hover:text-accent hover:bg-muted" : "text-white/90 hover:text-accent hover:bg-white/10"
               }`}
             >
@@ -105,7 +105,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
             <Link
               to="/contact"
               onClick={() => setIsOpen(false)}
-              className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                 scrolled
                   ? "text-foreground hover:text-accent hover:bg-muted"
                   : "text-white/90 hover:text-accent hover:bg-white/10"
@@ -116,7 +116,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
 
             <Link
               to="/login"
-              className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+              className={`whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
                 scrolled
                   ? "text-primary hover:bg-primary/5"
                   : "text-white hover:bg-white/10"
@@ -124,7 +124,7 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
             >
               {t("sign_in")}
             </Link>
-            <Link to="/register" className="btn-primary text-sm px-5 py-2">
+            <Link to="/register" className="btn-primary whitespace-nowrap text-sm px-5 py-2">
               {t("register_btn", "Register")}
             </Link>
             <div className="ml-2">
