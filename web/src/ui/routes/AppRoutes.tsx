@@ -90,9 +90,7 @@ export default function AppRoutes() {
           {/* Dashboard routes with persistent layout */}
           <Route
             element={
-              <ProtectedRoute
-                allowedRoles={["student", "service_admin", "QA_counselor", "family_admin", "Course_coordinator", "QA_moderator", "Event_manager", "Super_admin"]}
-              />
+              <ProtectedRoute /> /* every signed-in person is a member; the pages inside ask for a role where one is needed */
             }
           >
             <Route path="dashboard" element={<DashboardLayout />}>

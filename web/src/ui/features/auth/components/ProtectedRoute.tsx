@@ -4,7 +4,8 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 import { hasRole } from "../roles";
 
-export default function ProtectedRoute({ allowedRoles }) {
+/** Needs a sign-in. With allowedRoles, the person must also hold one of those roles. */
+export default function ProtectedRoute({ allowedRoles }: { allowedRoles?: string[] }) {
   const { user } = useAuth();
 
   if (!user) {
