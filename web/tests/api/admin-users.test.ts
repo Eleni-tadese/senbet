@@ -1,0 +1,105 @@
+// The administrator's "Users & roles" API and the make-admin command, on the test database.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { after, test } from "node:test";
+import { call, cleanUp, signedIn, signedInWithRoles, sql } from "./helpers.ts";
+
+after(cleanUp);
+const USERS = "/api/admin-console/users/";
+const rolesOf = async (id: number) =>
+  (await sql(`SELECT r."name" FROM "user_roles" ur JOIN "roles" r ON r."id" = ur."role_id" WHERE ur."user_id" = $1 ORDER BY 1`, [id])).map((r) => r.name);
+
+test("the admin pages are closed to visitors and to ordinary members", async () => {
+  const member = await signedIn();
+  for (const path of [USERS, "/api/admin-console/roles/", "/api/admin-console/overview/", `${USERS}${member.id}/`]) {
+    assert.equal((await call("GET", path)).status, 401, path);
+    assert.equal((await call("GET", path, undefined, member.access)).status, 403, path);
+  }
+  assert.equal((await call("PATCH", `${USERS}${member.id}/`, { roles: ["SuperAdmin"] }, member.access)).status, 403);
+  assert.deepEqual(await rolesOf(member.id), []);
+});
+
+test("a Super Admin sees the list, one page at a time, and can search", async () => {
+  const admin = await signedInWithRoles("SuperAdmin");
+  const other = await signedIn();
+  const page = await call("GET", `${USERS}?page_size=2`, undefined, admin.access);
+  assert.equal(page.status, 200);
+  assert.ok(page.data.count >= 2);
+  assert.equal(page.data.results.length, 2);
+  assert.ok(page.data.next.includes("page=2"));
+  assert.equal("password" in page.data.results[0], false);
+  const found = await call("GET", `${USERS}?search=${encodeURIComponent(other.email)}`, undefined, admin.access);
+  assert.equal(found.data.count, 1);
+  assert.equal(found.data.results[0].id, other.id);
+  const admins = await call("GET", `${USERS}?role=SuperAdmin&search=${encodeURIComponent(admin.email)}`, undefined, admin.access);
+  assert.deepEqual(admins.data.results[0].roles, ["SuperAdmin"]);
+});
+
+test("a Super Admin gives and takes roles, and the person sees them", async () => {
+  const admin = await signedInWithRoles("SuperAdmin");
+  const other = await signedIn();
+  const given = await call("PATCH", `${USERS}${other.id}/`, { add_role: "EventManager" }, admin.access);
+  assert.equal(given.status, 200);
+  assert.deepEqual(given.data.roles, ["EventManager"]);
+  assert.deepEqual((await call("GET", "/auth/users/me/", undefined, other.access)).data.roles, ["EventManager"]);
+  const replaced = await call("PATCH", `${USERS}${other.id}/`, { roles: ["QACounselor", "CourseCoordinator"] }, admin.access);
+  assert.deepEqual(replaced.data.roles, ["CourseCoordinator", "QACounselor"]);
+  const taken = await call("PATCH", `${USERS}${other.id}/`, { remove_role: "QACounselor" }, admin.access);
+  assert.deepEqual(await rolesOf(other.id), ["CourseCoordinator"]);
+  assert.equal(taken.status, 200);
+});
+
+test("an unknown role is refused and nothing changes", async () => {
+  const admin = await signedInWithRoles("SuperAdmin");
+  const other = await signedInWithRoles("EventManager");
+  const bad = await call("PATCH", `${USERS}${other.id}/`, { roles: ["EventManager", "King"], first_name: "Changed" }, admin.access);
+  assert.equal(bad.status, 400);
+  assert.deepEqual(await rolesOf(other.id), ["EventManager"]);
+  assert.equal((await sql(`SELECT "first_name" FROM "users" WHERE "id" = $1`, [other.id]))[0].first_name, "Abel");
+});
+
+test("a Super Admin cannot remove their own role or switch themselves off", async () => {
+  const admin = await signedInWithRoles("SuperAdmin");
+  assert.equal((await call("PATCH", `${USERS}${admin.id}/`, { roles: [] }, admin.access)).status, 400);
+  assert.equal((await call("PATCH", `${USERS}${admin.id}/`, { remove_role: "SuperAdmin" }, admin.access)).status, 400);
+  assert.equal((await call("PATCH", `${USERS}${admin.id}/`, { is_active: false }, admin.access)).status, 400);
+  assert.deepEqual(await rolesOf(admin.id), ["SuperAdmin"]);
+  // adding another role to themselves is fine
+  assert.equal((await call("PATCH", `${USERS}${admin.id}/`, { add_role: "EventManager" }, admin.access)).status, 200);
+});
+
+test("switching an account off stops its sign-in; the record stays", async () => {
+  const admin = await signedInWithRoles("SuperAdmin");
+  const other = await signedIn();
+  const off = await call("PATCH", `${USERS}${other.id}/`, { is_active: false }, admin.access);
+  assert.equal(off.data.is_active, false);
+  assert.equal((await call("POST", "/auth/jwt/create/", { username: other.email, password: "Good-pass-2026" })).status, 401);
+  assert.equal((await sql(`SELECT 1 FROM "users" WHERE "id" = $1`, [other.id])).length, 1);
+  const on = await call("PATCH", `${USERS}${other.id}/`, { is_active: true }, admin.access);
+  assert.equal(on.data.is_active, true);
+});
+
+test("the overview counts people and roles", async () => {
+  const admin = await signedInWithRoles("SuperAdmin");
+  const overview = await call("GET", "/api/admin-console/overview/", undefined, admin.access);
+  assert.equal(overview.status, 200);
+  assert.ok(overview.data.users.total >= 1);
+  assert.ok(overview.data.users.by_role.SuperAdmin >= 1);
+  const roles = await call("GET", "/api/admin-console/roles/", undefined, admin.access);
+  assert.ok(roles.data.some((r: { name: string; label: string }) => r.name === "SuperAdmin" && r.label === "Super Admin"));
+});
+
+test("the make-admin command previews first and changes only when confirmed", async () => {
+  const me = await signedIn();
+  const run = (confirm: boolean, email = me.email) =>
+    spawnSync(process.execPath, ["scripts/make-admin.mjs", email, "--test"], { encoding: "utf8", env: { ...process.env, CONFIRM: confirm ? "yes" : "" } });
+  const preview = run(false);
+  assert.match(preview.stdout, /PREVIEW ONLY/);
+  assert.match(preview.stdout, /TEST/);
+  assert.deepEqual(await rolesOf(me.id), []);
+  const done = run(true);
+  assert.match(done.stdout, /DONE/);
+  assert.deepEqual(await rolesOf(me.id), ["SuperAdmin"]);
+  assert.match(run(true).stdout, /already a Super Admin/);
+  assert.notEqual(run(true, "nobody@senbet-test.invalid").status, 0);
+});

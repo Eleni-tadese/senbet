@@ -47,3 +47,12 @@ export async function signedIn(extra: Record<string, unknown> = {}) {
   const tokens = await call("POST", "/auth/jwt/create/", { username: email, password: "Good-pass-2026" });
   return { email, id: made.data.id as number, access: tokens.data.access as string, refresh: tokens.data.refresh as string };
 }
+
+/** Register a person, give them roles straight in the test database, and sign in. */
+export async function signedInWithRoles(...roles: string[]) {
+  const me = await signedIn();
+  for (const role of roles) {
+    await sql(`INSERT INTO "user_roles" ("user_id", "role_id") SELECT $1, "id" FROM "roles" WHERE "name" = $2`, [me.id, role]);
+  }
+  return me;
+}
