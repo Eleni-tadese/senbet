@@ -1,7 +1,8 @@
 import type { Prisma } from "../../generated/prisma/client";
 import { db } from "../db";
+import { levelBrief } from "../education/levels.ts";
 
-export const USER_WITH_ALL = { roles: { include: { role: true } }, profile: true } satisfies Prisma.UserInclude;
+export const USER_WITH_ALL = { roles: { include: { role: true } }, profile: { include: { level: true } } } satisfies Prisma.UserInclude;
 export type FullUser = Prisma.UserGetPayload<{ include: typeof USER_WITH_ALL }>;
 
 export const fullName = (u: { firstName: string; middleName: string; lastName: string; username: string }) =>
@@ -23,6 +24,7 @@ export function adminUserJson(u: FullUser) {
     date_joined: u.dateJoined,
     member_status: u.profile?.status ?? null,
     phone: u.profile?.phone ?? null,
+    level: levelBrief(u.profile?.level),
     // Read by the older admin screen; they have no meaning in a Sunday school and go away with it.
     batch_year: null,
     department: "",
@@ -50,6 +52,9 @@ export function userFilter(params: URLSearchParams): Prisma.UserWhereInput {
   if (status === "inactive") where.isActive = false;
   const gender = params.get("gender");
   if (gender === "M" || gender === "F") where.gender = gender;
+  const level = params.get("level");
+  if (level === "none") where.profile = { is: { levelId: null } };
+  else if (level && /^\d+$/.test(level)) where.profile = { is: { levelId: Number(level) } };
   return where;
 }
 

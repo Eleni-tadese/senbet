@@ -10,7 +10,7 @@ const NOT_SIGNED_IN = "Authentication credentials were not provided.";
 
 /** The member's own profile row (made now if an old account has none yet). */
 async function ownProfile(userId: number) {
-  return db.memberProfile.upsert({ where: { userId }, update: {}, create: { userId } });
+  return db.memberProfile.upsert({ where: { userId }, update: {}, create: { userId }, include: { level: true } });
 }
 
 // GET /api/student/profiles/me/  : my own profile.
@@ -57,7 +57,7 @@ export async function PATCH(request: Request) {
     data.photoStoreId = null;
     replaced = true;
   }
-  const saved = await db.memberProfile.update({ where: { id: profile.id }, data });
+  const saved = await db.memberProfile.update({ where: { id: profile.id }, data, include: { level: true } });
 
   // 3. The old photo is no longer used: remove it from the storage.
   if (replaced && oldStoreId) await removeImage(oldStoreId);

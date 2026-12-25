@@ -7,6 +7,9 @@ if (!BASE) throw new Error("Run these tests with:  npm run test:api");
 
 // Every account a test makes uses this ending, so the clean-up can find exactly those rows.
 export const TEST_DOMAIN = "@senbet-test.invalid";
+// Things other than accounts that a test makes (levels…) start with this, for the same reason.
+export const TEST_PREFIX = "zz-test-";
+export const newName = () => `${TEST_PREFIX}${Date.now()}${Math.floor(Math.random() * 1e6)}`;
 export const newEmail = () => `t${Date.now()}${Math.floor(Math.random() * 1e6)}${TEST_DOMAIN}`;
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 2 });
@@ -15,6 +18,7 @@ export const sql = (text: string, values: unknown[] = []) => pool.query(text, va
 /** Remove the rows made by tests (only addresses ending in the test domain), then close the connection. */
 export async function cleanUp() {
   await sql(`DELETE FROM "users" WHERE "email" LIKE $1`, ["%" + TEST_DOMAIN]);
+  await sql(`DELETE FROM "levels" WHERE "name" LIKE $1`, [TEST_PREFIX + "%"]);
   await pool.end();
 }
 

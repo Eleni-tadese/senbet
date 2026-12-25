@@ -1,10 +1,11 @@
 import type { MemberProfile, User } from "../../generated/prisma/client";
+import { levelBrief } from "../education/levels.ts";
 import { avatarUrl } from "../files/storage.ts";
 
 const day = (date: Date | null) => (date ? date.toISOString().slice(0, 10) : null);
 
 /** What the screens receive about a member's profile. */
-export function profileJson(profile: MemberProfile, user: User) {
+export function profileJson(profile: MemberProfile & { level?: { id: number; name: string; nameAm: string | null } | null }, user: User) {
   return {
     id: profile.id,
     user: user.id,
@@ -30,6 +31,7 @@ export function profileJson(profile: MemberProfile, user: User) {
     is_deacon: profile.isDeacon,
     previous_church: profile.previousSundaySchool,
     activity_serving: profile.serving,
+    level: levelBrief(profile.level),
     status: profile.status,
     joined_on: day(profile.joinedOn),
     created_at: profile.createdAt,

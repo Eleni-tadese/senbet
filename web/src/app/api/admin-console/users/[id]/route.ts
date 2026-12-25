@@ -58,6 +58,19 @@ export async function PATCH(request: Request, context: Context) {
     data.gender = body.gender;
   }
 
+  // --- placing the person in a level (a grade); null takes them out
+  let levelId: number | null | undefined;
+  if ("level" in body) {
+    if (body.level === null || body.level === "") levelId = null;
+    else {
+      const wantedLevel = Number(body.level);
+      const found = Number.isInteger(wantedLevel) ? await db.level.findUnique({ where: { id: wantedLevel } }) : null;
+      if (!found) return fieldErrors({ level: ["Choose a level from the list."] });
+      if (!found.isActive && user.profile?.levelId !== found.id) return fieldErrors({ level: ["This level is switched off."] });
+      levelId = found.id;
+    }
+  }
+
   // --- changing the roles
   const allRoles = await db.role.findMany();
   const wanted = wantedRoles(current, body, allRoles.map((r) => r.name));
@@ -72,6 +85,9 @@ export async function PATCH(request: Request, context: Context) {
   const next = wanted.roles;
   await db.$transaction(async (tx) => {
     if (Object.keys(data).length) await tx.user.update({ where: { id: user.id }, data });
+    if (levelId !== undefined) {
+      await tx.memberProfile.upsert({ where: { userId: user.id }, update: { levelId }, create: { userId: user.id, levelId } });
+    }
     if (next) {
       const idOf = new Map(allRoles.map((r) => [r.name, r.id]));
       await tx.userRole.deleteMany({ where: { userId: user.id, role: { name: { notIn: next } } } });
