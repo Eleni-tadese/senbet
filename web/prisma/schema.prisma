@@ -75,6 +75,10 @@ model MemberProfile {
   userId Int  @unique @map("user_id")
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  /// The profile photo: its web address, and its name in the file storage (needed to replace or remove it).
+  photoUrl      String?   @map("photo_url") @db.VarChar(500)
+  photoStoreId  String?   @map("photo_store_id") @db.VarChar(255)
+
   /// የክርስትና ስም
   baptismalName String?   @map("baptismal_name") @db.VarChar(100)
   birthDate     DateTime? @map("birth_date") @db.Date
