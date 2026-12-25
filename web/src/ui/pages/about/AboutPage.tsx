@@ -22,7 +22,7 @@ export default function AboutPage() {
 
   // Real numbers and groups from the server (nothing here is typed in by hand)
   const [overview, setOverview] = useState<{
-    stats: { active_students: number; graduates: number; service_groups: number; families: number };
+    stats: { members: number; levels: number; teachers: number; service_departments: number };
     groups: { id: number; name: string; summary: string; photo: string | null }[];
   } | null>(null);
 
@@ -32,10 +32,10 @@ export default function AboutPage() {
 
   const stats = overview
     ? [
-        { label: t("stats_students"), value: String(overview.stats.active_students), icon: AcademicCapIcon },
-        { label: t("stats_groups"), value: String(overview.stats.service_groups), icon: UserGroupIcon },
-        { label: t("stats_families", "Families"), value: String(overview.stats.families), icon: SparklesIcon },
-        { label: t("stats_graduates_short", "Graduates"), value: String(overview.stats.graduates), icon: HeartIcon },
+        { label: t("stats_members"), value: String(overview.stats.members), icon: UserGroupIcon },
+        { label: t("lvl_title"), value: String(overview.stats.levels), icon: AcademicCapIcon },
+        { label: t("stats_teachers"), value: String(overview.stats.teachers), icon: SparklesIcon },
+        { label: t("stats_groups"), value: String(overview.stats.service_departments), icon: HeartIcon },
       ]
     : [];
   const serviceGroups = overview?.groups ?? [];

@@ -46,7 +46,7 @@
   "our_story_desc": "የእኛ ታሪክ",
   "stats_years": "የአገልግሎት ዓመታት",
   "stats_students": "ንቁ ተማሪዎች",
-  "stats_groups": "የአገልግሎት ክፍሎች",
+  "stats_groups": "የአገልግሎት ክፍላት",
   "stats_graduates": "የተመረቁ አባላት",
   "prov_teachings": "መደበኛ መንፈሳዊ ትምህርቶች እና የመጽሐፍ ቅዱስ ጥናት",
   "prov_liturgy": "ሥርዓተ ቅዳሴ እና የጸሎት ስብሰባዎች",
@@ -1157,7 +1157,7 @@
   "flt_none": "ከእነዚህ ማጣሪያዎች ጋር የሚጣጣም ሰው የለም።",
   "stats_events": "ዝግጅቶች",
   "stats_questions": "ይፋዊ ጥያቄዎች",
-  "live_title": "ኅብረቱ በቁጥር",
+  "live_title": "ሰንበት ትምህርት ቤታችን በቁጥር",
   "live_subtitle": "ከዚህ መድረክ የቀጥታ ቁጥሮች",
   "adm_nav_year": "የትምህርት ዘመን",
   "adm_nav_departments": "ትምህርት ክፍሎች",
@@ -2100,5 +2100,7 @@
   "yr_make_current": "የአሁኑ አድርግ",
   "yr_make_current_q": "{{year}} የአሁኑ የትምህርት ዘመን ይሁን?",
   "yr_year_required": "ዓመቱን በአራት አኃዝ ይጻፉ፣ ለምሳሌ 2020።",
-  "yr_dates_required": "ዘመኑ የሚጀምርበትንና የሚያልቅበትን ቀን ይምረጡ።"
+  "yr_dates_required": "ዘመኑ የሚጀምርበትንና የሚያልቅበትን ቀን ይምረጡ።",
+  "stats_members": "አባላት",
+  "stats_teachers": "መምህራን"
 }

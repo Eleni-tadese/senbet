@@ -46,7 +46,7 @@
   "our_story_desc": "Seenaa keenya",
   "stats_years": "Waggoota Tajaajilaa",
   "stats_students": "Barattoota Hirmaatu",
-  "stats_groups": "Kutaa Tajaajilaa",
+  "stats_groups": "Kutaalee tajaajilaa",
   "stats_graduates": "Eebbifamtoota Hirmaatu",
   "prov_teachings": "Barumsa hafuuraa idilee fi qo'annoo Kitaaba Qulqulluu",
   "prov_liturgy": "Tajaajila qiddaasee fi sagantaa kadhannaa",
@@ -1157,7 +1157,7 @@
   "flt_none": "Namni calaqqee kanneen waliin walsimu hin jiru.",
   "stats_events": "Taateewwan",
   "stats_questions": "Gaaffilee ifaa",
-  "live_title": "Waldaan lakkoofsaan",
+  "live_title": "Mana Barumsaa Sanbataa keenya lakkoofsaan",
   "live_subtitle": "Lakkoofsota kallattii waltajjii kanaa",
   "adm_nav_year": "Waggaa barnootaa",
   "adm_nav_departments": "Damee barnootaa",
@@ -2100,5 +2100,7 @@
   "yr_make_current": "Kan ammaa godhi",
   "yr_make_current_q": "{{year}} bara barnootaa ammaa haa ta'u?",
   "yr_year_required": "Bara lakkoofsa afuriin barreessi, fakkeenyaaf 2020.",
-  "yr_dates_required": "Guyyaa barri itti jalqabuu fi itti xumuramu fili."
+  "yr_dates_required": "Guyyaa barri itti jalqabuu fi itti xumuramu fili.",
+  "stats_members": "Miseensota",
+  "stats_teachers": "Barsiisota"
 }

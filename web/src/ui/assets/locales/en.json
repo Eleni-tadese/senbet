@@ -52,7 +52,7 @@
   "our_story_desc": "Our Story",
   "stats_years": "Years of Service",
   "stats_students": "Active Students",
-  "stats_groups": "Service Groups",
+  "stats_groups": "Service departments",
   "stats_graduates": "Graduates Impacted",
   "prov_teachings": "Regular spiritual teachings and Bible study",
   "prov_liturgy": "Liturgical services and prayer gatherings",
@@ -1157,7 +1157,7 @@
   "flt_none": "No one matches these filters.",
   "stats_events": "Events",
   "stats_questions": "Public questions",
-  "live_title": "The fellowship in numbers",
+  "live_title": "Our Sunday school in numbers",
   "live_subtitle": "Live numbers from this platform",
   "adm_nav_year": "Academic year",
   "adm_nav_departments": "Departments",
@@ -2100,5 +2100,7 @@
   "yr_make_current": "Make current",
   "yr_make_current_q": "Make {{year}} the current school year?",
   "yr_year_required": "Type the year with four digits, for example 2020.",
-  "yr_dates_required": "Choose the day the year starts and the day it ends."
+  "yr_dates_required": "Choose the day the year starts and the day it ends.",
+  "stats_members": "Members",
+  "stats_teachers": "Teachers"
 }
