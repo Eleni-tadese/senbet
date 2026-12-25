@@ -23,6 +23,10 @@ const env = {
   AUTH_SECRET: "test-only-secret-test-only-secret-0123456789",
   TEST_BASE_URL: `http://localhost:${PORT}`,
   NODE_ENV: "production",
+  // Tests never upload: with these empty the app says "file storage is not set up".
+  CLOUDINARY_CLOUD_NAME: "",
+  CLOUDINARY_API_KEY: "",
+  CLOUDINARY_API_SECRET: "",
 };
 const node = process.execPath;
 const run = (args, label) => {

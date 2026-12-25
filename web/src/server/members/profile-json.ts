@@ -1,4 +1,5 @@
 import type { MemberProfile, User } from "../../generated/prisma/client";
+import { avatarUrl } from "../files/storage.ts";
 
 const day = (date: Date | null) => (date ? date.toISOString().slice(0, 10) : null);
 
@@ -12,7 +13,7 @@ export function profileJson(profile: MemberProfile, user: User) {
     middle_name: user.middleName,
     last_name: user.lastName,
     gender: user.gender,
-    profile_image: null, // photos come in a later step
+    profile_image: avatarUrl(profile.photoUrl), // a small square version, made by the file storage
     baptismal_name: profile.baptismalName,
     birth_date: day(profile.birthDate),
     personal_phone: profile.phone,

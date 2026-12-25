@@ -30,17 +30,24 @@ export function text(body: Record<string, unknown>, key: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-/** The fields of a request, whether it was sent as JSON or as a form (the profile page sends a form). */
-export async function readFields(request: Request): Promise<Record<string, unknown>> {
+/**
+ * The fields and the files of a request, whether it was sent as JSON or as a form
+ * (the profile page sends a form, because a form can carry a photo).
+ */
+export async function readForm(request: Request): Promise<{ fields: Record<string, unknown>; files: Record<string, File> }> {
   const type = request.headers.get("content-type") ?? "";
   if (type.includes("multipart/form-data") || type.includes("application/x-www-form-urlencoded")) {
+    const fields: Record<string, unknown> = {};
+    const files: Record<string, File> = {};
     try {
-      const fields: Record<string, unknown> = {};
-      for (const [key, value] of (await request.formData()).entries()) if (typeof value === "string") fields[key] = value;
-      return fields;
+      for (const [key, value] of (await request.formData()).entries()) {
+        if (typeof value === "string") fields[key] = value;
+        else files[key] = value;
+      }
     } catch {
-      return {};
+      /* a broken form counts as an empty one */
     }
+    return { fields, files };
   }
-  return readBody(request);
+  return { fields: await readBody(request), files: {} };
 }
