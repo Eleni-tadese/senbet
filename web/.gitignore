@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma: the generated database client (rebuilt by "npx prisma generate")
+/src/generated/
