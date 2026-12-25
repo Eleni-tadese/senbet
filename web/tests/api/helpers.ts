@@ -1,0 +1,49 @@
+// Shared helpers for the API tests. They talk to the private test copy of the app
+// (started by scripts/test-api.mjs) and look into the TEST database directly.
+import pg from "pg";
+
+export const BASE = process.env.TEST_BASE_URL ?? "";
+if (!BASE) throw new Error("Run these tests with:  npm run test:api");
+
+// Every account a test makes uses this ending, so the clean-up can find exactly those rows.
+export const TEST_DOMAIN = "@senbet-test.invalid";
+export const newEmail = () => `t${Date.now()}${Math.floor(Math.random() * 1e6)}${TEST_DOMAIN}`;
+
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 2 });
+export const sql = (text: string, values: unknown[] = []) => pool.query(text, values).then((r) => r.rows);
+
+/** Remove the rows made by tests (only addresses ending in the test domain), then close the connection. */
+export async function cleanUp() {
+  await sql(`DELETE FROM "users" WHERE "email" LIKE $1`, ["%" + TEST_DOMAIN]);
+  await pool.end();
+}
+
+export async function call(method: string, path: string, body?: unknown, token?: string) {
+  const response = await fetch(BASE + path, {
+    method,
+    headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: `JWT ${token}` } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await response.json().catch(() => null);
+  return { status: response.status, data };
+}
+
+export const person = (email: string, extra: Record<string, unknown> = {}) => ({
+  email,
+  username: email,
+  first_name: "Abel",
+  middle_name: "",
+  last_name: "Tesfaye",
+  gender: "M",
+  password: "Good-pass-2026",
+  ...extra,
+});
+
+/** Register a new person and sign in. Gives back the email and the two tokens. */
+export async function signedIn(extra: Record<string, unknown> = {}) {
+  const email = newEmail();
+  const made = await call("POST", "/auth/users/", person(email, extra));
+  if (made.status !== 201) throw new Error("could not register: " + JSON.stringify(made.data));
+  const tokens = await call("POST", "/auth/jwt/create/", { username: email, password: "Good-pass-2026" });
+  return { email, id: made.data.id as number, access: tokens.data.access as string, refresh: tokens.data.refresh as string };
+}
