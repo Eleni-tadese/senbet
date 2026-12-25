@@ -92,23 +92,24 @@ const RegisterPage = () => {
     }
   };
 
-  const inputClass = "input";
+  // Slightly shorter boxes, so the whole form fits a small window without scrolling.
+  const inputClass = "input !py-2";
   const labelClass = "block text-sm font-medium text-foreground mb-1";
 
   return (
-    <div className="min-h-full bg-background py-6 px-4 flex items-center justify-center">
-      <div className="w-full max-w-2xl">
+    <div className="min-h-full bg-background py-3 px-4 flex items-center justify-center">
+      <div className="w-full max-w-3xl">
 
         <motion.div
           initial="hidden"
           animate="visible"
           variants={fadeInUp}
-          className="card"
+          className="card !p-5"
         >
-          <h1 className="text-2xl font-bold text-center text-foreground mb-1">
+          <h1 className="text-2xl font-bold text-center text-foreground">
             {t("join_senbet")}
           </h1>
-          <p className="text-center text-muted-foreground mb-4 text-sm">
+          <p className="text-center text-muted-foreground mb-3 text-sm">
             {t("create_account_to_start")}
           </p>
 
@@ -151,13 +152,13 @@ const RegisterPage = () => {
             </div>
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className={labelClass}>{t("email")} *</label>
               <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="you@example.com" className={inputClass} />
               {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email}</p>}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className={labelClass}>{t("password")} *</label>
               <div className="relative">

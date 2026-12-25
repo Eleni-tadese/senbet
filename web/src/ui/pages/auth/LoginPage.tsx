@@ -54,23 +54,23 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-full bg-background flex items-center justify-center px-4 py-6">
+    <div className="min-h-full bg-background flex items-center justify-center px-4 py-3">
       <div className="max-w-md w-full">
 
         <motion.div
           initial="hidden"
           animate="visible"
           variants={fadeInUp}
-          className="card"
+          className="card !p-5"
         >
           <h1 className="text-2xl font-bold text-center text-foreground mb-1">
             {t("welcome_back_simple")}
           </h1>
-          <p className="text-center text-muted-foreground mb-8 text-sm">
+          <p className="text-center text-muted-foreground mb-4 text-sm">
             {t("sign_in_to_account")}
           </p>
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-3">
             {formError && (
               <div role="alert" className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-3 text-sm text-destructive">
                 <ExclamationCircleIcon className="mt-0.5 h-5 w-5 flex-shrink-0" />
@@ -99,7 +99,7 @@ const LoginPage = () => {
                 autoComplete="username"
                 aria-invalid={!!showEmailError}
                 aria-describedby={showEmailError ? "email-error" : undefined}
-                className={`input ${showEmailError ? "border-destructive focus:ring-destructive/30" : ""}`}
+                className={`input !py-2 ${showEmailError ? "border-destructive focus:ring-destructive/30" : ""}`}
               />
               {showEmailError && (
                 <p id="email-error" role="alert" className="mt-1.5 flex items-start gap-1.5 text-sm text-destructive">
@@ -124,7 +124,7 @@ const LoginPage = () => {
                   autoComplete="current-password"
                   aria-invalid={!!showPasswordError}
                   aria-describedby={showPasswordError ? "password-error" : undefined}
-                  className={`input pr-10 ${showPasswordError ? "border-destructive focus:ring-destructive/30" : ""}`}
+                  className={`input !py-2 pr-10 ${showPasswordError ? "border-destructive focus:ring-destructive/30" : ""}`}
                 />
                 <button
                   type="button"
