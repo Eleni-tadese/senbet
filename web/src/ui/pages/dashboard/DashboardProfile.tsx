@@ -27,9 +27,11 @@ const DashboardProfile = () => {
       items: [
         { label: t("full_name"), value: full_name, icon: <FiUser className="h-4 w-4" /> },
         { label: t("gender_label"), value: t(gender?.toLowerCase()), icon: <FiUser className="h-4 w-4" /> },
-        { label: t("department_label", "Department"), value: profile.department, icon: <FiUser className="h-4 w-4" /> },
-        { label: t("batch_year"), value: profile.batch, icon: <FiUser className="h-4 w-4" /> },
-        { label: t("status"), value: profile.status, icon: <FiUser className="h-4 w-4" />, badge: true },
+        { label: t("prof_baptismal_name"), value: profile.baptismal_name, icon: <FiUser className="h-4 w-4" /> },
+        { label: t("prof_birth_date"), value: profile.birth_date, icon: <FiUser className="h-4 w-4" /> },
+        { label: t("prof_occupation"), value: profile.occupation, icon: <FiUser className="h-4 w-4" /> },
+        { label: t("prof_member_status"), value: t(`mstatus_${profile.member_status}`), icon: <FiUser className="h-4 w-4" /> },
+        { label: t("prof_joined_on"), value: profile.joined_on, icon: <FiUser className="h-4 w-4" /> },
       ],
     },
     {
@@ -43,11 +45,11 @@ const DashboardProfile = () => {
       ],
     },
     {
-      title: t("campus_information"),
-      icon: <FiMapPin className="h-5 w-5" />,
+      title: t("prof_sec_guardian"),
+      icon: <FiUser className="h-5 w-5" />,
       items: [
-        { label: t("dorm_block_room"), value: profile.dorm_block_room, icon: <FiMapPin className="h-4 w-4" /> },
-        { label: t("assigned_group"), value: profile.assignedGroup, icon: <FiUser className="h-4 w-4" /> },
+        { label: t("prof_guardian_name"), value: profile.guardian_name, icon: <FiUser className="h-4 w-4" /> },
+        { label: t("prof_guardian_phone"), value: profile.guardian_phone, icon: <FiPhone className="h-4 w-4" /> },
       ],
     },
     {
@@ -57,6 +59,8 @@ const DashboardProfile = () => {
         { label: t("confession_father"), value: profile.confession_father, icon: <FiHome className="h-4 w-4" /> },
         { label: t("previous_church"), value: profile.previous_church, icon: <FiHome className="h-4 w-4" /> },
         { label: t("activities_serving"), value: profile.activity_serving, icon: <FiHeart className="h-4 w-4" /> },
+        { label: t("prof_deacon"), value: profile.is_deacon ? t("prof_yes") : "", icon: <FiHome className="h-4 w-4" /> },
+        { label: t("assigned_group"), value: profile.assignedGroup, icon: <FiUser className="h-4 w-4" /> },
       ],
     },
     {
@@ -88,10 +92,10 @@ const DashboardProfile = () => {
           <Avatar src={profile.profile_image} alt={full_name} size="xl" className="h-24 w-24" />
           <div className="flex-1 text-center md:text-left">
             <h2 className="text-lg font-medium text-foreground">{full_name}</h2>
-            <p className="mt-1 text-muted-foreground">{profile.department} {profile.batch && `• ${profile.batch}`}</p>
+            {profile.baptismal_name && <p className="mt-1 text-muted-foreground">{profile.baptismal_name}</p>}
             <div className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
               <Badge variant="primary">{t("student_id")}: {id}</Badge>
-              {profile.status === "active" ? <Badge variant="success">{t("active")}</Badge> : <Badge variant="warning">{t("graduated")}</Badge>}
+              <Badge variant={profile.member_status === "MEMBER" ? "success" : "warning"}>{t(`mstatus_${profile.member_status}`)}</Badge>
             </div>
           </div>
         </div>
@@ -110,11 +114,7 @@ const DashboardProfile = () => {
                   <div className="mt-0.5 text-muted-foreground">{item.icon}</div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{item.label}</p>
-                    {item.badge ? (
-                      <Badge variant={item.value === "active" ? "success" : "default"} size="md" className="mt-1">{t(item.value?.toLowerCase()) || "—"}</Badge>
-                    ) : (
-                      <p className="mt-0.5 text-foreground">{item.value || "—"}</p>
-                    )}
+                    <p className="mt-0.5 text-foreground">{item.value || "—"}</p>
                   </div>
                 </div>
               ))}

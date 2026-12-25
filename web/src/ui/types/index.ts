@@ -201,6 +201,14 @@ previous_church: string;
 activity_serving: string;
 dorm_block_room: string;
 confession_father: string;
+// Senbet fields
+birth_date: string; // YYYY-MM-DD or ""
+occupation: string;
+guardian_name: string;
+guardian_phone: string;
+is_deacon: boolean;
+member_status: string; // LEARNER, MEMBER, AT_RISK, INACTIVE, LEFT
+joined_on: string;
 status: 'graduated' | 'active';
 assignedGroup: any | null;
 }

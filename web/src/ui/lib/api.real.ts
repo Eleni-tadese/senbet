@@ -25,7 +25,8 @@ function unwrapResults<T>(data: any): T[] {
 
 // Helper to combine user and profile
 const combineUserWithProfile = (userData: Record<string, any>, profileData: Record<string, any>, membershipData: Record<string, any> | null): AuthUser => {
-  const full_name = `${userData.first_name || ''} ${userData.middle_name || ''} ${userData.last_name || ''}`.trim();
+  // first, middle (often empty) and last name, with single spaces
+  const full_name = [userData.first_name, userData.middle_name, userData.last_name].filter(Boolean).join(' ');
 
   const status: 'graduated' | 'active' = profileData?.status === 'GRADUATED' ? 'graduated' : 'active';
 
@@ -79,6 +80,13 @@ const combineUserWithProfile = (userData: Record<string, any>, profileData: Reco
       activity_serving: profileData?.activity_serving || '',
       dorm_block_room: profileData?.dorm_block && profileData?.dorm_room ? `Block ${profileData.dorm_block} - Room ${profileData.dorm_room}` : '',
       confession_father: profileData?.confession_father || '',
+      birth_date: profileData?.birth_date || '',
+      occupation: profileData?.occupation || '',
+      guardian_name: profileData?.guardian_name || '',
+      guardian_phone: profileData?.guardian_phone || '',
+      is_deacon: Boolean(profileData?.is_deacon),
+      member_status: profileData?.status || 'LEARNER',
+      joined_on: profileData?.joined_on || '',
       status: status,
       assignedGroup: membershipData?.service_group_name || null, // populated from membership endpoint
     },
