@@ -1168,8 +1168,6 @@
   "flt_section": "ሴክሽን",
   "flt_status": "ሁኔታ",
   "flt_none": "ከእነዚህ ማጣሪያዎች ጋር የሚጣጣም ሰው የለም።",
-  "reg_full_name_error": "የራስዎን፣ የአባትዎን እና የአያትዎን ስም ይጻፉ።",
-  "reg_full_name_ph": "የራስ፣ የአባት እና የአያት ስም",
   "stats_events": "ዝግጅቶች",
   "stats_questions": "ይፋዊ ጥያቄዎች",
   "live_title": "ኅብረቱ በቁጥር",
@@ -2025,5 +2023,7 @@
   "slp_title": "የወረቀት ሂደት",
   "slp_no_name": "ገብቷል፣ ስም አልተጻፈም",
   "slp_expired": "ቀነ ገደቡ አልፏል፣ አልተጠናቀቀም",
-  "evm_delete_q": "ይህ ዝግጅት ይሰረዝ?"
+  "evm_delete_q": "ይህ ዝግጅት ይሰረዝ?",
+  "reg_first_name": "ስም",
+  "reg_last_name": "የአባት ስም"
 }

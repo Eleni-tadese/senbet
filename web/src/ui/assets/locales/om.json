@@ -1168,8 +1168,6 @@
   "flt_section": "Kutaa",
   "flt_status": "Haala",
   "flt_none": "Namni calaqqee kanneen waliin walsimu hin jiru.",
-  "reg_full_name_error": "Maqaa kee, maqaa abbaa kee fi maqaa abbaa abbaa kee barreessi.",
-  "reg_full_name_ph": "Maqaa kee, abbaa kee fi abbaa abbaa kee",
   "stats_events": "Taateewwan",
   "stats_questions": "Gaaffilee ifaa",
   "live_title": "Waldaan lakkoofsaan",
@@ -2025,5 +2023,7 @@
   "slp_title": "Adeemsa waraqaa",
   "slp_no_name": "Seeneera, maqaan hin barreeffamne",
   "slp_expired": "Yeroon darbeera, hin xumuramne",
-  "evm_delete_q": "Taateen kun haa haqamuu?"
+  "evm_delete_q": "Taateen kun haa haqamuu?",
+  "reg_first_name": "Maqaa",
+  "reg_last_name": "Maqaa abbaa"
 }

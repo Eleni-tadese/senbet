@@ -1168,8 +1168,6 @@
   "flt_section": "Section",
   "flt_status": "Status",
   "flt_none": "No one matches these filters.",
-  "reg_full_name_error": "Write your first, father's and grandfather's names.",
-  "reg_full_name_ph": "First, father's and grandfather's name",
   "stats_events": "Events",
   "stats_questions": "Public questions",
   "live_title": "The fellowship in numbers",
@@ -2025,5 +2023,7 @@
   "slp_title": "Slip progress",
   "slp_no_name": "Signed in, name not written",
   "slp_expired": "Deadline passed, not finished",
-  "evm_delete_q": "Delete this event?"
+  "evm_delete_q": "Delete this event?",
+  "reg_first_name": "First name",
+  "reg_last_name": "Last name"
 }

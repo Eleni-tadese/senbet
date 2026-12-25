@@ -19,7 +19,8 @@ const RegisterPage = () => {
   const navigate = useNavigate();
   const { register } = useAuth();
   const [formData, setFormData] = useState({
-    full_name: "",
+    first_name: "",
+    last_name: "",
     email: "",
     gender: "",
     password: "",
@@ -42,7 +43,8 @@ const RegisterPage = () => {
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    if (splitName(formData.full_name).length < 3) newErrors.full_name = t("reg_full_name_error", "Write your first, father's and grandfather's names.");
+    if (!formData.first_name.trim()) newErrors.first_name = t("field_required", { field: t("reg_first_name", "First name") });
+    if (!formData.last_name.trim()) newErrors.last_name = t("field_required", { field: t("reg_last_name", "Last name") });
     if (!formData.email) newErrors.email = t("field_required", { field: t("email") });
     if (!formData.gender) newErrors.gender = t("field_required", { field: t("gender_label") });
     if (!formData.password) newErrors.password = t("field_required", { field: t("password") });
@@ -68,11 +70,10 @@ const RegisterPage = () => {
     }
     setIsSubmitting(true);
     try {
-      const [first, middle, ...rest] = splitName(formData.full_name);
       await register({
-        first_name: first,
-        middle_name: middle,
-        last_name: rest.join(" "),
+        first_name: splitName(formData.first_name).join(" "),
+        middle_name: "",
+        last_name: splitName(formData.last_name).join(" "),
         email: formData.email,
         gender: formData.gender,
         password: formData.password,
@@ -113,18 +114,30 @@ const RegisterPage = () => {
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="sm:col-span-2">
-              <label className={labelClass}>{t("full_name_label", "Full name")} *</label>
+            <div>
+              <label className={labelClass}>{t("reg_first_name", "First name")} *</label>
               <input
                 type="text"
-                name="full_name"
-                value={formData.full_name}
+                name="first_name"
+                value={formData.first_name}
                 onChange={handleChange}
-                placeholder={t("reg_full_name_ph", "First, father's and grandfather's name")}
                 className={inputClass}
-                autoComplete="name"
+                autoComplete="given-name"
               />
-              {errors.full_name && <p className="mt-1 text-xs text-destructive">{errors.full_name}</p>}
+              {errors.first_name && <p className="mt-1 text-xs text-destructive">{errors.first_name}</p>}
+            </div>
+
+            <div>
+              <label className={labelClass}>{t("reg_last_name", "Last name")} *</label>
+              <input
+                type="text"
+                name="last_name"
+                value={formData.last_name}
+                onChange={handleChange}
+                className={inputClass}
+                autoComplete="family-name"
+              />
+              {errors.last_name && <p className="mt-1 text-xs text-destructive">{errors.last_name}</p>}
             </div>
 
             <div>
