@@ -64,7 +64,7 @@ axiosInstance.interceptors.response.use(
       if (refreshToken) {
         try {
           // Use basic axios to avoid the interceptor loop during refresh
-          const { data } = await axios.post(`${axiosInstance.defaults.baseURL}/auth/jwt/refresh/`, {
+          const { data } = await axios.post(`${axiosInstance.defaults.baseURL ?? ""}/auth/jwt/refresh/`, {
             refresh: refreshToken,
           });
 
