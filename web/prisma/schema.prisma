@@ -105,6 +105,10 @@ model MemberProfile {
   /// what the person serves in now
   serving              String? @db.VarChar(150)
 
+  /// The grade the member is in now (empty until someone places them).
+  levelId Int?   @map("level_id")
+  level   Level? @relation(fields: [levelId], references: [id], onDelete: SetNull)
+
   status   MemberStatus @default(LEARNER)
   joinedOn DateTime     @default(now()) @map("joined_on") @db.Date
   /// the language last used on the site (en, am, om)
@@ -114,4 +118,32 @@ model MemberProfile {
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   @@map("member_profiles")
+}
+
+/// What kind of learning step a level is.
+enum LevelKind {
+  PRESCHOOL /// ቅድመ መደበኛ, ages 4-6
+  GRADE     /// grades 1-12 of the national curriculum
+  COURSE    /// the older step courses (ቀዳማይ, ካልዓይ, ሣልሳይ, ራብዓይ)
+
+  @@map("level_kind")
+}
+
+/// One learning step of the Sunday school: a pre-school class, a grade, or a step course.
+/// The school keeps its own list. A level is switched off, never deleted, so old records keep their meaning.
+model Level {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique @db.VarChar(60)
+  /// the name in Amharic (optional)
+  nameAm   String?   @map("name_am") @db.VarChar(60)
+  kind     LevelKind @default(GRADE)
+  /// position in lists: smaller comes first
+  position Int       @default(0)
+  isActive Boolean   @default(true) @map("is_active")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  members MemberProfile[]
+
+  @@map("levels")
 }
