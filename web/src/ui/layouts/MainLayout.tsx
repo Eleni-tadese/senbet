@@ -28,7 +28,7 @@ export default function Layout() {
         <div className="print:hidden">
           <Navbar solid />
         </div>
-        <main className="min-h-0 flex-1 overflow-y-auto print:overflow-visible">
+        <main className="no-scrollbar min-h-0 flex-1 overflow-y-auto print:overflow-visible">
           <Outlet />
         </main>
       </div>

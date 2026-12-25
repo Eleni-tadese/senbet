@@ -93,3 +93,14 @@
            active:scale-[0.98];
   }
 }
+
+/* Hide the scroll bar but keep scrolling (wheel, touch, keyboard) for short form pages. */
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
