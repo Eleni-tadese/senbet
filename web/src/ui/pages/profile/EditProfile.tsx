@@ -47,6 +47,12 @@ const EditProfile = () => {
   // or the old value could never be removed. A box that was empty from the start is not sent at all.
   const [opened] = useState(formData);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState(p?.profile_image || "");
+  const choosePhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) { setPhoto(file); setPhotoPreview(URL.createObjectURL(file)); }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -57,6 +63,7 @@ const EditProfile = () => {
     setIsSubmitting(true);
     try {
       const fd = new FormData();
+      if (photo) fd.append("profile_image", photo);
       // [box on this page, field name on the server]
       const boxes: [keyof EditProfileFormData, string][] = [
         ["baptismal_name", "baptismal_name"], ["birth_date", "birth_date"], ["occupation", "occupation"],
@@ -126,15 +133,21 @@ const EditProfile = () => {
       </div>
 
       <div className="card">
-        <div className="mb-6 flex items-center gap-4">
-          <ProfilePicture src={p?.profile_image || ""} name={user?.full_name || ""} className="h-16 w-16 flex-shrink-0 rounded-2xl border-2 border-accent/30 text-2xl" />
-          <div>
-            <h1 className="text-xl font-bold text-foreground">{t("edit_profile")}</h1>
-            <p className="text-sm text-muted-foreground">{t("prof_intro")}</p>
-          </div>
-        </div>
+        <h1 className="text-xl font-bold text-foreground mb-1">{t("edit_profile")}</h1>
+        <p className="mb-6 text-sm text-muted-foreground">{t("prof_intro")}</p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Photo */}
+          <div className="flex items-center gap-4 sm:gap-5">
+            <ProfilePicture src={photoPreview} name={user?.full_name || ""} className="h-20 w-20 flex-shrink-0 rounded-2xl border-2 border-accent/30 text-3xl" />
+            <div className="min-w-0 flex-1">
+              <label className={labelClass} htmlFor="f-photo">{t("change_photo")}</label>
+              <input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={choosePhoto}
+                className="block w-full max-w-full text-sm text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-accent-foreground hover:file:bg-accent-hover file:cursor-pointer" />
+              <p className={hintClass}>{t("prof_photo_hint", "A clear photo of your face. Without one, your first initial is shown.")}</p>
+            </div>
+          </div>
+
           <Section title={t("prof_sec_about", "About you")} hint={t("prof_sec_about_hint")}>
             {fixed(t("full_name_label"), user?.full_name || "")}
             {fixed(t("email_address"), user?.email || "")}
