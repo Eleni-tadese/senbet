@@ -23,7 +23,8 @@ One Next.js project that holds both the screens and the API.
 | Command | What it does |
 |---|---|
 | `npm run dev` | Run the app at http://localhost:3000 |
-| `npm test` | Run the tests |
+| `npm test` | Run the fast tests (no database) |
+| `npm run test:api` | Run the API tests against the test database (`.env.test`), never the real one |
 | `npx tsc --noEmit` | Type-check |
 | `npm run build` | Build for production |
 | `npm run db:migrate` | Apply new migration files to the database |
