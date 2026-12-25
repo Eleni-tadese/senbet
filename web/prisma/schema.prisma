@@ -27,7 +27,8 @@ model User {
   lastLogin  DateTime? @map("last_login") @db.Timestamptz(6)
   dateJoined DateTime  @default(now()) @map("date_joined") @db.Timestamptz(6)
 
-  roles UserRole[]
+  roles   UserRole[]
+  profile MemberProfile?
 
   @@map("users")
 }
@@ -55,4 +56,58 @@ model UserRole {
 
   @@unique([userId, roleId])
   @@map("user_roles")
+}
+
+/// Where a person is on the way to membership (see docs, section 3.2).
+enum MemberStatus {
+  LEARNER   /// taking the first course, not yet a full member
+  MEMBER    /// confirmed member
+  AT_RISK   /// missed several weeks; someone should follow up
+  INACTIVE  /// stopped coming after follow-up
+  LEFT      /// left, moved to another Sunday school, or was removed
+
+  @@map("member_status")
+}
+
+/// The Sunday school details of one person (one per user). Never deleted: only the status changes.
+model MemberProfile {
+  id     Int  @id @default(autoincrement())
+  userId Int  @unique @map("user_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// የክርስትና ስም
+  baptismalName String?   @map("baptismal_name") @db.VarChar(100)
+  birthDate     DateTime? @map("birth_date") @db.Date
+
+  phone      String? @db.VarChar(20)
+  telegram   String? @db.VarChar(50)
+  address    String? @db.VarChar(255)
+  /// school or work
+  occupation String? @db.VarChar(150)
+  smsOptIn   Boolean @default(false) @map("sms_opt_in")
+
+  /// Parent or guardian: required for a member younger than 18.
+  guardianName  String? @map("guardian_name") @db.VarChar(100)
+  guardianPhone String? @map("guardian_phone") @db.VarChar(20)
+
+  emergencyName     String? @map("emergency_name") @db.VarChar(100)
+  emergencyPhone    String? @map("emergency_phone") @db.VarChar(20)
+  emergencyRelation String? @map("emergency_relation") @db.VarChar(50)
+
+  /// የንስሐ አባት
+  confessionFather     String? @map("confession_father") @db.VarChar(100)
+  isDeacon             Boolean @default(false) @map("is_deacon")
+  previousSundaySchool String? @map("previous_sunday_school") @db.VarChar(150)
+  /// what the person serves in now
+  serving              String? @db.VarChar(150)
+
+  status   MemberStatus @default(LEARNER)
+  joinedOn DateTime     @default(now()) @map("joined_on") @db.Date
+  /// the language last used on the site (en, am, om)
+  language String       @default("en") @db.VarChar(2)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("member_profiles")
 }
