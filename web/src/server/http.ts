@@ -51,3 +51,32 @@ export async function readForm(request: Request): Promise<{ fields: Record<strin
   }
   return { fields: await readBody(request), files: {} };
 }
+
+/**
+ * One page of a long list, in the shape the screens expect:
+ * { count, next, previous, results }. The page number comes from ?page=, the size from ?page_size= (at most 100).
+ */
+export function pageWindow(request: Request, defaultSize = 20) {
+  const url = new URL(request.url);
+  const number = (key: string, fallback: number) => {
+    const n = Number.parseInt(url.searchParams.get(key) ?? "", 10);
+    return Number.isFinite(n) && n > 0 ? n : fallback;
+  };
+  const size = Math.min(number("page_size", defaultSize), 100);
+  const page = number("page", 1);
+  const link = (target: number) => {
+    const u = new URL(url);
+    u.searchParams.set("page", String(target));
+    return u.toString();
+  };
+  return {
+    skip: (page - 1) * size,
+    take: size,
+    wrap: <T>(count: number, results: T[]) => ({
+      count,
+      next: page * size < count ? link(page + 1) : null,
+      previous: page > 1 ? link(page - 1) : null,
+      results,
+    }),
+  };
+}
