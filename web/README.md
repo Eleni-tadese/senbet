@@ -28,3 +28,4 @@ One Next.js project that holds both the screens and the API.
 | `npx tsc --noEmit` | Type-check |
 | `npm run build` | Build for production |
 | `npm run db:migrate` | Apply new migration files to the database |
+| `npm run make-admin -- someone@example.com` | Show who would become Super Admin; with `$env:CONFIRM = "yes"` really do it |
