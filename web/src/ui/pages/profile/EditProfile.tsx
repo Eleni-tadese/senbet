@@ -7,6 +7,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import Swal from "../../lib/popup";
 import { useTranslation } from "react-i18next";
 import { api } from "../../lib/api";
+import EthiopianDateField from "../../components/ui/EthiopianDateField";
 
 type EditProfileFormData = {
   baptismal_name: string; birth_date: string; occupation: string;
@@ -139,7 +140,11 @@ const EditProfile = () => {
             {fixed(t("email_address"), user?.email || "")}
             {fixed(t("gender_label"), genderLabel)}
             {text("baptismal_name", t("prof_baptismal_name"), t("prof_baptismal_ph"), { optional: true })}
-            {text("birth_date", t("prof_birth_date"), "", { type: "date", hint: t("prof_birth_hint") })}
+            <div>
+              <label className={labelClass} htmlFor="f-birth_date">{t("prof_birth_date")}</label>
+              <EthiopianDateField id="f-birth_date" value={formData.birth_date} onChange={(iso) => setFormData((prev) => ({ ...prev, birth_date: iso }))} />
+              <p className={hintClass}>{t("prof_birth_hint")}</p>
+            </div>
             {text("occupation", t("prof_occupation"), t("prof_occupation_ph"), { optional: true })}
           </Section>
 

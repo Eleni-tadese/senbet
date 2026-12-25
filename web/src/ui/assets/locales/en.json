@@ -2029,7 +2029,7 @@
   "prof_baptismal_name": "Baptism name",
   "prof_baptismal_ph": "e.g. Gebre Mariam",
   "prof_birth_date": "Date of birth",
-  "prof_birth_hint": "Used to place you in the right age group.",
+  "prof_birth_hint": "In the Ethiopian calendar. Used to place you in the right age group.",
   "prof_occupation": "School or work",
   "prof_occupation_ph": "e.g. Grade 9 student, Nurse",
   "prof_sec_guardian": "Parent or guardian",
@@ -2045,5 +2045,9 @@
   "mstatus_MEMBER": "Member",
   "mstatus_AT_RISK": "Needs follow-up",
   "mstatus_INACTIVE": "Inactive",
-  "mstatus_LEFT": "Left"
+  "mstatus_LEFT": "Left",
+  "date_day": "Day",
+  "date_month": "Month",
+  "date_year": "Year",
+  "date_not_real": "This date does not exist in the Ethiopian calendar."
 }

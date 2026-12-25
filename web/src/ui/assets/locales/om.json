@@ -2029,7 +2029,7 @@
   "prof_baptismal_name": "Maqaa kiristinnaa",
   "prof_baptismal_ph": "fkn. Gebre Mariam",
   "prof_birth_date": "Guyyaa dhalootaa",
-  "prof_birth_hint": "Garee umrii sirrii keessatti si ramaduuf gargaara.",
+  "prof_birth_hint": "Dhaha Itoophiyaatiin. Garee umrii sirrii keessatti si ramaduuf gargaara.",
   "prof_occupation": "Barnoota ykn hojii",
   "prof_occupation_ph": "fkn. Barataa kutaa 9, Narsii",
   "prof_sec_guardian": "Warra ykn guddisaa",
@@ -2045,5 +2045,9 @@
   "mstatus_MEMBER": "Miseensa",
   "mstatus_AT_RISK": "Hordoffii barbaada",
   "mstatus_INACTIVE": "Kan hin hirmaanne",
-  "mstatus_LEFT": "Kan gadhiise"
+  "mstatus_LEFT": "Kan gadhiise",
+  "date_day": "Guyyaa",
+  "date_month": "Ji'a",
+  "date_year": "Bara",
+  "date_not_real": "Guyyaan kun dhaha Itoophiyaa keessa hin jiru."
 }

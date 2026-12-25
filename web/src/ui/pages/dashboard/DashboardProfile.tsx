@@ -4,10 +4,11 @@ import { Card, SectionHeader } from "../../components/ui/Card";
 import { Avatar } from "../../components/ui/Avatar";
 import Badge from "../../components/ui/Badge";
 import { useTranslation } from "react-i18next";
+import { formatEthiopian } from "../../lib/ethiopianDate";
 import { FiUser, FiMail, FiPhone, FiMapPin, FiHeart, FiEdit, FiMessageCircle, FiHome } from "react-icons/fi";
 
 const DashboardProfile = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
 
   if (!user) {
@@ -28,10 +29,10 @@ const DashboardProfile = () => {
         { label: t("full_name"), value: full_name, icon: <FiUser className="h-4 w-4" /> },
         { label: t("gender_label"), value: t(gender?.toLowerCase()), icon: <FiUser className="h-4 w-4" /> },
         { label: t("prof_baptismal_name"), value: profile.baptismal_name, icon: <FiUser className="h-4 w-4" /> },
-        { label: t("prof_birth_date"), value: profile.birth_date, icon: <FiUser className="h-4 w-4" /> },
+        { label: t("prof_birth_date"), value: formatEthiopian(profile.birth_date, i18n.language), icon: <FiUser className="h-4 w-4" /> },
         { label: t("prof_occupation"), value: profile.occupation, icon: <FiUser className="h-4 w-4" /> },
         { label: t("prof_member_status"), value: t(`mstatus_${profile.member_status}`), icon: <FiUser className="h-4 w-4" /> },
-        { label: t("prof_joined_on"), value: profile.joined_on, icon: <FiUser className="h-4 w-4" /> },
+        { label: t("prof_joined_on"), value: formatEthiopian(profile.joined_on, i18n.language), icon: <FiUser className="h-4 w-4" /> },
       ],
     },
     {

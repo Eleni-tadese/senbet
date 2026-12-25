@@ -2029,7 +2029,7 @@
   "prof_baptismal_name": "የክርስትና ስም",
   "prof_baptismal_ph": "ለምሳሌ ገብረ ማርያም",
   "prof_birth_date": "የትውልድ ቀን",
-  "prof_birth_hint": "በትክክለኛው የዕድሜ ክፍል ለመመደብ ይጠቅማል።",
+  "prof_birth_hint": "በኢትዮጵያ አቆጣጠር። በትክክለኛው የዕድሜ ክፍል ለመመደብ ይጠቅማል።",
   "prof_occupation": "ትምህርት ወይም ሥራ",
   "prof_occupation_ph": "ለምሳሌ የ9ኛ ክፍል ተማሪ፣ ነርስ",
   "prof_sec_guardian": "ወላጅ ወይም አሳዳጊ",
@@ -2045,5 +2045,9 @@
   "mstatus_MEMBER": "አባል",
   "mstatus_AT_RISK": "ክትትል ያስፈልጋል",
   "mstatus_INACTIVE": "የማይሳተፍ",
-  "mstatus_LEFT": "የለቀቀ"
+  "mstatus_LEFT": "የለቀቀ",
+  "date_day": "ቀን",
+  "date_month": "ወር",
+  "date_year": "ዓ.ም",
+  "date_not_real": "ይህ ቀን በኢትዮጵያ አቆጣጠር የለም።"
 }
