@@ -147,3 +147,18 @@ model Level {
 
   @@map("levels")
 }
+
+/// One school year, named by its Ethiopian year (for example 2019). Exactly one is the current year.
+/// Never deleted: lessons, attendance and results belong to a year.
+model AcademicYear {
+  id        Int      @id @default(autoincrement())
+  /// the Ethiopian year, e.g. 2019
+  year      Int      @unique
+  startDate DateTime @map("start_date") @db.Date
+  endDate   DateTime @map("end_date") @db.Date
+  isCurrent Boolean  @default(false) @map("is_current")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("academic_years")
+}
