@@ -70,3 +70,24 @@ test("a member cannot change their own status or someone else's profile", async 
   assert.equal(tried.data.user, me.id);
   assert.equal((await call("GET", ME, undefined, other.access)).data.baptismal_name, null);
 });
+
+test("a photo must be a picture; without file storage it is refused and nothing else is saved", async () => {
+  const me = await signedIn();
+  const send = async (file: Blob, name: string) => {
+    const form = new FormData();
+    form.append("baptismal_name", "Should not be saved");
+    form.append("profile_image", file, name);
+    const response = await fetch(BASE + ME, { method: "PATCH", headers: { Authorization: `JWT ${me.access}` }, body: form });
+    return { status: response.status, data: await response.json() };
+  };
+  const notPicture = await send(new Blob(["hello"], { type: "application/pdf" }), "note.pdf");
+  assert.equal(notPicture.status, 400);
+  assert.match(notPicture.data.profile_image[0], /JPG, PNG or WebP/);
+  // a real-looking picture, but the test app has no file storage: refused, never uploaded
+  const picture = await send(new Blob([new Uint8Array(2000)], { type: "image/png" }), "me.png");
+  assert.equal(picture.status, 400);
+  assert.match(picture.data.profile_image[0], /not set up/);
+  const now = await call("GET", ME, undefined, me.access);
+  assert.equal(now.data.baptismal_name, null);
+  assert.equal(now.data.profile_image, null);
+});
