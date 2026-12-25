@@ -105,7 +105,9 @@ Rules carried over from Finot (the owner decided them; keep them):
 - The school's own details (email, phone, map place, social links) are in `web/src/ui/lib/site.ts`. They are empty until the owner gives them; empty values are not shown.
 - Still to reword later: general words from the campus fellowship ("fellowship", "campus", "university", "batch", families) in the text files; they belong to the step where each screen is changed for Senbet. The Afaan Oromo texts written for Senbet need a native review.
 - The owner has created the new Neon database; its address is in `web/.env` (never print it).
-- Next step: add Prisma and the first models (user/member, role), then sign-up and sign-in routes (`/auth/users/`, `/auth/jwt/create/`) matching `reference/finot/backend/student`.
+- 2026-12-25: Prisma **7.10.1** added (not 8: Prisma 8 is a different, cloud-centred tool; stay on 7). Files: `web/prisma.config.ts`, `web/prisma/schema.prisma` (tables `users`, `roles`, `user_roles`, modelled on Finot's `core/models.py`), `web/src/server/db.ts` (the shared client, uses `@prisma/adapter-pg`), generated client in `web/src/generated/prisma/` (not in git; `npm install` rebuilds it).
+- Migrations: write the SQL file without touching the database (`npx prisma migrate diff --from-migrations prisma/migrations --to-schema prisma/schema.prisma --script`, or `--from-empty` for the first), put it in `web/prisma/migrations/<time>_<name>/migration.sql`, and the **owner** runs `npm run db:migrate`. The first migration also inserts the 8 role names (Finot's names for now).
+- Next step: after the owner says the tables are created, build sign-up and sign-in (`/auth/users/`, `/auth/jwt/create/`, `/auth/jwt/refresh/`, `/auth/users/me/`) with the same JSON as Finot (`reference/finot/backend/core/serializers.py`, djoser + SimpleJWT, header `JWT <token>`, login by email).
 - Open questions for the Sunday school committee are in section 11 of the documentation. Until they are answered, use the starting values in the documentation and keep them as settings.
 
 Keep this "State" section up to date at the end of each working session.
