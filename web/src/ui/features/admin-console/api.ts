@@ -1,6 +1,7 @@
 import axiosInstance from "../../lib/axios";
 import type { PersonCard } from "../../components/people/StudentCard";
 import type { Credential } from "./slips";
+import type { Level } from "../../lib/levels";
 import type {
   AdminGroup, AdminUser, AssignParentsResult, ParentCandidates, FamilyRow, ImportBatchRow, ImportPreview, ImportRow, SlipProgress, Counselor, SubAdminRole, DistributionBatch, DistributionOverview, DistributionPreview, DistributionSetup, PlanResult, PlanRules, ParentPool, Overview,
   Curriculum, SemesterCourseRow, DonationsPage, UserFilterOptions, Department, AcademicYearData, Paginated, PrivateQuestion, RoleOption, SmsLogRow, SmsSettings, Specialization, EmailSettings, EmailOutboxRow,
@@ -79,7 +80,7 @@ export const adminApi = {
   updateUser: (
     id: number,
     body: {
-      is_active?: boolean; roles?: string[]; add_role?: string; remove_role?: string;
+      is_active?: boolean; roles?: string[]; add_role?: string; remove_role?: string; level?: number | null;
       batch_year?: number | null; department?: string; student_status?: string;
       first_name?: string; middle_name?: string; last_name?: string; gender?: "M" | "F"; email?: string;
     },
@@ -149,6 +150,9 @@ export const adminApi = {
   retryFailedEmails: () => axiosInstance.post<{ retried: number }>(`${C}/email/outbox/retry/`).then((r) => r.data),
   sendEmailsNow: () => axiosInstance.post<{ started: boolean }>(`${C}/email/outbox/send/`).then((r) => r.data),
   // Departments and the yearly rollover
+  levels: () => axiosInstance.get<Level[]>(`${C}/levels/`).then((r) => r.data),
+  createLevel: (body: Record<string, unknown>) => axiosInstance.post<Level>(`${C}/levels/`, body).then((r) => r.data),
+  updateLevel: (id: number, body: Record<string, unknown>) => axiosInstance.patch<Level>(`${C}/levels/${id}/`, body).then((r) => r.data),
   departments: () => axiosInstance.get<Department[]>(`${C}/departments/`).then((r) => r.data),
   createDepartment: (body: { name: string; years: number; is_stage?: boolean; leads_to?: number[] }) =>
     axiosInstance.post<Department>(`${C}/departments/`, body).then((r) => r.data),

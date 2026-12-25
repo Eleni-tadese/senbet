@@ -16,6 +16,7 @@ import AdminGroupsPage from "../features/admin-console/components/ServiceGroupsA
 import AdminCoursesPage from "../features/admin-console/components/CoursesAdminPage";
 import AdminYearPage from "../features/admin-console/components/AcademicYearPage";
 import AdminDepartmentsPage from "../features/admin-console/components/DepartmentsPage";
+import AdminLevelsPage from "../features/admin-console/components/LevelsPage";
 import AdminUsersPage from "../features/admin-console/components/UsersPage";
 import AdminQaPage from "../features/admin-console/components/QaAdminPage";
 import AdminFamiliesPage from "../features/admin-console/components/FamiliesAdminPage";
@@ -124,6 +125,7 @@ export default function AppRoutes() {
                 <Route path="admin/events" element={<AdminEventsPage />} />
                 <Route path="admin/year" element={<AdminYearPage />} />
                 <Route path="admin/departments" element={<AdminDepartmentsPage />} />
+                <Route path="admin/grades" element={<AdminLevelsPage />} />
                 <Route path="admin/sub-admins" element={<AdminSubAdminsPage />} />
                 <Route path="admin/users" element={<AdminUsersPage />} />
                 <Route path="admin/qa" element={<AdminQaPage />} />
