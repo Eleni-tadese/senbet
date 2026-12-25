@@ -37,8 +37,12 @@ rl._writeToOutput = (text) => {
 const lines = rl[Symbol.asyncIterator]();
 async function ask(text, hide = false) {
   question = text;
-  rl.setPrompt(text);
-  rl.prompt();
+  if (process.stdin.isTTY) {
+    rl.setPrompt(text); // in a real terminal the question is kept on the line while you correct what you type
+    rl.prompt();
+  } else {
+    process.stdout.write(text); // answers fed in from a file or a test
+  }
   hidden = hide;
   const { value } = await lines.next();
   hidden = false;
