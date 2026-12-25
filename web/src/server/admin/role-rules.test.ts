@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { roleChangeProblem, switchOffProblem, wantedRoles } from "./role-rules.ts";
 
-const VALID = ["Student", "SuperAdmin", "EventManager", "QACounselor"];
+const VALID = ["Student", "SuperAdmin", "EventOrganizer", "Counselor"];
 
 test("roles can be replaced, or changed one at a time", () => {
-  assert.deepEqual(wantedRoles(["EventManager"], { roles: ["QACounselor", "Student", "Student"] }, VALID), { roles: ["QACounselor", "Student"] });
-  assert.deepEqual(wantedRoles(["EventManager"], { add_role: "QACounselor" }, VALID), { roles: ["EventManager", "QACounselor"] });
-  assert.deepEqual(wantedRoles(["EventManager", "QACounselor"], { remove_role: "EventManager" }, VALID), { roles: ["QACounselor"] });
-  assert.deepEqual(wantedRoles(["EventManager"], { first_name: "Abel" }, VALID), { roles: null });
+  assert.deepEqual(wantedRoles(["EventOrganizer"], { roles: ["Counselor", "Student", "Student"] }, VALID), { roles: ["Counselor", "Student"] });
+  assert.deepEqual(wantedRoles(["EventOrganizer"], { add_role: "Counselor" }, VALID), { roles: ["Counselor", "EventOrganizer"] });
+  assert.deepEqual(wantedRoles(["EventOrganizer", "Counselor"], { remove_role: "EventOrganizer" }, VALID), { roles: ["Counselor"] });
+  assert.deepEqual(wantedRoles(["EventOrganizer"], { first_name: "Abel" }, VALID), { roles: null });
 });
 
 test("unknown role names are refused", () => {
@@ -25,7 +25,7 @@ test("a Super Admin cannot remove their own role", () => {
 test("the last Super Admin cannot be removed", () => {
   assert.ok(roleChangeProblem({ isSelf: false, current: ["SuperAdmin"], next: [], otherSuperAdmins: 0 }));
   assert.equal(roleChangeProblem({ isSelf: false, current: ["SuperAdmin"], next: [], otherSuperAdmins: 1 }), null);
-  assert.equal(roleChangeProblem({ isSelf: true, current: ["SuperAdmin"], next: ["SuperAdmin", "EventManager"], otherSuperAdmins: 0 }), null);
+  assert.equal(roleChangeProblem({ isSelf: true, current: ["SuperAdmin"], next: ["SuperAdmin", "EventOrganizer"], otherSuperAdmins: 0 }), null);
 });
 
 test("nobody switches off their own account or the last active Super Admin", () => {

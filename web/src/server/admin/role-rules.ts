@@ -5,15 +5,24 @@ export const SUPER_ADMIN = "SuperAdmin";
 
 /** The names shown for each role. */
 export const ROLE_LABELS: Record<string, string> = {
-  Student: "Student",
-  SuperAdmin: "Super Admin",
-  ServiceAdmin: "Service Admin",
-  FamilyAdmin: "Family Admin",
-  QACounselor: "QA Counselor",
-  QAModerator: "QA Moderator",
-  CourseCoordinator: "Course Coordinator",
-  EventManager: "Event Manager",
+  SuperAdmin: "System administrator",
+  Chairperson: "Chairperson",
+  Secretary: "Secretary",
+  EducationHead: "Education head",
+  Teacher: "Teacher",
+  HymnLeader: "Hymn leader",
+  MemberAffairs: "Member affairs",
+  DepartmentHead: "Department head",
+  EventOrganizer: "Event organiser",
+  CommunicationOfficer: "Communication officer",
+  Counselor: "Counsellor",
+  Treasurer: "Treasurer",
+  Auditor: "Auditor",
+  ParishViewer: "Parish council viewer",
 };
+
+/** The order roles are listed in. */
+export const ROLE_ORDER = Object.keys(ROLE_LABELS);
 
 /**
  * The full list of roles a request asks for.

@@ -38,23 +38,23 @@ test("a Super Admin sees the list, one page at a time, and can search", async ()
 test("a Super Admin gives and takes roles, and the person sees them", async () => {
   const admin = await signedInWithRoles("SuperAdmin");
   const other = await signedIn();
-  const given = await call("PATCH", `${USERS}${other.id}/`, { add_role: "EventManager" }, admin.access);
+  const given = await call("PATCH", `${USERS}${other.id}/`, { add_role: "EventOrganizer" }, admin.access);
   assert.equal(given.status, 200);
-  assert.deepEqual(given.data.roles, ["EventManager"]);
-  assert.deepEqual((await call("GET", "/auth/users/me/", undefined, other.access)).data.roles, ["EventManager"]);
-  const replaced = await call("PATCH", `${USERS}${other.id}/`, { roles: ["QACounselor", "CourseCoordinator"] }, admin.access);
-  assert.deepEqual(replaced.data.roles, ["CourseCoordinator", "QACounselor"]);
-  const taken = await call("PATCH", `${USERS}${other.id}/`, { remove_role: "QACounselor" }, admin.access);
-  assert.deepEqual(await rolesOf(other.id), ["CourseCoordinator"]);
+  assert.deepEqual(given.data.roles, ["EventOrganizer"]);
+  assert.deepEqual((await call("GET", "/auth/users/me/", undefined, other.access)).data.roles, ["EventOrganizer"]);
+  const replaced = await call("PATCH", `${USERS}${other.id}/`, { roles: ["Counselor", "EducationHead"] }, admin.access);
+  assert.deepEqual(replaced.data.roles, ["Counselor", "EducationHead"]);
+  const taken = await call("PATCH", `${USERS}${other.id}/`, { remove_role: "Counselor" }, admin.access);
+  assert.deepEqual(await rolesOf(other.id), ["EducationHead"]);
   assert.equal(taken.status, 200);
 });
 
 test("an unknown role is refused and nothing changes", async () => {
   const admin = await signedInWithRoles("SuperAdmin");
-  const other = await signedInWithRoles("EventManager");
-  const bad = await call("PATCH", `${USERS}${other.id}/`, { roles: ["EventManager", "King"], first_name: "Changed" }, admin.access);
+  const other = await signedInWithRoles("EventOrganizer");
+  const bad = await call("PATCH", `${USERS}${other.id}/`, { roles: ["EventOrganizer", "King"], first_name: "Changed" }, admin.access);
   assert.equal(bad.status, 400);
-  assert.deepEqual(await rolesOf(other.id), ["EventManager"]);
+  assert.deepEqual(await rolesOf(other.id), ["EventOrganizer"]);
   assert.equal((await sql(`SELECT "first_name" FROM "users" WHERE "id" = $1`, [other.id]))[0].first_name, "Abel");
 });
 
@@ -65,7 +65,7 @@ test("a Super Admin cannot remove their own role or switch themselves off", asyn
   assert.equal((await call("PATCH", `${USERS}${admin.id}/`, { is_active: false }, admin.access)).status, 400);
   assert.deepEqual(await rolesOf(admin.id), ["SuperAdmin"]);
   // adding another role to themselves is fine
-  assert.equal((await call("PATCH", `${USERS}${admin.id}/`, { add_role: "EventManager" }, admin.access)).status, 200);
+  assert.equal((await call("PATCH", `${USERS}${admin.id}/`, { add_role: "EventOrganizer" }, admin.access)).status, 200);
 });
 
 test("switching an account off stops its sign-in; the record stays", async () => {
@@ -86,7 +86,7 @@ test("the overview counts people and roles", async () => {
   assert.ok(overview.data.users.total >= 1);
   assert.ok(overview.data.users.by_role.SuperAdmin >= 1);
   const roles = await call("GET", "/api/admin-console/roles/", undefined, admin.access);
-  assert.ok(roles.data.some((r: { name: string; label: string }) => r.name === "SuperAdmin" && r.label === "Super Admin"));
+  assert.ok(roles.data.some((r: { name: string; label: string }) => r.name === "SuperAdmin" && r.label === "System administrator"));
 });
 
 test("the make-admin command previews first and changes only when confirmed", async () => {
