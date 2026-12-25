@@ -21,7 +21,8 @@ export function checkNewUser(body: Record<string, unknown>): { user: NewUser } |
   const password = typeof body.password === "string" ? body.password : "";
   const gender = get("gender");
 
-  for (const key of ["first_name", "middle_name", "last_name"]) if (!get(key)) errors[key] = [REQUIRED];
+  // First name and last name (father's name) are needed; a middle name is optional.
+  for (const key of ["first_name", "last_name"]) if (!get(key)) errors[key] = [REQUIRED];
   for (const key of ["first_name", "middle_name", "last_name"]) if (get(key).length > 150) errors[key] = ["Ensure this field has no more than 150 characters."];
   if (!email) errors.email = [REQUIRED];
   else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = ["Enter a valid email address."];

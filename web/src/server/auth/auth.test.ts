@@ -51,7 +51,13 @@ test("a good sign-up form is accepted, email in small letters", () => {
 test("missing fields are reported one by one", () => {
   const result = checkNewUser({ email: "abel@example.com", password: "good-pass-2026" });
   assert.ok("errors" in result);
-  assert.deepEqual(Object.keys(result.errors).sort(), ["first_name", "gender", "last_name", "middle_name"]);
+  assert.deepEqual(Object.keys(result.errors).sort(), ["first_name", "gender", "last_name"]);
+});
+
+test("first and last name are enough (no middle name)", () => {
+  const result = checkNewUser({ ...form, middle_name: "" });
+  assert.ok("user" in result);
+  assert.equal(result.user.middleName, "");
 });
 
 test("a bad email, gender or password is refused", () => {
