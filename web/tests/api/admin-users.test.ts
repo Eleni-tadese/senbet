@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { after, test } from "node:test";
-import { call, cleanUp, signedIn, signedInWithRoles, sql } from "./helpers.ts";
+import { call, cleanUp, newEmail, signedIn, signedInWithRoles, sql } from "./helpers.ts";
 
 after(cleanUp);
 const USERS = "/api/admin-console/users/";
@@ -102,4 +102,34 @@ test("the make-admin command previews first and changes only when confirmed", as
   assert.deepEqual(await rolesOf(me.id), ["SuperAdmin"]);
   assert.match(run(true).stdout, /already a Super Admin/);
   assert.notEqual(run(true, "nobody@senbet-test.invalid").status, 0);
+});
+
+test("the create-admin command makes a Super Admin who can sign in", async () => {
+  const email = newEmail();
+  const run = (answers: string[], address = email) =>
+    spawnSync(process.execPath, ["scripts/create-admin.mjs", address, "--test"], { encoding: "utf8", input: answers.join("\n") + "\n" });
+
+  // passwords that differ, or a weak password: nothing is created
+  assert.notEqual(run(["Hana", "Girma", "F", "Good-pass-2026", "Other-pass-2026"]).status, 0);
+  assert.notEqual(run(["Hana", "Girma", "F", "123", "123"]).status, 0);
+  assert.equal((await sql(`SELECT 1 FROM "users" WHERE "email" = $1`, [email])).length, 0);
+
+  const done = run(["Hana", "Girma", "f", "Good-pass-2026", "Good-pass-2026"]);
+  assert.equal(done.status, 0, done.stderr);
+  assert.match(done.stdout, /DONE/);
+  assert.ok(!done.stdout.includes("Good-pass-2026"));
+
+  const row = (await sql(`SELECT "id", "password", "gender" FROM "users" WHERE "email" = $1`, [email]))[0];
+  assert.ok(row.password.startsWith("scrypt$"));
+  assert.equal(row.gender, "F");
+  assert.deepEqual(await rolesOf(row.id), ["SuperAdmin"]);
+  assert.equal((await sql(`SELECT 1 FROM "member_profiles" WHERE "user_id" = $1`, [row.id])).length, 1);
+
+  // the new administrator signs in on the website and reaches the admin pages
+  const tokens = await call("POST", "/auth/jwt/create/", { username: email, password: "Good-pass-2026" });
+  assert.equal(tokens.status, 200);
+  assert.equal((await call("GET", USERS, undefined, tokens.data.access)).status, 200);
+
+  // the same email again is refused
+  assert.notEqual(run(["Hana", "Girma", "F", "Good-pass-2026", "Good-pass-2026"]).status, 0);
 });
