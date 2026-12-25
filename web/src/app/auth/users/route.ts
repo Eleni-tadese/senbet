@@ -28,6 +28,7 @@ export async function POST(request: Request) {
       middleName: u.middleName,
       lastName: u.lastName,
       gender: u.gender,
+      profile: { create: {} }, // every account has a member profile from the start
     },
   });
   return json(
