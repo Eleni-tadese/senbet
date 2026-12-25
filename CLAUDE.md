@@ -92,6 +92,28 @@ Rules carried over from Finot (the owner decided them; keep them):
 - Never commit `.env` files, databases, or `node_modules`.
 - Work on branch `dev`; move `main` forward only when checks pass.
 
+## Resume here (written 2026-12-26, end of the working day)
+
+Read this first, then the dated notes under "State" for the details.
+
+**Done and working for the owner:** the Next.js app with all screens carried over and renamed to Senbet; register and sign-in; member profile with the Senbet fields, Ethiopian dates and photo (Cloudinary); the first administrator (`create-admin`); the Users & roles admin page; Senbet's 14 roles; grades (levels); academic years; real numbers on the home and about pages. 43 fast tests and 37 API tests pass.
+
+**Plan (the owner agreed to this order).** Steps 1–5 are done:
+1. member profile ✔ 2. administrator ✔ 3. Senbet roles ✔ 4. grades and academic year ✔ 5. home page numbers ✔
+6. **service departments (ክፍላት) — NEXT**
+7. lessons and attendance 8. events and attendance 9. member follow-up (new) 10. exams and promotion (new)
+11. hymns and library 12. announcements, contributions, reports 13. clean-up (families, slips, year choice, unused Finot pages) 14. put it online. The phone app comes after.
+
+**To check with the owner at the start of the next session:**
+- Was the migration `20261226180000_academic_years` applied to the real database? (Stop the app, `npm run db:migrate`, start the app.) A read-only `npx prisma migrate status` shows it.
+- The owner tests each step on the real app and reports; ask how the last tests went (academic year page, home page numbers).
+
+**How a step goes (the routine that has worked):**
+1. Read the matching Finot code in `reference/finot/` and the documentation section.
+2. Schema change → migration file written offline → pure rules in `web/src/server/…` with `npm test` → routes → `npm run test:api` (applies the migration to the TEST database) → screens → look at them in a browser on the test copy (Playwright, `scripts/test-api.mjs` pattern) → small commits → push `dev`.
+3. Give the owner: the migration command (stop app, migrate, start app), where each change is written, and a click-by-click test.
+4. Update this file.
+
 ## State
 
 - 2026-12-24: documentation written; Finot reference copied in; git started.
