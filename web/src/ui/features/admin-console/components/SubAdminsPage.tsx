@@ -14,14 +14,13 @@ import { Chip, Empty, Loading, Modal, PageHeader } from "./AdminUi";
 // Colour and icon for each role, so the cards are easy to tell apart at a glance.
 const ROLE_STYLE: Record<string, { icon: React.ElementType; bar: string; tint: string }> = {
   SuperAdmin: { icon: FiShield, bar: "bg-primary", tint: "bg-primary/10 text-primary" },
-  ServiceAdmin: { icon: FiBriefcase, bar: "bg-blue-500", tint: "bg-blue-50 text-blue-700" },
-  FamilyAdmin: { icon: FiUsers, bar: "bg-emerald-500", tint: "bg-emerald-50 text-emerald-700" },
-  EventManager: { icon: FiCalendar, bar: "bg-amber-500", tint: "bg-amber-50 text-amber-700" },
-  CourseCoordinator: { icon: FiBookOpen, bar: "bg-violet-500", tint: "bg-violet-50 text-violet-700" },
-  QACounselor: { icon: FiMessageCircle, bar: "bg-teal-500", tint: "bg-teal-50 text-teal-700" },
-  QAModerator: { icon: FiCheckCircle, bar: "bg-rose-500", tint: "bg-rose-50 text-rose-700" },
+  DepartmentHead: { icon: FiBriefcase, bar: "bg-blue-500", tint: "bg-blue-50 text-blue-700" },
+  EventOrganizer: { icon: FiCalendar, bar: "bg-amber-500", tint: "bg-amber-50 text-amber-700" },
+  EducationHead: { icon: FiBookOpen, bar: "bg-violet-500", tint: "bg-violet-50 text-violet-700" },
+  Counselor: { icon: FiMessageCircle, bar: "bg-teal-500", tint: "bg-teal-50 text-teal-700" },
+  CommunicationOfficer: { icon: FiCheckCircle, bar: "bg-rose-500", tint: "bg-rose-50 text-rose-700" },
 };
-const ROLE_ORDER = ["SuperAdmin", "ServiceAdmin", "FamilyAdmin", "EventManager", "CourseCoordinator", "QACounselor", "QAModerator"];
+const ROLE_ORDER = ["SuperAdmin", "DepartmentHead", "EventOrganizer", "EducationHead", "Counselor", "CommunicationOfficer"];
 const FALLBACK_STYLE = { icon: FiShield, bar: "bg-slate-400", tint: "bg-slate-100 text-slate-700" };
 
 const initials = (name: string) =>
@@ -143,7 +142,7 @@ const SubAdminsPage = () => {
           return (
             <section
               key={role.name}
-              className={`overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-shadow hover:shadow-lg ${role.name === "ServiceAdmin" ? "md:col-span-2" : ""}`}
+              className={`overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-shadow hover:shadow-lg ${role.name === "DepartmentHead" ? "md:col-span-2" : ""}`}
             >
               <div className={`h-1.5 ${style.bar}`} />
               <div className="p-5">
@@ -158,7 +157,7 @@ const SubAdminsPage = () => {
                     </h2>
                     <p className="text-sm text-muted-foreground">{t(`role_desc_${role.name}`, role.description)}</p>
                   </div>
-                  {role.name === "ServiceAdmin" ? (
+                  {role.name === "DepartmentHead" ? (
                     <span className="shrink-0 rounded-xl bg-muted px-3 py-1.5 text-xs text-muted-foreground">{t("sub_via_group", "Made through a group")}</span>
                   ) : (
                     <button
@@ -176,7 +175,7 @@ const SubAdminsPage = () => {
                     {t("adm_nobody_yet", "Nobody yet.")}
                   </div>
                 ) : (
-                  <ul className={`mt-4 grid gap-2 ${role.name === "ServiceAdmin" ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
+                  <ul className={`mt-4 grid gap-2 ${role.name === "DepartmentHead" ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
                     {role.members.map((m) => (
                       <li key={m.id} className="group flex items-center gap-3 rounded-xl bg-muted/50 px-3 py-2.5 transition hover:bg-muted">
                         <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold ${style.tint}`}>
@@ -204,7 +203,7 @@ const SubAdminsPage = () => {
                   </ul>
                 )}
 
-                {role.name === "ServiceAdmin" && (
+                {role.name === "DepartmentHead" && (
                   <div className="mt-5 rounded-xl bg-muted/40 p-4">
                     <h3 className="text-sm font-semibold text-foreground">{t("adm_group_admins", "Who runs which service group")}</h3>
                     <p className="mb-3 mt-0.5 text-xs text-muted-foreground">{t("adm_group_admins_hint", "One person runs one group. Pick from the Service Admins above; add the person there first if they are not listed.")}</p>

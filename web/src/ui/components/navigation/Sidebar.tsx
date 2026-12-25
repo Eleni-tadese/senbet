@@ -47,7 +47,7 @@ const Sidebar = ({ notifCount = 0, onLogout }: SidebarProps) => {
     { to: "/dashboard/service", label: t("services"), icon: Squares2X2Icon },
   ];
 
-  if (role === "ServiceAdmin" || role === "service_admin") {
+  if (role === "DepartmentHead" || role === "service_admin") {
     navItems.push({ to: "/dashboard/manage-ageglot", label: t("manage_ageglot"), icon: UserIcon });
   }
 

@@ -186,7 +186,7 @@ const CounselorQueue = () => {
         <div className="flex flex-wrap gap-2 mt-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
             <ChatBubbleLeftRightIcon className="h-3 w-3" />
-            {t("role_QACounselor")}
+            {t("role_Counselor")}
           </span>
         </div>
       </motion.div>

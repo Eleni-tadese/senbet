@@ -82,18 +82,18 @@ export default function GroupEventsManager({ groupId, eventType }: GroupEventsMa
       return true;
     }
     
-    // EventManager can only edit events they created (the list is already limited to them)
+    // EventOrganizer can only edit events they created (the list is already limited to them)
     if (hasRole(user, "Event_manager") && event.created_by === user?.id) {
       return true;
     }
     
-    // ServiceAdmin can only edit events belonging to their group
+    // DepartmentHead can only edit events belonging to their group
     if (hasRole(user, "service_admin")) {
       // If event has a service_group and it matches the admin's group
       if (event.service_group && groupId && event.service_group === groupId) {
         return true;
       }
-      // If event has no service_group (global event), ServiceAdmin cannot edit
+      // If event has no service_group (global event), DepartmentHead cannot edit
       return false;
     }
     

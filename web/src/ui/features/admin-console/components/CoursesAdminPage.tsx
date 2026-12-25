@@ -310,7 +310,7 @@ const CoursesAdminPage = () => {
                   onChange={addCoordinator}
                   label={t("crs_add_coordinator", "Add a coordinator")}
                   hint={t("crs_pick_hint", "Only people who already have the Course Coordinator role are listed. Give the role first in Users & roles.")}
-                  role="CourseCoordinator"
+                  role="EducationHead"
                 />
               </div>
             </div>

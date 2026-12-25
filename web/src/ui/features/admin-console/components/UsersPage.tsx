@@ -133,7 +133,7 @@ const UsersPage = () => {
     setEditing(user);
     setSelected(user.roles);
     setSpecs([]);
-    if (user.roles.includes("QACounselor")) {
+    if (user.roles.includes("Counselor")) {
       // an existing counselor: show what they already handle
       adminApi.counselors().then((all) => setSpecs(all.find((c) => c.id === user.id)?.specializations ?? [])).catch(() => undefined);
     }
@@ -178,7 +178,7 @@ const UsersPage = () => {
     setSaving(true);
     try {
       replaceUser(await adminApi.updateUser(editing.id, { roles: selected }));
-      if (selected.includes("QACounselor")) await adminApi.setSpecializations(editing.id, specs);
+      if (selected.includes("Counselor")) await adminApi.setSpecializations(editing.id, specs);
       toast.success(t("adm_roles_saved", "Roles updated."));
       setEditing(null);
     } catch (e: any) {
@@ -316,7 +316,7 @@ const UsersPage = () => {
               );
             })}
           </div>
-          {selected.includes("QACounselor") && (
+          {selected.includes("Counselor") && (
             <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-3">
               <p className="text-sm font-medium text-foreground">{t("usr_spec_title", "What does this counselor answer?")}</p>
               <p className="mb-2 mt-0.5 text-xs text-muted-foreground">

@@ -1,15 +1,22 @@
-// A person can hold several backend roles (for example EventManager + QACounselor).
+// A person can hold several roles (for example EventOrganizer + Counselor).
 // The front end keeps its own role names; this file is the single place that maps and checks them.
 
 export const BACKEND_TO_FRONT: Record<string, string> = {
   SuperAdmin: "Super_admin",
-  ServiceAdmin: "service_admin",
-  FamilyAdmin: "family_admin",
-  QACounselor: "QA_counselor",
-  QAModerator: "QA_moderator",
-  EventManager: "Event_manager",
-  CourseCoordinator: "Course_coordinator",
+  DepartmentHead: "service_admin",
+  Counselor: "QA_counselor",
+  CommunicationOfficer: "QA_moderator",
+  EventOrganizer: "Event_manager",
+  EducationHead: "Course_coordinator",
   Teacher: "teacher",
+  // roles that are new in the Sunday school
+  Chairperson: "chairperson",
+  Secretary: "secretary",
+  HymnLeader: "hymn_leader",
+  MemberAffairs: "member_affairs",
+  Treasurer: "treasurer",
+  Auditor: "auditor",
+  ParishViewer: "parish_viewer",
 };
 
 /** All front-end role names for a list of backend roles. Everybody is at least a student. */

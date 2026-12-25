@@ -30,25 +30,23 @@ const combineUserWithProfile = (userData: Record<string, any>, profileData: Reco
 
   const status: 'graduated' | 'active' = profileData?.status === 'GRADUATED' ? 'graduated' : 'active';
 
-  // Derive role from backend roles array (e.g. ["Student"], ["ServiceAdmin"])
+  // Derive role from backend roles array (e.g. ["Student"], ["DepartmentHead"])
   // Super Admin gets the admin console (/dashboard/admin) and takes priority over every other role.
   const backendRoles: string[] = userData.roles || [];
   let role = 'student'; // default
   if (backendRoles.includes('SuperAdmin')) {
     role = 'Super_admin';
-  } else if (backendRoles.includes('ServiceAdmin')) {
+  } else if (backendRoles.includes('DepartmentHead')) {
     role = 'service_admin';
-  } else if (backendRoles.includes('FamilyAdmin')) {
-    role = 'family_admin';
-  } else if (backendRoles.includes('QACounselor')){
+  } else if (backendRoles.includes('Counselor')){
     role = 'QA_counselor';
   } else if (backendRoles.includes('Teacher')){
     role = 'teacher'
-  } else if (backendRoles.includes('QAModerator')){
+  } else if (backendRoles.includes('CommunicationOfficer')){
     role = 'QA_moderator'
-  } else if (backendRoles.includes('EventManager')){
+  } else if (backendRoles.includes('EventOrganizer')){
     role = 'Event_manager'
-  } else if (backendRoles.includes('CourseCoordinator')){
+  } else if (backendRoles.includes('EducationHead')){
     role = 'Course_coordinator'
   } 
 
