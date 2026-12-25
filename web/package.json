@@ -9,7 +9,7 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",
-    "test": "node --test \"src/server/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\"",
     "test:api": "node scripts/test-api.mjs"
   },
   "dependencies": {
