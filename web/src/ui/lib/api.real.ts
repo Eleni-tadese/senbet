@@ -84,6 +84,7 @@ const combineUserWithProfile = (userData: Record<string, any>, profileData: Reco
       guardian_phone: profileData?.guardian_phone || '',
       is_deacon: Boolean(profileData?.is_deacon),
       member_status: profileData?.status || 'LEARNER',
+      level: profileData?.level ?? null,
       joined_on: profileData?.joined_on || '',
       status: status,
       assignedGroup: membershipData?.service_group_name || null, // populated from membership endpoint

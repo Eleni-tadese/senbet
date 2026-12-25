@@ -8,6 +8,7 @@ import SearchBar from "../../../components/ui/SearchBar";
 import ProfileFilterBar, { FilterField } from "../../../components/ui/ProfileFilterBar";
 import { firstApiError } from "../../resources/utils";
 import { adminApi, PAGE_SIZE } from "../api";
+import { levelName, type Level } from "../../../lib/levels";
 import { SPECIALIZATIONS } from "../types";
 import type { AdminUser, Department, RoleOption, Specialization, UserFilterOptions } from "../types";
 import { eligibilityProblem } from "../eligibility";
@@ -16,7 +17,7 @@ import { slipsHtml, type Credential } from "../slips";
 import { Chip, Empty, Loading, Modal, PageHeader } from "./AdminUi";
 
 const UsersPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const confirm = useConfirm();
   const [roles, setRoles] = useState<RoleOption[]>([]);
   const [users, setUsers] = useState<AdminUser[]>([]);
@@ -35,9 +36,11 @@ const UsersPage = () => {
   const [saving, setSaving] = useState(false);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [details, setDetails] = useState<AdminUser | null>(null);
+  const [levels, setLevels] = useState<Level[]>([]);
+  useEffect(() => { adminApi.levels().then(setLevels).catch(() => undefined); }, []);
   const [viewing, setViewing] = useState<AdminUser | null>(null);
   const [slip, setSlip] = useState<{ cred: Credential; days: number } | null>(null);
-  const [detailsForm, setDetailsForm] = useState({ batch: "", department: "", stage: "IN_CAMPUS", first: "", middle: "", last: "", gender: "", email: "" });
+  const [detailsForm, setDetailsForm] = useState({ level: "", first: "", middle: "", last: "", gender: "", email: "" });
 
   useEffect(() => {
     adminApi.roles().then(setRoles).catch(() => undefined);
@@ -93,6 +96,7 @@ const UsersPage = () => {
 
   const n = (key: string, value: string) => options?.counts?.[key]?.[value] ?? (options?.counts ? 0 : undefined);
   const filterFields: FilterField[] = [
+    { key: "level", label: t("lvl_one"), options: [{ value: "none", label: t("lvl_not_placed") }, ...levels.filter((l) => l.is_active).map((l) => ({ value: String(l.id), label: levelName(l, i18n.language) }))] },
     { key: "gender", label: t("flt_gender", "Gender"), options: [{ value: "M", label: t("flt_male", "Male"), count: n("gender", "M") }, { value: "F", label: t("flt_female", "Female"), count: n("gender", "F") }] },
     { key: "status", label: t("flt_status", "Status"), options: [{ value: "active", label: t("adm_active", "Active"), count: n("status", "active") }, { value: "inactive", label: t("adm_inactive", "Inactive"), count: n("status", "inactive") }] },
   ];
@@ -142,7 +146,7 @@ const UsersPage = () => {
   const openDetails = (user: AdminUser) => {
     setDetails(user);
     setDetailsForm({
-      batch: user.batch_year ? String(user.batch_year) : "", department: user.department || "", stage: user.student_status || "IN_CAMPUS",
+      level: user.level ? String(user.level.id) : "",
       first: user.first_name || "", middle: user.middle_name || "", last: user.last_name || "", gender: user.gender || "", email: user.email || "",
     });
   };
@@ -151,11 +155,8 @@ const UsersPage = () => {
     setSaving(true);
     try {
       // only what changed is sent, so an untouched field can never fail validation
-      const body: Parameters<typeof adminApi.updateUser>[1] = {
-        batch_year: detailsForm.batch ? Number(detailsForm.batch) : null,
-        department: detailsForm.department,
-        student_status: detailsForm.stage,
-      };
+      const body: Parameters<typeof adminApi.updateUser>[1] = {};
+      if (detailsForm.level !== (details.level ? String(details.level.id) : "")) body.level = detailsForm.level ? Number(detailsForm.level) : null;
       if (detailsForm.first !== details.first_name) body.first_name = detailsForm.first;
       if (detailsForm.middle !== details.middle_name) body.middle_name = detailsForm.middle;
       if (detailsForm.last !== details.last_name) body.last_name = detailsForm.last;
@@ -249,7 +250,7 @@ const UsersPage = () => {
                     <p className="text-xs text-muted-foreground">{u.email}</p>
                     <div className="mt-1 flex flex-wrap gap-1">
                       {u.gender && <Chip>{u.gender === "M" ? t("flt_male", "Male") : t("flt_female", "Female")}</Chip>}
-                      {u.batch_year && <Chip>{t("flt_batch_n", "Batch {{n}}", { n: u.batch_year })}</Chip>}
+                      {u.level && <Chip tone="primary">{levelName(u.level, i18n.language)}</Chip>}
                       {u.department && <Chip>{u.department}</Chip>}
                       {u.student_status === "GRADUATED" && <Chip tone="green">{t("usr_stage_graduated", "Graduated")}</Chip>}
                       {u.service_group && <Chip tone="primary">{u.service_group}</Chip>}
@@ -399,31 +400,15 @@ const UsersPage = () => {
                 <input className="input mt-1 w-full" type="email" value={detailsForm.email} onChange={(e) => setDetailsForm({ ...detailsForm, email: e.target.value })} />
               </label>
             </div>
-            <p className="text-xs text-muted-foreground">{t("usr_identity_hint", "Fix what was typed wrongly on the slip. A new login email works at once, without a code; tell the person.")}</p>
+            <p className="text-xs text-muted-foreground">{t("usr_identity_hint2")}</p>
             <hr className="border-border" />
-            <label className="block text-sm font-medium">{t("usr_year", "Year of study")}
-              <select className="input mt-1 w-full" value={detailsForm.batch} onChange={(e) => setDetailsForm({ ...detailsForm, batch: e.target.value })}>
+            <label className="block text-sm font-medium">{t("lvl_one")}
+              <select className="input mt-1 w-full" value={detailsForm.level} onChange={(e) => setDetailsForm({ ...detailsForm, level: e.target.value })}>
                 <option value="">{t("usr_not_set", "Not set")}</option>
-                {[1, 2, 3, 4, 5].map((y) => <option key={y} value={y}>{y}</option>)}
+                {levels.filter((l) => l.is_active || String(l.id) === detailsForm.level).map((l) => <option key={l.id} value={l.id}>{levelName(l, i18n.language)}</option>)}
               </select>
             </label>
-            <label className="block text-sm font-medium">{t("usr_department", "Department")}
-              {departments.some((d) => d.is_active) ? (
-                <select className="input mt-1 w-full" value={detailsForm.department} onChange={(e) => setDetailsForm({ ...detailsForm, department: e.target.value })}>
-                  <option value="">{t("usr_not_set", "Not set")}</option>
-                  {departments.filter((d) => d.is_active || d.name === detailsForm.department).map((d) => <option key={d.id} value={d.name}>{d.name}</option>)}
-                </select>
-              ) : (
-                <input className="input mt-1 w-full" value={detailsForm.department} onChange={(e) => setDetailsForm({ ...detailsForm, department: e.target.value })} />
-              )}
-            </label>
-            <label className="block text-sm font-medium">{t("usr_stage", "Stage")}
-              <select className="input mt-1 w-full" value={detailsForm.stage} onChange={(e) => setDetailsForm({ ...detailsForm, stage: e.target.value })}>
-                <option value="IN_CAMPUS">{t("usr_stage_student", "Student")}</option>
-                <option value="GRADUATED">{t("usr_stage_graduated", "Graduated")}</option>
-              </select>
-            </label>
-            <p className="text-xs text-muted-foreground">{t("usr_details_hint", "Only the Super Admin can change these after sign-up. The yearly rollover moves the year for everyone.")}</p>
+            <p className="text-xs text-muted-foreground">{t("lvl_place_hint")}</p>
           </div>
         </Modal>
       )}

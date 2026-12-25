@@ -30,6 +30,7 @@ export interface AdminUser {
   section: number | null;
   service_group: string | null;
   student_status: "IN_CAMPUS" | "GRADUATED" | null;
+  level?: { id: number; name: string; name_am: string | null } | null;
   setup?: { pending: boolean; expired: boolean; needs_name: boolean; deadline: string; days_left: number } | null;
 }
 

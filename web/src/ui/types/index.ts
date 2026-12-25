@@ -208,6 +208,7 @@ guardian_name: string;
 guardian_phone: string;
 is_deacon: boolean;
 member_status: string; // LEARNER, MEMBER, AT_RISK, INACTIVE, LEFT
+level: { id: number; name: string; name_am: string | null } | null; // the grade the member is in
 joined_on: string;
 status: 'graduated' | 'active';
 assignedGroup: any | null;
