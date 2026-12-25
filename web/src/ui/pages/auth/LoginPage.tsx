@@ -79,7 +79,7 @@ const LoginPage = () => {
                   <p>{formError}</p>
                   {wrongLogin && (
                     <Link to="/register" className="mt-1 inline-block font-medium underline">
-                      {t("get_account_link", "How do I get an account?")}
+                      {t("register_link", "No account yet? Register")}
                     </Link>
                   )}
                 </div>
@@ -147,7 +147,7 @@ const LoginPage = () => {
                 {t("forgot_password_q")}
               </Link>
               <Link to="/register" className="text-primary hover:text-primary-light font-medium transition">
-                {t("get_account_link", "How do I get an account?")}
+                {t("register_link", "No account yet? Register")}
               </Link>
             </div>
 
