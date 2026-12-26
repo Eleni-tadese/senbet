@@ -12,6 +12,8 @@ test("anyone can read the numbers, and they are only numbers", async () => {
   assert.deepEqual(Object.keys(answer.data.stats).sort(), ["events", "levels", "members", "service_departments", "teachers"]);
   for (const value of Object.values(answer.data.stats)) assert.equal(typeof value, "number");
   assert.ok(answer.data.stats.levels >= 14);
+  assert.ok(answer.data.stats.service_departments >= 13);
+  assert.ok(answer.data.groups.some((g: { name: string; name_am: string }) => g.name === "Hymn" && g.name_am === "መዝሙር ክፍል"));
   // nothing personal anywhere in the answer
   assert.ok(!/@|first_name|email|phone/.test(JSON.stringify(answer.data)));
 });

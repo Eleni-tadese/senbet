@@ -19,6 +19,7 @@ export const sql = (text: string, values: unknown[] = []) => pool.query(text, va
 export async function cleanUp() {
   await sql(`DELETE FROM "users" WHERE "email" LIKE $1`, ["%" + TEST_DOMAIN]);
   await sql(`DELETE FROM "levels" WHERE "name" LIKE $1`, [TEST_PREFIX + "%"]);
+  await sql(`DELETE FROM "service_departments" WHERE "name" LIKE $1`, [TEST_PREFIX + "%"]);
   // test school years use year numbers 2150 and later; the real current year is given back its place
   await sql(`DELETE FROM "academic_years" WHERE "year" >= 2150`);
   await sql(`UPDATE "academic_years" SET "is_current" = true WHERE "year" = (SELECT max("year") FROM "academic_years") AND NOT EXISTS (SELECT 1 FROM "academic_years" WHERE "is_current")`);
