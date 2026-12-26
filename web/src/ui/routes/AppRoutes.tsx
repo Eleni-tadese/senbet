@@ -12,7 +12,7 @@ import ResetPasswordConfirmPage from "../pages/auth/ResetPasswordConfirmPage";
 import DashboardIndex from "../features/admin-console/components/DashboardIndex";
 import AdminOverviewPage from "../features/admin-console/components/OverviewPage";
 import AdminSubAdminsPage from "../features/admin-console/components/SubAdminsPage";
-import AdminGroupsPage from "../features/admin-console/components/ServiceGroupsAdminPage";
+import AdminGroupsPage from "../features/admin-console/components/ServiceDepartmentsPage";
 import AdminCoursesPage from "../features/admin-console/components/CoursesAdminPage";
 import AdminYearPage from "../features/admin-console/components/AcademicYearsPage";
 import AdminDepartmentsPage from "../features/admin-console/components/DepartmentsPage";
