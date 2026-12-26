@@ -29,6 +29,10 @@ model User {
 
   roles   UserRole[]
   profile MemberProfile?
+  /// the service departments this person leads
+  leads   ServiceDepartment[] @relation("DepartmentHead")
+  /// the service departments this person serves in
+  serves  DepartmentMember[]
 
   @@map("users")
 }
@@ -161,4 +165,45 @@ model AcademicYear {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@map("academic_years")
+}
+
+/// A service department (ክፍል) of the Sunday school: education, hymn, arts, member affairs...
+/// The school keeps its own list. A department is switched off, never deleted.
+model ServiceDepartment {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique @db.VarChar(100)
+  /// the name in Amharic (optional)
+  nameAm      String? @map("name_am") @db.VarChar(100)
+  /// one line about what the department does
+  summary     String? @db.VarChar(200)
+  description String?
+  /// position in lists: smaller comes first
+  position    Int     @default(0)
+  isActive    Boolean @default(true) @map("is_active")
+
+  /// the person who leads it (may be empty)
+  headId Int?  @map("head_id")
+  head   User? @relation("DepartmentHead", fields: [headId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  members DepartmentMember[]
+
+  @@map("service_departments")
+}
+
+/// One person serving in one department. A person may serve in several departments.
+/// When someone stops serving, the row stays and gets a leaving date, so the history is kept.
+model DepartmentMember {
+  id           Int       @id @default(autoincrement())
+  departmentId Int       @map("department_id")
+  userId       Int       @map("user_id")
+  joinedOn     DateTime  @default(now()) @map("joined_on") @db.Date
+  leftOn       DateTime? @map("left_on") @db.Date
+
+  department ServiceDepartment @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([departmentId, userId])
+  @@map("department_members")
 }
