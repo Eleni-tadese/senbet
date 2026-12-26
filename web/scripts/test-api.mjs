@@ -36,7 +36,21 @@ const run = (args, label) => {
 };
 
 // 2. Bring the test database up to date, and build the app.
-run(["node_modules/prisma/build/index.js", "migrate", "deploy"], "apply migrations to the test database");
+// A free Neon database sleeps when unused; the first connection wakes it and may time out. Try a few times.
+{
+  const label = "apply migrations to the test database";
+  console.log(`\n== ${label}`);
+  let ok = false;
+  for (let attempt = 1; attempt <= 4 && !ok; attempt++) {
+    const result = spawnSync(node, ["node_modules/prisma/build/index.js", "migrate", "deploy"], { env, encoding: "utf8" });
+    const output = (result.stdout ?? "") + (result.stderr ?? "");
+    ok = result.status === 0;
+    if (ok || !output.includes("P1001")) process.stdout.write(output);
+    if (!ok && !output.includes("P1001")) break; // a real problem, not a sleeping database
+    if (!ok) { console.log(`   the database did not answer (try ${attempt} of 4); waiting a moment...`); await new Promise((r) => setTimeout(r, 6000)); }
+  }
+  if (!ok) fail(`${label} failed.`);
+}
 if (!process.argv.includes("--no-build")) run(["node_modules/next/dist/bin/next", "build"], "build the app");
 
 // 3. Start a private copy of the app on its own port.
