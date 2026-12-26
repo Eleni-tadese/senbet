@@ -1,3 +1,4 @@
+import { levelName as localName } from "../../lib/levels";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
@@ -18,12 +19,12 @@ const fadeInUp = {
 const stagger = { visible: { transition: { staggerChildren: 0.12 } } };
 
 export default function AboutPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Real numbers and groups from the server (nothing here is typed in by hand)
   const [overview, setOverview] = useState<{
     stats: { members: number; levels: number; teachers: number; service_departments: number };
-    groups: { id: number; name: string; summary: string; photo: string | null }[];
+    groups: { id: number; name: string; name_am: string | null; summary: string; photo: string | null }[];
   } | null>(null);
 
   useEffect(() => {
@@ -184,14 +185,14 @@ export default function AboutPage() {
                   className="card overflow-hidden p-0 transition-all hover:shadow-elevated"
                 >
                   {group.photo ? (
-                    <PhotoFrame src={group.photo} alt={group.name} zoom className="h-36 w-full" />
+                    <PhotoFrame src={group.photo} alt={localName(group, i18n.language)} zoom className="h-36 w-full" />
                   ) : (
                     <div className="flex h-36 w-full items-center justify-center bg-gradient-to-br from-primary/15 to-accent/20">
                       <UserGroupIcon className="h-10 w-10 text-primary/60" />
                     </div>
                   )}
                   <div className="p-5">
-                    <h3 className="mb-1 font-semibold text-foreground">{group.name}</h3>
+                    <h3 className="mb-1 font-semibold text-foreground">{localName(group, i18n.language)}</h3>
                     {group.summary && <p className="text-sm text-muted-foreground">{group.summary}</p>}
                   </div>
                 </motion.div>
