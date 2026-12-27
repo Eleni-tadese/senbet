@@ -192,12 +192,26 @@ model ServiceDepartment {
   @@map("service_departments")
 }
 
+/// Where a person stands with one department.
+enum ServingStatus {
+  REQUESTED /// asked to serve; waiting for a leader's answer
+  SERVING   /// serves in the department
+  DECLINED  /// the request was not accepted
+  LEFT      /// served before and stopped
+
+  @@map("serving_status")
+}
+
 /// One person serving in one department. A person may serve in several departments.
 /// When someone stops serving, the row stays and gets a leaving date, so the history is kept.
 model DepartmentMember {
   id           Int       @id @default(autoincrement())
   departmentId Int       @map("department_id")
   userId       Int       @map("user_id")
+  status       ServingStatus @default(SERVING)
+  /// what the person wrote when asking to serve (optional)
+  note         String?   @db.VarChar(300)
+  /// the day the person asked, or was added
   joinedOn     DateTime  @default(now()) @map("joined_on") @db.Date
   leftOn       DateTime? @map("left_on") @db.Date
 
