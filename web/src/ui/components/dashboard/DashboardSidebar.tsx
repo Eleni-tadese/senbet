@@ -65,7 +65,7 @@ const DashboardSidebar = ({
 
   // Add admin routes
   if (hasRole(user, "service_admin")) {
-    navItems.push({ to: "/dashboard/manage-ageglot", label: t("manage_ageglot"), icon: FiSettings });
+    // a department head manages their people from the Service departments page (the "People" button)
   }
   if (hasRole(user, "QA_counselor")) {
     navItems.push({ to: "/dashboard/counselor/queue", label: t("counselor_queue"), icon: ChatBubbleLeftRightIcon });

@@ -33,7 +33,8 @@ import ScanAttendancePage from "../features/attendance/components/ScanAttendance
 import MyBadgePage from "../features/attendance/components/MyBadgePage";
 import CheckInPage from "../features/attendance/components/CheckInPage";
 import DashboardFamily from "../pages/dashboard/DashboardFamily";
-import DashboardService from "../pages/dashboard/DashboardService";
+import DashboardService from "../features/departments/MyDepartmentsPage";
+import DepartmentPeoplePage from "../features/departments/DepartmentPeoplePage";
 import DashboardDonations from "../pages/dashboard/DashboardDonations";
 import DashboardQuestions from "../pages/dashboard/DashboardQuestions";
 import DashboardNotifications from "../pages/dashboard/DashboardNotifications";
@@ -107,6 +108,7 @@ export default function AppRoutes() {
               <Route path="my-courses" element={<MyCoursesPage />} />
               <Route path="family" element={<DashboardFamily />} />
               <Route path="service" element={<DashboardService />} />
+              <Route path="departments/:id/people" element={<DepartmentPeoplePage />} />
               <Route path="service/:id" element={<ServiceGroupDetail />} />
               <Route path="service/select" element={<PreferenceForm />} />
               <Route path="donations" element={<DashboardDonations />} />
