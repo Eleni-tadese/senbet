@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import { firstApiError } from "../../resources/utils";
 import { adminApi } from "../api";
@@ -99,6 +100,7 @@ const ServiceDepartmentsPage = () => {
                   <td className="px-4 py-3"><Chip tone={d.is_active ? "green" : "muted"}>{d.is_active ? t("lvl_in_use") : t("lvl_off")}</Chip></td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">
+                      <Link to={`/dashboard/departments/${d.id}/people`} className="btn-outline px-3 py-1.5 text-xs">{t("srv_people")}</Link>
                       <button onClick={() => open(d)} className="btn-outline px-3 py-1.5 text-xs">{t("edit", "Edit")}</button>
                       <button onClick={() => toggle(d)} className="btn-outline px-3 py-1.5 text-xs">{d.is_active ? t("lvl_switch_off") : t("lvl_switch_on")}</button>
                     </div>
