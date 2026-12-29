@@ -155,7 +155,7 @@ export const adminApi = {
   updateAcademicYear: (id: number, body: Record<string, unknown>) => axiosInstance.patch(`${C}/academic-years/${id}/`, body).then((r) => r.data),
   serviceDepartments: () => axiosInstance.get(`${C}/service-departments/`).then((r) => r.data),
   createServiceDepartment: (body: Record<string, unknown>) => axiosInstance.post(`${C}/service-departments/`, body).then((r) => r.data),
-  updateServiceDepartment: (id: number, body: Record<string, unknown>) => axiosInstance.patch(`${C}/service-departments/${id}/`, body).then((r) => r.data),
+  updateServiceDepartment: (id: number, body: Record<string, unknown> | FormData) => axiosInstance.patch(`${C}/service-departments/${id}/`, body).then((r) => r.data),
   levels: () => axiosInstance.get<Level[]>(`${C}/levels/`).then((r) => r.data),
   createLevel: (body: Record<string, unknown>) => axiosInstance.post<Level>(`${C}/levels/`, body).then((r) => r.data),
   updateLevel: (id: number, body: Record<string, unknown>) => axiosInstance.patch<Level>(`${C}/levels/${id}/`, body).then((r) => r.data),

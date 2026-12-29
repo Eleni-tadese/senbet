@@ -2154,5 +2154,7 @@
   "srv_since": "{{day}} irraa kaasee",
   "srv_left_list": "Kan duraan tajaajilan",
   "srv_left_on": "Kan itti gadhiise: {{day}}",
-  "srv_not_yours": "Namoota kutaa kanaa kan ilaaluu danda'u itti gaafatamaa kutaa qofa."
+  "srv_not_yours": "Namoota kutaa kanaa kan ilaaluu danda'u itti gaafatamaa kutaa qofa.",
+  "dpt_photo": "Suuraa (filannoo)",
+  "dpt_photo_hint": "Suuraan bal'aan filatamaadha. JPG, PNG ykn WebP, yoo baay'ate MB 5. Fuula \"Waa'ee keenya\" irratti mul'ata."
 }

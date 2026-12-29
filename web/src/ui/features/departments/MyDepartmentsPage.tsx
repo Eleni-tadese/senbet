@@ -73,7 +73,9 @@ const MyDepartmentsPage = () => {
       {loading ? <Loading /> : items.length === 0 ? <Empty>{t("dpt_none")}</Empty> : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((d) => (
-            <div key={d.id} className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-soft">
+            <div key={d.id} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
+              {d.photo && <img src={d.photo} alt="" className="h-32 w-full object-cover" />}
+              <div className="flex flex-1 flex-col p-5">
               <div className="mb-2 flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><FiBriefcase className="h-5 w-5" /></span>
@@ -100,6 +102,7 @@ const MyDepartmentsPage = () => {
                     {(d.waiting ?? 0) > 0 && <span className="rounded-full bg-destructive px-1.5 text-[11px] font-semibold text-white">{d.waiting}</span>}
                   </Link>
                 )}
+              </div>
               </div>
             </div>
           ))}

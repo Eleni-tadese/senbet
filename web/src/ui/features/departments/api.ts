@@ -4,7 +4,7 @@ export type ServingStatus = "REQUESTED" | "SERVING" | "DECLINED" | "LEFT";
 
 export type Department = {
   id: number; name: string; name_am: string | null; summary: string | null; description: string | null;
-  is_active: boolean; head: { id: number; full_name: string } | null; members: number;
+  is_active: boolean; photo?: string | null; head: { id: number; full_name: string } | null; members: number;
   /** where I stand in this department (null = nothing yet) */
   my_status: ServingStatus | null;
   /** true when I may manage its people (I lead it, or I am the administrator or chairperson) */

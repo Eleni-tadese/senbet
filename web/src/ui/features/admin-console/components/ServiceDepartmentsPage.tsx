@@ -10,7 +10,7 @@ import { Chip, Empty, Loading, Modal, PageHeader } from "./AdminUi";
 
 export type ServiceDepartment = {
   id: number; name: string; name_am: string | null; summary: string | null; description: string | null;
-  position: number; is_active: boolean; head: { id: number; full_name: string } | null; members?: number;
+  position: number; is_active: boolean; photo?: string | null; head: { id: number; full_name: string } | null; members?: number;
 };
 type Form = { name: string; name_am: string; summary: string; description: string; head: PickedUser | null };
 const EMPTY: Form = { name: "", name_am: "", summary: "", description: "", head: null };
@@ -23,6 +23,7 @@ const ServiceDepartmentsPage = () => {
   const [editing, setEditing] = useState<ServiceDepartment | "new" | null>(null);
   const [form, setForm] = useState<Form>(EMPTY);
   const [saving, setSaving] = useState(false);
+  const [photo, setPhoto] = useState<File | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -39,6 +40,7 @@ const ServiceDepartmentsPage = () => {
 
   const open = (d: ServiceDepartment | "new") => {
     setForm(d === "new" ? EMPTY : { name: d.name, name_am: d.name_am ?? "", summary: d.summary ?? "", description: d.description ?? "", head: d.head });
+    setPhoto(null);
     setEditing(d);
   };
 
@@ -47,8 +49,13 @@ const ServiceDepartmentsPage = () => {
     setSaving(true);
     try {
       const body = { name: form.name.trim(), name_am: form.name_am.trim(), summary: form.summary.trim(), description: form.description.trim(), head: form.head?.id ?? null };
-      if (editing === "new") await adminApi.createServiceDepartment(body);
-      else if (editing) await adminApi.updateServiceDepartment(editing.id, body);
+      // a picture can only travel in a form, so the picture is sent on its own after the text is saved
+      const saved = editing === "new" ? await adminApi.createServiceDepartment(body) : await adminApi.updateServiceDepartment((editing as ServiceDepartment).id, body);
+      if (photo) {
+        const form = new FormData();
+        form.append("photo", photo);
+        await adminApi.updateServiceDepartment(saved.id, form);
+      }
       toast.success(t("adm_saved", "Saved."));
       setEditing(null);
       await load();
@@ -91,6 +98,7 @@ const ServiceDepartmentsPage = () => {
               {items.map((d) => (
                 <tr key={d.id} className={`border-t border-border align-top ${d.is_active ? "" : "opacity-60"}`}>
                   <td className="px-4 py-3">
+                    {d.photo && <img src={d.photo} alt="" className="mb-2 h-12 w-20 rounded-lg object-cover" />}
                     <p className="font-medium text-foreground">{localName(d, i18n.language)}</p>
                     {d.name_am && <p className="text-xs text-muted-foreground">{i18n.language.startsWith("am") ? d.name : d.name_am}</p>}
                     {d.summary && <p className="mt-1 max-w-md text-xs text-muted-foreground">{d.summary}</p>}
@@ -139,6 +147,11 @@ const ServiceDepartmentsPage = () => {
             </label>
             <label className="block text-sm font-medium">{t("dpt_description")}
               <textarea className="input mt-1 w-full" rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+            </label>
+            <label className="block text-sm font-medium">{t("dpt_photo")}
+              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
+                className="mt-1 block w-full text-sm text-muted-foreground file:mr-3 file:rounded-xl file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-accent-foreground" />
+              <span className="mt-1 block text-xs font-normal text-muted-foreground">{t("dpt_photo_hint")}</span>
             </label>
             <UserPicker value={form.head} onChange={(head) => setForm({ ...form, head })} label={t("dpt_head")} hint={t("dpt_head_hint")} />
           </div>
