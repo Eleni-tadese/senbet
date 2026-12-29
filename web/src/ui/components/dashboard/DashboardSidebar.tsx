@@ -91,6 +91,7 @@ const DashboardSidebar = ({
       { to: "/dashboard/admin/sub-admins", label: t("adm_nav_sub_admins", "Sub-admins"), icon: FiShield },
       { to: "/dashboard/admin/groups", label: t("adm_nav_groups", "Service groups"), icon: FiBriefcase, heading: t("adm_nav_h_fellowship", "Fellowship") },
       { to: "/dashboard/admin/subjects", label: t("sub_title"), icon: FiBookOpen },
+      { to: "/dashboard/admin/teachers", label: t("tch_title"), icon: FiUser },
       { to: "/dashboard/admin/events", label: t("adm_nav_events", "Events"), icon: FiCalendar },
       { to: "/dashboard/admin/qa", label: t("adm_nav_qa", "Private Q&A"), icon: FiMessageCircle },
       { to: "/dashboard/admin/year", label: t("adm_nav_year", "Academic year"), icon: FiTrendingUp, heading: t("adm_nav_h_setup", "Yearly setup") },

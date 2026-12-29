@@ -2172,5 +2172,20 @@
   "sub_no_levels": "ገና ክፍል የለም",
   "sub_all": "ሁሉንም ምረጥ",
   "sub_clear": "ሁሉንም አጥፋ",
-  "sub_name_required": "ለትምህርት ዓይነቱ ስም ይስጡ።"
+  "sub_name_required": "ለትምህርት ዓይነቱ ስም ይስጡ።",
+  "tch_title": "መምህራን",
+  "tch_desc": "በ{{year}} የትምህርት ዘመን የትኛውን ክፍል ማን እንደሚያስተምር። መምህር አንድ ሙሉ ክፍል ወይም የአንድ ክፍል አንድ የትምህርት ዓይነት ሊይዝ ይችላል። የሚያስተምር ሰው የመምህር ሚና በራሱ ይሰጠዋል።",
+  "tch_no_year": "እስካሁን የአሁኑ የትምህርት ዘመን የለም። መጀመሪያ በየትምህርት ዘመን ገጽ ላይ ይጨምሩ።",
+  "tch_add": "መምህር ጨምር",
+  "tch_add_here": "+ ጨምር",
+  "tch_none_here": "ገና መምህር የለም።",
+  "tch_whole_level": "ሙሉ ክፍሉ",
+  "tch_subject": "የትምህርት ዓይነት",
+  "tch_subject_hint": "ለክፍል መምህር \"ሙሉ ክፍሉ\" እንዳለ ይተዉት።",
+  "tch_teacher": "መምህር",
+  "tch_teacher_hint": "ስም ወይም ኢሜይል ጽፈው ሰውየውን ይምረጡ።",
+  "tch_pick_level": "ክፍል ይምረጡ",
+  "tch_level_required": "ክፍል ይምረጡ።",
+  "tch_teacher_required": "መምህሩን ይምረጡ።",
+  "tch_remove_q": "{{name}}ን ከዚህ ክፍል ያንሱ?"
 }

@@ -2172,5 +2172,20 @@
   "sub_no_levels": "No grade yet",
   "sub_all": "Tick all",
   "sub_clear": "Clear all",
-  "sub_name_required": "Give the subject a name."
+  "sub_name_required": "Give the subject a name.",
+  "tch_title": "Teachers",
+  "tch_desc": "Who teaches which grade in the school year {{year}}. A teacher can have a whole grade, or one subject of a grade. A person who teaches gets the Teacher role by itself.",
+  "tch_no_year": "There is no current school year yet. Add one on the Academic year page first.",
+  "tch_add": "Add a teacher",
+  "tch_add_here": "+ Add",
+  "tch_none_here": "No teacher yet.",
+  "tch_whole_level": "The whole grade",
+  "tch_subject": "Subject",
+  "tch_subject_hint": "Leave it as \"The whole grade\" for a class teacher.",
+  "tch_teacher": "Teacher",
+  "tch_teacher_hint": "Type a name or email and pick the person.",
+  "tch_pick_level": "Choose a grade",
+  "tch_level_required": "Choose a grade.",
+  "tch_teacher_required": "Choose the teacher.",
+  "tch_remove_q": "Take {{name}} off this grade?"
 }

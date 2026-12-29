@@ -2172,5 +2172,20 @@
   "sub_no_levels": "Ammas kutaan hin jiru",
   "sub_all": "Hunda fili",
   "sub_clear": "Hunda haqi",
-  "sub_name_required": "Gosa barnootaaf maqaa kenni."
+  "sub_name_required": "Gosa barnootaaf maqaa kenni.",
+  "tch_title": "Barsiisota",
+  "tch_desc": "Bara barnootaa {{year}} keessatti kutaa kam eenyu akka barsiisu. Barsiisaan kutaa guutuu ykn gosa barnootaa tokko qabachuu danda'a. Namni barsiisu gahee barsiisaa ofumaan argata.",
+  "tch_no_year": "Hanga ammaatti barri barnootaa ammaa hin jiru. Dura fuula Bara barnootaa irratti dabali.",
+  "tch_add": "Barsiisaa dabali",
+  "tch_add_here": "+ Dabali",
+  "tch_none_here": "Ammas barsiisaan hin jiru.",
+  "tch_whole_level": "Kutaa guutuu",
+  "tch_subject": "Gosa barnootaa",
+  "tch_subject_hint": "Barsiisaa kutaaf \"Kutaa guutuu\" akkuma jirutti dhiisi.",
+  "tch_teacher": "Barsiisaa",
+  "tch_teacher_hint": "Maqaa ykn imeelii barreessiitii namicha fili.",
+  "tch_pick_level": "Kutaa fili",
+  "tch_level_required": "Kutaa fili.",
+  "tch_teacher_required": "Barsiisaa fili.",
+  "tch_remove_q": "{{name}} kutaa kana irraa ni kaaftaa?"
 }
