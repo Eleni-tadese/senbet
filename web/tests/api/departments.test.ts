@@ -1,7 +1,7 @@
 // Service departments (ክፍላት), on the test database.
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
-import { call, cleanUp, newName, signedIn, signedInWithRoles, sql } from "./helpers.ts";
+import { BASE, call, cleanUp, newName, signedIn, signedInWithRoles, sql } from "./helpers.ts";
 
 after(cleanUp);
 const ADMIN = "/api/admin-console/service-departments/";
@@ -84,4 +84,30 @@ test("only an active, existing person can lead a department", async () => {
   assert.equal((await call("PATCH", `${ADMIN}${dept.id}/`, { head: gone.id }, admin.access)).status, 400);
   assert.equal((await call("PATCH", `${ADMIN}${dept.id}/`, { head: 99999999 }, admin.access)).status, 400);
   assert.equal((await call("POST", ADMIN, { name: newName(), head: gone.id }, admin.access)).status, 400);
+});
+
+test("a department's picture must be a picture; a text change sent as a form still works", async () => {
+  const admin = await signedInWithRoles("SuperAdmin");
+  const dept = (await call("POST", ADMIN, { name: newName() }, admin.access)).data;
+  const send = async (form: FormData) => {
+    const response = await fetch(`${BASE}${ADMIN}${dept.id}/`, { method: "PATCH", headers: { Authorization: `JWT ${admin.access}` }, body: form });
+    return { status: response.status, data: await response.json() };
+  };
+  const bad = new FormData();
+  bad.append("photo", new Blob(["hello"], { type: "text/plain" }), "note.txt");
+  const refused = await send(bad);
+  assert.equal(refused.status, 400);
+  assert.match(refused.data.photo[0], /JPG, PNG or WebP/);
+  // the test app has no file storage: a real picture is refused too, and never uploaded
+  const picture = new FormData();
+  picture.append("photo", new Blob([new Uint8Array(2000)], { type: "image/png" }), "d.png");
+  assert.match((await send(picture)).data.photo[0], /not set up/);
+  const text = new FormData();
+  text.append("summary", "Sent as a form.");
+  text.append("is_active", "false");
+  const changed = await send(text);
+  assert.equal(changed.status, 200);
+  assert.equal(changed.data.summary, "Sent as a form.");
+  assert.equal(changed.data.is_active, false);
+  assert.equal(changed.data.photo, null);
 });

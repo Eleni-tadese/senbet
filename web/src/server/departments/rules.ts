@@ -1,4 +1,5 @@
 // The rules for a service department (ክፍል). No database code here, so the rules can be tested on their own.
+import { cardUrl } from "../files/storage.ts";
 
 /** The roles that may manage the list of service departments. */
 export const DEPARTMENT_MANAGERS = ["SuperAdmin", "Chairperson"];
@@ -66,7 +67,7 @@ const personName = (p: Person) => [p.firstName, p.middleName, p.lastName].filter
 
 /** A department as the screens receive it. Only the head's name is given, never contact details. */
 export function departmentJson(
-  d: { id: number; name: string; nameAm: string | null; summary: string | null; description: string | null; position: number; isActive: boolean; head?: Person | null },
+  d: { id: number; name: string; nameAm: string | null; summary: string | null; description: string | null; position: number; isActive: boolean; photoUrl?: string | null; head?: Person | null },
   members?: number,
 ) {
   return {
@@ -77,6 +78,7 @@ export function departmentJson(
     description: d.description,
     position: d.position,
     is_active: d.isActive,
+    photo: cardUrl(d.photoUrl ?? null), // a card-sized version
     head: d.head ? { id: d.head.id, full_name: personName(d.head) } : null,
     ...(members === undefined ? {} : { members }),
   };

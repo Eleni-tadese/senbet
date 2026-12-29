@@ -56,3 +56,9 @@ export function avatarUrl(url: string | null): string | null {
   if (!url) return null;
   return url.replace("/image/upload/", "/image/upload/c_fill,g_face,w_400,h_400,q_auto,f_auto/");
 }
+
+/** The address of a wide card-sized version of a stored picture (made by Cloudinary on the fly). */
+export function cardUrl(url: string | null): string | null {
+  if (!url) return null;
+  return url.replace("/image/upload/", "/image/upload/c_fill,g_auto,w_800,h_450,q_auto,f_auto/");
+}

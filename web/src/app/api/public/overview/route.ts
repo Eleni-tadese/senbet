@@ -1,4 +1,5 @@
 import { db } from "@server/db";
+import { cardUrl } from "@server/files/storage";
 import { json } from "@server/http";
 
 // GET /api/public/overview/  : a few numbers for the home and about pages.
@@ -20,6 +21,6 @@ export async function GET() {
       events: 0, // counted when events are built
     },
     // the service departments, for the about page (what they are, never who is in them)
-    groups: departments.map((d) => ({ id: d.id, name: d.name, name_am: d.nameAm, summary: d.summary ?? "", photo: null })),
+    groups: departments.map((d) => ({ id: d.id, name: d.name, name_am: d.nameAm, summary: d.summary ?? "", photo: cardUrl(d.photoUrl) })),
   });
 }
