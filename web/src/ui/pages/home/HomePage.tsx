@@ -54,15 +54,9 @@ const HomePage = () => {
               variants={fadeInUp}
               className="text-white mb-6 leading-none [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]"
             >
-              {/* A small, thin line first, then the name in large letters. */}
-              <span className="block font-display italic font-normal text-2xl sm:text-3xl md:text-4xl text-white/95 mb-2">
-                {t("welcome")}
-              </span>
-              <span className="text-accent relative inline-block font-display font-semibold text-6xl sm:text-7xl md:text-8xl tracking-tight">
-                senbet
-                <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
-                  <path d="M2 8C50 2 150 2 198 8" stroke="hsl(52, 94%, 54%)" strokeWidth="3" strokeLinecap="round" />
-                </svg>
+              {/* The full name of the school, in Amharic, in large letters. */}
+              <span className="text-accent relative inline-block font-ethiopic font-bold text-5xl sm:text-6xl md:text-7xl leading-tight">
+                ሰንበት ትምህርት ቤት
               </span>
             </motion.h1>
 
