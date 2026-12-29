@@ -6,6 +6,7 @@ import { firstApiError } from "../../resources/utils";
 import { adminApi } from "../api";
 import { levelName as localName } from "../../../lib/levels";
 import UserPicker, { type PickedUser } from "./UserPicker";
+import FileDrop, { PICTURE_KINDS } from "../../../components/ui/FileDrop";
 import { Chip, Empty, Loading, Modal, PageHeader } from "./AdminUi";
 
 export type ServiceDepartment = {
@@ -148,11 +149,10 @@ const ServiceDepartmentsPage = () => {
             <label className="block text-sm font-medium">{t("dpt_description")}
               <textarea className="input mt-1 w-full" rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </label>
-            <label className="block text-sm font-medium">{t("dpt_photo")}
-              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
-                className="mt-1 block w-full text-sm text-muted-foreground file:mr-3 file:rounded-xl file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-accent-foreground" />
-              <span className="mt-1 block text-xs font-normal text-muted-foreground">{t("dpt_photo_hint")}</span>
-            </label>
+            <div>
+              <p className="mb-1 text-sm font-medium">{t("dpt_photo")}</p>
+              <FileDrop value={photo} onChange={setPhoto} accept={PICTURE_KINDS} maxMb={5} currentUrl={editing !== "new" ? editing.photo : null} hint={t("dpt_photo_hint")} />
+            </div>
             <UserPicker value={form.head} onChange={(head) => setForm({ ...form, head })} label={t("dpt_head")} hint={t("dpt_head_hint")} />
           </div>
         </Modal>

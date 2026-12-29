@@ -1,5 +1,4 @@
 import { ReactNode, useState } from "react";
-import ProfilePicture from "../../components/ui/ProfilePicture";
 import { firstApiError } from "../../features/resources/utils";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -8,6 +7,7 @@ import Swal from "../../lib/popup";
 import { useTranslation } from "react-i18next";
 import { api } from "../../lib/api";
 import EthiopianDateField from "../../components/ui/EthiopianDateField";
+import FileDrop, { PICTURE_KINDS } from "../../components/ui/FileDrop";
 
 type EditProfileFormData = {
   baptismal_name: string; birth_date: string; occupation: string;
@@ -48,12 +48,6 @@ const EditProfile = () => {
   const [opened] = useState(formData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [photo, setPhoto] = useState<File | null>(null);
-  const [photoPreview, setPhotoPreview] = useState(p?.profile_image || "");
-  const choosePhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) { setPhoto(file); setPhotoPreview(URL.createObjectURL(file)); }
-  };
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -137,15 +131,10 @@ const EditProfile = () => {
         <p className="mb-6 text-sm text-muted-foreground">{t("prof_intro")}</p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Photo */}
-          <div className="flex items-center gap-4 sm:gap-5">
-            <ProfilePicture src={photoPreview} name={user?.full_name || ""} className="h-20 w-20 flex-shrink-0 rounded-2xl border-2 border-accent/30 text-3xl" />
-            <div className="min-w-0 flex-1">
-              <label className={labelClass} htmlFor="f-photo">{t("change_photo")}</label>
-              <input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={choosePhoto}
-                className="block w-full max-w-full text-sm text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-accent-foreground hover:file:bg-accent-hover file:cursor-pointer" />
-              <p className={hintClass}>{t("prof_photo_hint", "A clear photo of your face. Without one, your first initial is shown.")}</p>
-            </div>
+          {/* Photo: drag a picture onto the box, or click it */}
+          <div>
+            <p className={labelClass}>{t("change_photo")}</p>
+            <FileDrop id="f-photo" value={photo} onChange={setPhoto} accept={PICTURE_KINDS} maxMb={5} currentUrl={p?.profile_image} hint={t("prof_photo_hint", "A clear photo of your face. Without one, your first initial is shown.")} />
           </div>
 
           <Section title={t("prof_sec_about", "About you")} hint={t("prof_sec_about_hint")}>
