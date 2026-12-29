@@ -18,6 +18,7 @@ export const sql = (text: string, values: unknown[] = []) => pool.query(text, va
 /** Remove the rows made by tests (only addresses ending in the test domain), then close the connection. */
 export async function cleanUp() {
   await sql(`DELETE FROM "users" WHERE "email" LIKE $1`, ["%" + TEST_DOMAIN]);
+  await sql(`DELETE FROM "subjects" WHERE "name" LIKE $1`, [TEST_PREFIX + "%"]);
   await sql(`DELETE FROM "levels" WHERE "name" LIKE $1`, [TEST_PREFIX + "%"]);
   await sql(`DELETE FROM "service_departments" WHERE "name" LIKE $1`, [TEST_PREFIX + "%"]);
   // test school years use year numbers 2150 and later; the real current year is given back its place
