@@ -2156,5 +2156,11 @@
   "srv_left_on": "Kan itti gadhiise: {{day}}",
   "srv_not_yours": "Namoota kutaa kanaa kan ilaaluu danda'u itti gaafatamaa kutaa qofa.",
   "dpt_photo": "Suuraa (filannoo)",
-  "dpt_photo_hint": "Suuraan bal'aan filatamaadha. JPG, PNG ykn WebP, yoo baay'ate MB 5. Fuula \"Waa'ee keenya\" irratti mul'ata."
+  "dpt_photo_hint": "Suuraan bal'aan filatamaadha. JPG, PNG ykn WebP, yoo baay'ate MB 5. Fuula \"Waa'ee keenya\" irratti mul'ata.",
+  "drop_prompt": "Faayilii asitti harkisi, ykn filachuuf cuqaasi",
+  "drop_release": "Faayilii asitti gadi dhiisi",
+  "drop_limits": "JPG, PNG ykn WebP, yoo baay'ate MB {{mb}}",
+  "drop_wrong_kind": "Gosti faayilii kanaa asitti hin fudhatamu.",
+  "drop_too_big": "Faayiliin baay'ee guddaadha. Daangaan MB {{mb}} dha.",
+  "drop_remove": "Faayilii kaasi"
 }

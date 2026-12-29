@@ -2156,5 +2156,11 @@
   "srv_left_on": "የለቀቁበት፦ {{day}}",
   "srv_not_yours": "የዚህን ክፍል ሰዎች ማየት የሚችለው የክፍሉ ኃላፊ ብቻ ነው።",
   "dpt_photo": "ሥዕል (አማራጭ)",
-  "dpt_photo_hint": "ሰፊ ሥዕል ይመረጣል። JPG፣ PNG ወይም WebP፣ ቢበዛ 5 ሜባ። በ\"ስለ እኛ\" ገጽ ላይ ይታያል።"
+  "dpt_photo_hint": "ሰፊ ሥዕል ይመረጣል። JPG፣ PNG ወይም WebP፣ ቢበዛ 5 ሜባ። በ\"ስለ እኛ\" ገጽ ላይ ይታያል።",
+  "drop_prompt": "ፋይሉን እዚህ ይጎትቱ፣ ወይም ለመምረጥ ይጫኑ",
+  "drop_release": "ፋይሉን እዚህ ይልቀቁ",
+  "drop_limits": "JPG፣ PNG ወይም WebP፣ ቢበዛ {{mb}} ሜባ",
+  "drop_wrong_kind": "ይህ ዓይነት ፋይል እዚህ አይቀበልም።",
+  "drop_too_big": "ፋይሉ በጣም ትልቅ ነው። ገደቡ {{mb}} ሜባ ነው።",
+  "drop_remove": "ፋይሉን አስወግድ"
 }
