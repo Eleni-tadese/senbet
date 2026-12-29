@@ -8,3 +8,6 @@ dist/
 *.log
 .DS_Store
 .claude/settings.local.json
+
+# The earlier project kept on this computer only as a guide while Senbet is built. Not part of Senbet.
+reference/

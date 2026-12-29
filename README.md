@@ -14,13 +14,15 @@ It will manage:
 
 ## Status
 
-Planning is done; building has not started.
+Being built, step by step. Working so far: register and sign-in, member profile, roles,
+grades, academic years, service departments, subjects.
+
+**Technology:** one Next.js app running on Node.js (TypeScript), PostgreSQL with Prisma.
 
 | Folder | What is in it |
 |---|---|
+| `web/` | The Senbet app: screens, API and database design. See `web/README.md` |
 | `docs/` | The requirements document |
-| `reference/finot/` | Code of an earlier project (Finot) kept as a guide while Senbet is built. It is removed when Senbet is complete |
-| `web/` | The Senbet app (Next.js, Node.js, PostgreSQL, Prisma) — not created yet |
 
 ## Documents
 
