@@ -177,6 +177,9 @@ model ServiceDepartment {
   /// one line about what the department does
   summary     String? @db.VarChar(200)
   description String?
+  /// a picture of the department: its web address, and its name in the file storage
+  photoUrl     String? @map("photo_url") @db.VarChar(500)
+  photoStoreId String? @map("photo_store_id") @db.VarChar(255)
   /// position in lists: smaller comes first
   position    Int     @default(0)
   isActive    Boolean @default(true) @map("is_active")
