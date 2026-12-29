@@ -2162,5 +2162,15 @@
   "drop_limits": "JPG, PNG ykn WebP, yoo baay'ate MB {{mb}}",
   "drop_wrong_kind": "Gosti faayilii kanaa asitti hin fudhatamu.",
   "drop_too_big": "Faayiliin baay'ee guddaadha. Daangaan MB {{mb}} dha.",
-  "drop_remove": "Faayilii kaasi"
+  "drop_remove": "Faayilii kaasi",
+  "sub_title": "Gosoota barnootaa",
+  "sub_desc": "Gosoota barnootaa sirna barnootaa fi kutaalee tokkoon tokkoon isaanii itti kennaman. Kan mataa keessanii dabaluu, maqaa jijjiiruu, ykn kan hin barsiifne cufuu dandeessu. Gosti barnootaa gonkumaa hin haqamu.",
+  "sub_add": "Gosa barnootaa dabali",
+  "sub_edit": "Gosa barnootaa sirreessi",
+  "sub_none": "Hanga ammaatti gosti barnootaa hin jiru.",
+  "sub_taught_in": "Kutaalee itti kennamu",
+  "sub_no_levels": "Ammas kutaan hin jiru",
+  "sub_all": "Hunda fili",
+  "sub_clear": "Hunda haqi",
+  "sub_name_required": "Gosa barnootaaf maqaa kenni."
 }

@@ -2162,5 +2162,15 @@
   "drop_limits": "JPG, PNG or WebP, at most {{mb}} MB",
   "drop_wrong_kind": "This kind of file is not accepted here.",
   "drop_too_big": "The file is too large. The limit is {{mb}} MB.",
-  "drop_remove": "Take the file away"
+  "drop_remove": "Take the file away",
+  "sub_title": "Subjects",
+  "sub_desc": "The subjects of the curriculum and the grades each one is taught in. Add your own, rename them, or switch off the ones you do not teach. A subject is never deleted.",
+  "sub_add": "Add a subject",
+  "sub_edit": "Edit the subject",
+  "sub_none": "No subjects yet.",
+  "sub_taught_in": "Taught in",
+  "sub_no_levels": "No grade yet",
+  "sub_all": "Tick all",
+  "sub_clear": "Clear all",
+  "sub_name_required": "Give the subject a name."
 }
