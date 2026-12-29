@@ -33,6 +33,8 @@ model User {
   leads   ServiceDepartment[] @relation("DepartmentHead")
   /// the service departments this person serves in
   serves  DepartmentMember[]
+  /// the levels and subjects this person teaches
+  teaches TeachingAssignment[]
 
   @@map("users")
 }
@@ -150,6 +152,7 @@ model Level {
   members  MemberProfile[]
   /// the subjects taught in this level
   subjects LevelSubject[]
+  teachers TeachingAssignment[]
 
   @@map("levels")
 }
@@ -165,6 +168,8 @@ model AcademicYear {
   isCurrent Boolean  @default(false) @map("is_current")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  teaching TeachingAssignment[]
 
   @@map("academic_years")
 }
@@ -240,7 +245,8 @@ model Subject {
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  levels LevelSubject[]
+  levels   LevelSubject[]
+  teachers TeachingAssignment[]
 
   @@map("subjects")
 }
@@ -255,4 +261,25 @@ model LevelSubject {
 
   @@id([levelId, subjectId])
   @@map("level_subjects")
+}
+
+/// "This person teaches this level in this school year."
+/// With a subject: that subject only. Without one: the whole level (a class teacher).
+model TeachingAssignment {
+  id        Int  @id @default(autoincrement())
+  yearId    Int  @map("year_id")
+  levelId   Int  @map("level_id")
+  subjectId Int? @map("subject_id")
+  teacherId Int  @map("teacher_id")
+
+  year    AcademicYear @relation(fields: [yearId], references: [id], onDelete: Cascade)
+  level   Level        @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  subject Subject?     @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  teacher User         @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([yearId, levelId])
+  @@index([teacherId])
+  @@map("teaching_assignments")
 }
