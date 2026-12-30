@@ -70,6 +70,9 @@ const DashboardSidebar = ({
   if (hasRole(user, "QA_counselor")) {
     navItems.push({ to: "/dashboard/counselor/queue", label: t("counselor_queue"), icon: ChatBubbleLeftRightIcon });
   }
+  if (hasRole(user, "member_affairs", "chairperson")) {
+    navItems.push({ to: "/dashboard/follow-up", label: t("fu_title"), icon: FiHeart });
+  }
   if (hasRole(user, "teacher")) {
     navItems.push({ to: "/dashboard/teaching", label: t("cls_title"), icon: RectangleGroupIcon });
   }

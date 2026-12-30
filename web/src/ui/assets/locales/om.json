@@ -2236,5 +2236,16 @@
   "my_les_no_grade": "Ammas kutaa keessatti hin ramadamne. Bulchaan yeroo si ramadu barnoonni kutaa keetii asitti mul'ata.",
   "my_att_title": "Argamuu koo",
   "my_att_desc": "Bara barnootaa {{year}} keessatti barnoota irratti argamuu kee. Argamuunis barfachuunis akka dhufeetti lakkaa'ama.",
-  "my_att_none": "Hanga ammaatti argamuun siif galmaa'e hin jiru."
+  "my_att_none": "Hanga ammaatti argamuun siif galmaa'e hin jiru.",
+  "fu_title": "Hordoffii",
+  "fu_desc": "Miseensota barnoota hedduu walitti aansanii hafan. Miseensi tokkollee akka hin irraanfatamneef isaaniif ykn guddisaa isaaniif bilbilaa. Hayyamaan hafuun hin lakkaa'amu.",
+  "fu_threshold": "Walitti aansee hafuu:",
+  "fu_count": "{{n}} hordoffii barbaadu",
+  "fu_none": "Barnoota hanga kana walitti aansee kan hafe hin jiru.",
+  "fu_absences": "{{n}} walitti aansee",
+  "fu_recent": "Barnoota dhiyoo, haaraan dura",
+  "fu_last_came": "Yeroo dhumaa kan argame: {{day}}",
+  "fu_never_came": "Bara kana barnoota galmaa'e irratti hin argamne",
+  "fu_no_phone": "Lakkoofsi bilbilaa hin jiru",
+  "fu_not_yours": "Tarreen kun tajaajiltoota dhimma miseensotaa fi walitti qabaaf."
 }

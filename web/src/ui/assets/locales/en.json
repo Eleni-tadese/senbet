@@ -2236,5 +2236,16 @@
   "my_les_no_grade": "You are not placed in a grade yet. When an administrator places you, the lessons of your grade appear here.",
   "my_att_title": "My attendance",
   "my_att_desc": "Your attendance at lessons in the school year {{year}}. Present and late both count as came.",
-  "my_att_none": "No attendance has been taken for you yet."
+  "my_att_none": "No attendance has been taken for you yet.",
+  "fu_title": "Follow-up",
+  "fu_desc": "Members who missed several lessons in a row. Call them or their guardian, so that no member is forgotten. An excused absence is not counted.",
+  "fu_threshold": "Absences in a row:",
+  "fu_count": "{{n}} to follow up",
+  "fu_none": "Nobody has missed that many lessons in a row.",
+  "fu_absences": "{{n}} in a row",
+  "fu_recent": "The newest lessons, newest first",
+  "fu_last_came": "Last came: {{day}}",
+  "fu_never_came": "Has not come to any marked lesson this year",
+  "fu_no_phone": "No phone number",
+  "fu_not_yours": "This list is for the Member Affairs servants and the chairperson."
 }

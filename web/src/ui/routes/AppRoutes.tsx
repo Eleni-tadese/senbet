@@ -42,6 +42,7 @@ import LevelLessonsPage from "../features/lessons/LevelLessonsPage";
 import LessonAttendancePage from "../features/lessons/LessonAttendancePage";
 import MyLessonsPage from "../features/lessons/MyLessonsPage";
 import MyAttendancePage from "../features/lessons/MyAttendancePage";
+import AtRiskPage from "../features/followup/AtRiskPage";
 import DashboardDonations from "../pages/dashboard/DashboardDonations";
 import DashboardQuestions from "../pages/dashboard/DashboardQuestions";
 import DashboardNotifications from "../pages/dashboard/DashboardNotifications";
@@ -117,6 +118,7 @@ export default function AppRoutes() {
               <Route path="service" element={<DashboardService />} />
               <Route path="departments/:id/people" element={<DepartmentPeoplePage />} />
               <Route path="teaching" element={<MyClassesPage />} />
+              <Route path="follow-up" element={<AtRiskPage />} />
               <Route path="lessons/:id" element={<LevelLessonsPage />} />
               <Route path="lessons/:id/attendance/:lessonId" element={<LessonAttendancePage />} />
               <Route path="service/:id" element={<ServiceGroupDetail />} />
