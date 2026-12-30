@@ -127,7 +127,7 @@ const EditProfile = () => {
           {/* Photo: drag a picture onto the box, or click it */}
           <div>
             <p className={labelClass}>{t("change_photo")}</p>
-            <FileDrop id="f-photo" value={photo} onChange={setPhoto} accept={PICTURE_KINDS} maxMb={5} currentUrl={p?.profile_image} hint={t("prof_photo_hint", "A clear photo of your face. Without one, your first initial is shown.")} />
+            <FileDrop id="f-photo" value={photo} onChange={setPhoto} accept={PICTURE_KINDS} maxMb={4} currentUrl={p?.profile_image} hint={t("prof_photo_hint", "A clear photo of your face. Without one, your first initial is shown.")} />
           </div>
 
           <Section title={t("prof_sec_about", "About you")} hint={t("prof_sec_about_hint")}>

@@ -2156,7 +2156,7 @@
   "srv_left_on": "Left on {{day}}",
   "srv_not_yours": "Only the leader of this department can see its people.",
   "dpt_photo": "Picture (optional)",
-  "dpt_photo_hint": "A wide picture works best. JPG, PNG or WebP, at most 5 MB. Shown on the about page.",
+  "dpt_photo_hint": "A wide picture works best. JPG, PNG or WebP, at most 4 MB. Shown on the about page.",
   "drop_prompt": "Drag a file here, or click to choose",
   "drop_release": "Drop the file here",
   "drop_limits": "JPG, PNG or WebP, at most {{mb}} MB",

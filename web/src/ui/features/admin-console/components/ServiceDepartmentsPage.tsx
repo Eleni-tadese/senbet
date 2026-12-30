@@ -151,7 +151,7 @@ const ServiceDepartmentsPage = () => {
             </label>
             <div>
               <p className="mb-1 text-sm font-medium">{t("dpt_photo")}</p>
-              <FileDrop value={photo} onChange={setPhoto} accept={PICTURE_KINDS} maxMb={5} currentUrl={editing !== "new" ? editing.photo : null} hint={t("dpt_photo_hint")} />
+              <FileDrop value={photo} onChange={setPhoto} accept={PICTURE_KINDS} maxMb={4} currentUrl={editing !== "new" ? editing.photo : null} hint={t("dpt_photo_hint")} />
             </div>
             <UserPicker value={form.head} onChange={(head) => setForm({ ...form, head })} label={t("dpt_head")} hint={t("dpt_head_hint")} suggestRole="DepartmentHead" suggestLabel={t("dpt_current_heads")} />
           </div>
