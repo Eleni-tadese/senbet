@@ -97,3 +97,28 @@ test("a lesson with attendance keeps its day and stays taught", async () => {
   // the topic can still be corrected
   assert.equal((await call("PATCH", `/api/lessons/${lesson.id}/`, { topic: newName() }, teacher.access)).status, 200);
 });
+
+test("a member sees their own attendance and rate, and nobody else's", async () => {
+  const { level, teacher, a, b, path } = await setUp("Grade 3");
+  assert.equal((await call("GET", "/api/attendance/mine/")).status, 401);
+  const none = await call("GET", "/api/attendance/mine/", undefined, a.access);
+  assert.equal(none.data.summary.rate, null); // nothing yet is not 0%
+  assert.deepEqual(none.data.rows, []);
+
+  await call("PUT", path, { entries: [{ user: a.id, status: "PRESENT" }, { user: b.id, status: "ABSENT", note: "travel" }] }, teacher.access);
+  const second = (await call("POST", "/api/lessons/", { level, date: "2026-12-13", topic: newName() }, teacher.access)).data as { id: number };
+  await call("PUT", `/api/lessons/${second.id}/attendance/`, { entries: [{ user: a.id, status: "ABSENT" }, { user: b.id, status: "LATE" }] }, teacher.access);
+
+  const mineA = (await call("GET", "/api/attendance/mine/", undefined, a.access)).data;
+  assert.equal(mineA.year, 2019);
+  assert.deepEqual(mineA.summary, { present: 1, late: 0, excused: 0, absent: 1, total: 2, rate: 50 });
+  assert.deepEqual(mineA.rows.map((r: { status: string }) => r.status), ["PRESENT", "ABSENT"]); // newest lesson first
+  assert.equal(mineA.rows[0].lesson.level.name, "Grade 3");
+
+  const mineB = (await call("GET", "/api/attendance/mine/", undefined, b.access)).data;
+  assert.equal(mineB.summary.rate, 50); // late counts as came
+  assert.equal(mineB.rows.find((r: { status: string }) => r.status === "ABSENT").note, "travel");
+  assert.equal(mineB.rows.length, 2);
+  // the teacher has no attendance of their own
+  assert.equal((await call("GET", "/api/attendance/mine/", undefined, teacher.access)).data.summary.total, 0);
+});

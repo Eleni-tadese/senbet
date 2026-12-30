@@ -47,3 +47,13 @@ export function countByStatus(statuses: string[]) {
   }
   return counts;
 }
+
+/**
+ * A member's attendance in one line: how many of each, and the rate.
+ * Present and late both count as "came"; excused and absent do not. No lessons yet = no rate (null), not 0%.
+ */
+export function attendanceSummary(statuses: string[]) {
+  const counts = countByStatus(statuses);
+  const total = counts.present + counts.late + counts.excused + counts.absent;
+  return { ...counts, total, rate: total === 0 ? null : Math.round(((counts.present + counts.late) / total) * 100) };
+}
