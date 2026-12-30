@@ -2114,7 +2114,7 @@
   "dpt_summary": "One line about it",
   "dpt_summary_hint": "Shown on the about page. At most 200 characters.",
   "dpt_description": "More about it (optional)",
-  "dpt_head_hint": "The person who leads this department. They get the Department head role by itself.",
+  "dpt_head_hint": "Pick from the list, or type a name to find someone else. The person gets the Department head role by itself.",
   "dpt_name_required": "Give the department a name.",
   "srv_desc": "The service departments of our Sunday school. Ask to serve where you can help; the department's leader answers. You may serve in more than one.",
   "srv_mine": "Where I serve",
@@ -2189,5 +2189,6 @@
   "tch_teacher_required": "Choose the teacher.",
   "tch_remove_q": "Take {{name}} off this grade?",
   "tch_current_teachers": "People who are teachers now",
-  "pick_none_suggested": "Nobody in this list yet. Type a name to find a person."
+  "pick_none_suggested": "Nobody in this list yet. Type a name to find a person.",
+  "dpt_current_heads": "People who lead a department now"
 }

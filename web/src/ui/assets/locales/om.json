@@ -2114,7 +2114,7 @@
   "dpt_summary": "Waa'ee kutaa sarara tokko",
   "dpt_summary_hint": "Fuula \"Waa'ee keenya\" irratti mul'ata. Yoo baay'ate qubee 200.",
   "dpt_description": "Ibsa dabalataa (filannoo)",
-  "dpt_head_hint": "Nama kutaa kana geggeessu. Gaheen itti gaafatamaa kutaa ofumaan kennamaaf.",
+  "dpt_head_hint": "Tarree keessaa fili, ykn nama biraa argachuuf maqaa barreessi. Gaheen itti gaafatamaa kutaa ofumaan kennamaaf.",
   "dpt_name_required": "Kutaaf maqaa kenni.",
   "srv_desc": "Kutaalee tajaajilaa Mana Barumsaa Sanbataa keenyaa. Bakka gargaaruu dandeessutti tajaajiluuf gaafadhu; itti gaafatamaan kutaa ni deebisa. Kutaa tokkoo ol tajaajiluu dandeessa.",
   "srv_mine": "Bakka ani tajaajilu",
@@ -2189,5 +2189,6 @@
   "tch_teacher_required": "Barsiisaa fili.",
   "tch_remove_q": "{{name}} kutaa kana irraa ni kaaftaa?",
   "tch_current_teachers": "Namoota amma barsiisota ta'an",
-  "pick_none_suggested": "Tarree kana keessa ammas namni hin jiru. Nama argachuuf maqaa barreessi."
+  "pick_none_suggested": "Tarree kana keessa ammas namni hin jiru. Nama argachuuf maqaa barreessi.",
+  "dpt_current_heads": "Namoota amma kutaa geggeessan"
 }
