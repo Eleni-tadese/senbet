@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { FiArrowLeft } from "react-icons/fi";
 import { firstApiError } from "../resources/utils";
 import { useConfirm } from "../../components/ui/ConfirmProvider";
 import SearchBar from "../../components/ui/SearchBar";
@@ -82,9 +81,6 @@ const DepartmentPeoplePage = () => {
 
   return (
     <div>
-      <Link to="/dashboard/service" className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80">
-        <FiArrowLeft className="h-4 w-4" /> {t("dpt_title")}
-      </Link>
       <PageHeader title={department ? localName(department, i18n.language) : t("srv_people")} description={t("srv_people_desc")} />
 
       <section className="mb-6 rounded-2xl border border-border bg-card p-5">

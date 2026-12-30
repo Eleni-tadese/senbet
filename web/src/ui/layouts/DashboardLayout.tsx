@@ -6,6 +6,10 @@ import DashboardSidebar from "../components/dashboard/DashboardSidebar";
 import DashboardTopNav from "../components/dashboard/DashboardTopNav";
 import QaWorkNotice from "../components/dashboard/QaWorkNotice";
 import YearChoiceStep from "../components/dashboard/YearChoiceStep";
+import BackButton from "../components/ui/BackButton";
+
+// The pages a person lands on after signing in: there is nothing to go back to from them.
+const START_PAGES = ["/dashboard", "/dashboard/admin"];
 
 // Tablets (from 768px up to about 1100px) get the narrow, icon-only menu; phones keep the hamburger drawer.
 const TABLET_QUERY = "(min-width: 768px) and (max-width: 1099px)";
@@ -153,6 +157,8 @@ const DashboardLayout = () => {
                 <Link to="/dashboard/profile/edit" className="btn-outline px-3 py-1.5 text-xs">{t("prof_stage_banner_btn", "Choose now")}</Link>
               </div>
             )}
+            {/* The Back arrow, on every page except the two start pages. */}
+            {!START_PAGES.includes(pathname.replace(/\/+$/, "")) && <BackButton home={user.role === "Super_admin" ? "/dashboard/admin" : "/dashboard"} className="-ml-2 mb-3" />}
             <Outlet />
           </div>
         </main>

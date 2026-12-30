@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/navigation/Navbar";
 import Footer from "../components/navigation/Footer";
+import BackButton from "../components/ui/BackButton";
 
 // Short pages (forms, receipts): the page fits the screen exactly, with no footer and no page scroll.
 const COMPACT_PREFIXES = ["/login", "/register", "/forgot-password", "/password-reset", "/donate", "/donation"];
@@ -28,7 +29,8 @@ export default function Layout() {
         <div className="print:hidden">
           <Navbar solid />
         </div>
-        <main className="no-scrollbar min-h-0 flex-1 overflow-y-auto print:overflow-visible">
+        <main className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto print:overflow-visible">
+          <BackButton home="/" className="absolute left-3 top-2 z-10 print:hidden" />
           <Outlet />
         </main>
       </div>

@@ -1,8 +1,7 @@
 import { ReactNode, useState } from "react";
 import { firstApiError } from "../../features/resources/utils";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { FiArrowLeft } from "react-icons/fi";
 import Swal from "../../lib/popup";
 import { useTranslation } from "react-i18next";
 import { api } from "../../lib/api";
@@ -120,12 +119,6 @@ const EditProfile = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <Link to="/dashboard/profile" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition">
-          <FiArrowLeft className="h-4 w-4" /> {t("back_to_profile")}
-        </Link>
-      </div>
-
       <div className="card">
         <h1 className="text-xl font-bold text-foreground mb-1">{t("edit_profile")}</h1>
         <p className="mb-6 text-sm text-muted-foreground">{t("prof_intro")}</p>
