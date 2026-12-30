@@ -37,6 +37,8 @@ import CheckInPage from "../features/attendance/components/CheckInPage";
 import DashboardFamily from "../pages/dashboard/DashboardFamily";
 import DashboardService from "../features/departments/MyDepartmentsPage";
 import DepartmentPeoplePage from "../features/departments/DepartmentPeoplePage";
+import MyClassesPage from "../features/lessons/MyClassesPage";
+import LevelLessonsPage from "../features/lessons/LevelLessonsPage";
 import DashboardDonations from "../pages/dashboard/DashboardDonations";
 import DashboardQuestions from "../pages/dashboard/DashboardQuestions";
 import DashboardNotifications from "../pages/dashboard/DashboardNotifications";
@@ -111,6 +113,8 @@ export default function AppRoutes() {
               <Route path="family" element={<DashboardFamily />} />
               <Route path="service" element={<DashboardService />} />
               <Route path="departments/:id/people" element={<DepartmentPeoplePage />} />
+              <Route path="teaching" element={<MyClassesPage />} />
+              <Route path="lessons/:id" element={<LevelLessonsPage />} />
               <Route path="service/:id" element={<ServiceGroupDetail />} />
               <Route path="service/select" element={<PreferenceForm />} />
               <Route path="donations" element={<DashboardDonations />} />

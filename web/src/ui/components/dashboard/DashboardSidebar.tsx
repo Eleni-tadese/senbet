@@ -70,8 +70,8 @@ const DashboardSidebar = ({
   if (hasRole(user, "QA_counselor")) {
     navItems.push({ to: "/dashboard/counselor/queue", label: t("counselor_queue"), icon: ChatBubbleLeftRightIcon });
   }
-  if (hasRole(user, "Course_coordinator")) {
-    navItems.push({ to: "/dashboard/courses/coordinator", label: t("course_coordinator"), icon: RectangleGroupIcon });
+  if (hasRole(user, "teacher")) {
+    navItems.push({ to: "/dashboard/teaching", label: t("cls_title"), icon: RectangleGroupIcon });
   }
   if (hasRole(user, "QA_moderator")) {
     navItems.push({ to: "/dashboard/counselor/approve", label: t("moderator_queue"), icon: ShieldCheckIcon });
