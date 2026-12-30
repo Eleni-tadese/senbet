@@ -35,6 +35,8 @@ model User {
   serves  DepartmentMember[]
   /// the levels and subjects this person teaches
   teaches TeachingAssignment[]
+  /// the lessons this person teaches or taught
+  lessons Lesson[]
 
   @@map("users")
 }
@@ -153,6 +155,7 @@ model Level {
   /// the subjects taught in this level
   subjects LevelSubject[]
   teachers TeachingAssignment[]
+  lessons  Lesson[]
 
   @@map("levels")
 }
@@ -170,6 +173,7 @@ model AcademicYear {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   teaching TeachingAssignment[]
+  lessons  Lesson[]
 
   @@map("academic_years")
 }
@@ -247,6 +251,7 @@ model Subject {
 
   levels   LevelSubject[]
   teachers TeachingAssignment[]
+  lessons  Lesson[]
 
   @@map("subjects")
 }
@@ -282,4 +287,41 @@ model TeachingAssignment {
   @@index([yearId, levelId])
   @@index([teacherId])
   @@map("teaching_assignments")
+}
+
+/// What became of a lesson.
+enum LessonStatus {
+  PLANNED /// on the calendar, not given yet
+  TAUGHT  /// it was given
+  SKIPPED /// it did not take place
+
+  @@map("lesson_status")
+}
+
+/// One lesson of one level on one day: its topic and who teaches it.
+/// The school year is the one the date falls in.
+model Lesson {
+  id        Int          @id @default(autoincrement())
+  yearId    Int          @map("year_id")
+  levelId   Int          @map("level_id")
+  /// empty = a general lesson of the level, not one subject
+  subjectId Int?         @map("subject_id")
+  date      DateTime     @db.Date
+  /// when it starts, as "HH:MM" in Ethiopian local clock time written the international way (optional)
+  startTime String?      @map("start_time") @db.VarChar(5)
+  topic     String       @db.VarChar(200)
+  note      String?
+  /// who teaches it (kept on the lesson, so it stays true after assignments change)
+  teacherId Int?         @map("teacher_id")
+  status    LessonStatus @default(PLANNED)
+
+  year    AcademicYear @relation(fields: [yearId], references: [id], onDelete: Restrict)
+  level   Level        @relation(fields: [levelId], references: [id], onDelete: Restrict)
+  subject Subject?     @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  teacher User?        @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([levelId, date])
+  @@map("lessons")
 }
