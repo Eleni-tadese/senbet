@@ -40,6 +40,8 @@ import DepartmentPeoplePage from "../features/departments/DepartmentPeoplePage";
 import MyClassesPage from "../features/lessons/MyClassesPage";
 import LevelLessonsPage from "../features/lessons/LevelLessonsPage";
 import LessonAttendancePage from "../features/lessons/LessonAttendancePage";
+import MyLessonsPage from "../features/lessons/MyLessonsPage";
+import MyAttendancePage from "../features/lessons/MyAttendancePage";
 import DashboardDonations from "../pages/dashboard/DashboardDonations";
 import DashboardQuestions from "../pages/dashboard/DashboardQuestions";
 import DashboardNotifications from "../pages/dashboard/DashboardNotifications";
@@ -106,11 +108,11 @@ export default function AppRoutes() {
               <Route path="profile/edit" element={<EditProfile />} />
               <Route path="account" element={<AccountPage />} />
               <Route path="events" element={<DashboardEvents />} />
-              <Route path="attendance" element={<DashboardAttendance />} />
+              <Route path="attendance" element={<MyAttendancePage />} />
               <Route path="attendance-scan" element={<ScanAttendancePage />} />
               <Route path="my-badge" element={<MyBadgePage />} />
               <Route path="check-in" element={<CheckInPage />} />
-              <Route path="my-courses" element={<MyCoursesPage />} />
+              <Route path="my-courses" element={<MyLessonsPage />} />
               <Route path="family" element={<DashboardFamily />} />
               <Route path="service" element={<DashboardService />} />
               <Route path="departments/:id/people" element={<DepartmentPeoplePage />} />

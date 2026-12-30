@@ -17,11 +17,12 @@ const today = () => new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0
 const TONE: Record<LessonStatus, "muted" | "green" | "amber"> = { PLANNED: "muted", TAUGHT: "green", SKIPPED: "amber" };
 
 /** The lessons of one grade: its teachers add and mark them; its members only read them. */
-const LevelLessonsPage = () => {
+const LevelLessonsPage = ({ levelId: given }: { levelId?: number }) => {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const confirm = useConfirm();
-  const levelId = Number(useParams().id);
+  const fromAddress = Number(useParams().id);
+  const levelId = given ?? fromAddress;
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [subjects, setSubjects] = useState<SubjectChoice[]>([]);
   const [mine, setMine] = useState<MyTeaching[]>([]);

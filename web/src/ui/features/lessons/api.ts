@@ -11,6 +11,12 @@ export type Lesson = {
   attendance_taken?: number;
 };
 export type AttendanceStatus = "PRESENT" | "LATE" | "EXCUSED" | "ABSENT";
+export type MyAttendance = {
+  year: number | null;
+  /** rate is null when there are no lessons yet */
+  summary: { present: number; late: number; excused: number; absent: number; total: number; rate: number | null };
+  rows: { status: AttendanceStatus; note: string | null; lesson: { id: number; date: string; topic: string; level: Named; subject: Named | null } }[];
+};
 export type AttendanceSheet = {
   lesson: Omit<Lesson, "can_edit">;
   /** null when attendance can be taken; otherwise the reason it cannot */
@@ -28,6 +34,7 @@ export const lessonsApi = {
   add: (body: Record<string, unknown>) => axiosInstance.post<Lesson>("/api/lessons/", body).then((r) => r.data),
   change: (id: number, body: Record<string, unknown>) => axiosInstance.patch<Lesson>(`/api/lessons/${id}/`, body).then((r) => r.data),
   remove: (id: number) => axiosInstance.delete(`/api/lessons/${id}/`).then(() => undefined),
+  myAttendance: () => axiosInstance.get<MyAttendance>("/api/attendance/mine/").then((r) => r.data),
   attendance: (lesson: number) => axiosInstance.get<AttendanceSheet>(`/api/lessons/${lesson}/attendance/`).then((r) => r.data),
   saveAttendance: (lesson: number, entries: unknown[]) => axiosInstance.put<AttendanceSheet>(`/api/lessons/${lesson}/attendance/`, { entries }).then((r) => r.data),
   levels: () => axiosInstance.get<Named[]>("/api/levels/").then((r) => r.data),
