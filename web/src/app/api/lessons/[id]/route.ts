@@ -47,6 +47,12 @@ export async function PATCH(request: Request, context: Context) {
   if (c.teacherId && c.teacherId !== lesson.teacherId && !(await db.user.findFirst({ where: { id: c.teacherId, isActive: true } }))) {
     return fieldErrors({ teacher: ["Choose an active person."] });
   }
+  // a lesson whose attendance was taken is a record: it stays "taught" and keeps its day
+  if ((c.status && c.status !== "TAUGHT") || (c.date && c.date.getTime() !== lesson.date.getTime())) {
+    if ((await db.lessonAttendance.count({ where: { lessonId: lesson.id } })) > 0) {
+      return fieldErrors({ [c.status && c.status !== "TAUGHT" ? "status" : "date"]: ["Attendance was taken for this lesson, so its day and its status cannot be changed."] });
+    }
+  }
   let yearId = lesson.yearId;
   if (c.date && c.date.getTime() !== lesson.date.getTime()) {
     const year = await yearOf(c.date);

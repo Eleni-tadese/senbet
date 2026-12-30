@@ -17,6 +17,8 @@ export const sql = (text: string, values: unknown[] = []) => pool.query(text, va
 
 /** Remove the rows made by tests (only addresses ending in the test domain), then close the connection. */
 export async function cleanUp() {
+  // attendance rows go first, because a lesson with attendance cannot be removed
+  await sql(`DELETE FROM "lesson_attendance" WHERE "lesson_id" IN (SELECT "id" FROM "lessons" WHERE "topic" LIKE $1)`, [TEST_PREFIX + "%"]);
   // lessons made by tests carry a topic that starts with the test prefix
   await sql(`DELETE FROM "lessons" WHERE "topic" LIKE $1`, [TEST_PREFIX + "%"]);
   await sql(`DELETE FROM "users" WHERE "email" LIKE $1`, ["%" + TEST_DOMAIN]);

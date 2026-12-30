@@ -18,8 +18,18 @@ export async function GET(request: Request) {
 
   const person = await personFor(gate.user, year.id);
   if (!maySeeLevel(person, levelId)) return detail("You do not have permission to perform this action.", 403);
-  const lessons = await db.lesson.findMany({ where: { levelId, yearId: year.id }, include: LESSON_WITH_NAMES, orderBy: [{ date: "desc" }, { startTime: "desc" }, { id: "desc" }] });
-  return json(lessons.map((lesson) => ({ ...lessonJson(lesson), can_edit: mayTeach(person, lesson.levelId, lesson.subjectId) })));
+  const lessons = await db.lesson.findMany({
+    where: { levelId, yearId: year.id },
+    include: { ...LESSON_WITH_NAMES, _count: { select: { attendance: true } } },
+    orderBy: [{ date: "desc" }, { startTime: "desc" }, { id: "desc" }],
+  });
+  return json(
+    lessons.map((lesson) => {
+      const canEdit = mayTeach(person, lesson.levelId, lesson.subjectId);
+      // how many members were written down: told to the teacher only
+      return { ...lessonJson(lesson), can_edit: canEdit, ...(canEdit ? { attendance_taken: lesson._count.attendance } : {}) };
+    }),
+  );
 }
 
 // POST /api/lessons/  { level, date, topic, subject?, start_time?, note?, teacher?, status? }  : add a lesson.
