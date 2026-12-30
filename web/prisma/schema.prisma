@@ -41,6 +41,14 @@ model User {
   attendance LessonAttendance[] @relation("Attendee")
   /// the attendance rows this person wrote down
   recorded   LessonAttendance[] @relation("Recorder")
+  /// the follow-up cases about this member
+  followupCases   FollowupCase[]   @relation("CaseMember")
+  /// the follow-up cases this person opened, looks after, or closed
+  casesOpened     FollowupCase[]   @relation("CaseOpener")
+  casesAssigned   FollowupCase[]   @relation("CaseServant")
+  casesClosed     FollowupCase[]   @relation("CaseCloser")
+  /// the follow-up tries this person wrote down
+  followupActions FollowupAction[]
 
   @@map("users")
 }
@@ -360,4 +368,88 @@ model LessonAttendance {
   @@unique([lessonId, userId])
   @@index([userId])
   @@map("lesson_attendance")
+}
+
+/// Where a follow-up case stands. A closed case is never opened again: a new one is opened.
+enum FollowupStatus {
+  OPEN
+  RETURNED /// the member came back
+  INACTIVE /// the follow-up did not bring the member back
+  LEFT     /// the member moved away or left the Sunday school
+
+  @@map("followup_status")
+}
+
+/// Why the member stopped coming, as far as it is known.
+enum FollowupReason {
+  SCHOOL
+  WORK
+  MOVED
+  FAMILY
+  HEALTH
+  MONEY
+  SPIRITUAL
+  OTHER
+  UNKNOWN
+
+  @@map("followup_reason")
+}
+
+/// One way of reaching out to a member.
+enum FollowupActionKind {
+  CALL        /// phone call
+  HOME_VISIT
+  CHURCH_TALK /// a talk at church
+  COUNSELLING
+  FAMILY_TALK /// a talk with the family or guardian
+  REFERRAL    /// sent to the confessor or a priest
+
+  @@map("followup_action_kind")
+}
+
+/// The follow-up of one member who stopped coming. Private to Member Affairs and the chairperson. Never deleted.
+model FollowupCase {
+  id           Int            @id @default(autoincrement())
+  userId       Int            @map("user_id")
+  status       FollowupStatus @default(OPEN)
+  reason       FollowupReason @default(UNKNOWN)
+  /// the member's status when the case was opened, given back when the member returns
+  statusBefore MemberStatus   @map("status_before")
+  /// the servant who looks after the case
+  assignedToId Int?           @map("assigned_to_id")
+  openedById   Int?           @map("opened_by_id")
+  openedAt     DateTime       @default(now()) @map("opened_at") @db.Timestamptz(6)
+  closedById   Int?           @map("closed_by_id")
+  closedAt     DateTime?      @map("closed_at") @db.Timestamptz(6)
+  closingNote  String?        @map("closing_note")
+
+  user       User  @relation("CaseMember", fields: [userId], references: [id], onDelete: Cascade)
+  assignedTo User? @relation("CaseServant", fields: [assignedToId], references: [id], onDelete: SetNull)
+  openedBy   User? @relation("CaseOpener", fields: [openedById], references: [id], onDelete: SetNull)
+  closedBy   User? @relation("CaseCloser", fields: [closedById], references: [id], onDelete: SetNull)
+
+  actions FollowupAction[]
+
+  @@index([userId])
+  @@index([status])
+  @@map("followup_cases")
+}
+
+/// One try to reach the member (a call, a visit…). Never deleted.
+model FollowupAction {
+  id           Int                @id @default(autoincrement())
+  caseId       Int                @map("case_id")
+  kind         FollowupActionKind
+  date         DateTime           @db.Date
+  /// true = the servant really spoke with the member or the family
+  reached      Boolean            @default(false)
+  note         String?
+  recordedById Int?               @map("recorded_by_id")
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  case       FollowupCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  recordedBy User?        @relation(fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([caseId])
+  @@map("followup_actions")
 }
