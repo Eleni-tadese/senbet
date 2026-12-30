@@ -37,6 +37,10 @@ model User {
   teaches TeachingAssignment[]
   /// the lessons this person teaches or taught
   lessons Lesson[]
+  /// this person's attendance at lessons
+  attendance LessonAttendance[] @relation("Attendee")
+  /// the attendance rows this person wrote down
+  recorded   LessonAttendance[] @relation("Recorder")
 
   @@map("users")
 }
@@ -322,6 +326,38 @@ model Lesson {
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
+  attendance LessonAttendance[]
+
   @@index([levelId, date])
   @@map("lessons")
+}
+
+/// How a member attended one lesson.
+enum AttendanceStatus {
+  PRESENT
+  LATE
+  EXCUSED /// absent with a reason that was accepted
+  ABSENT
+
+  @@map("attendance_status")
+}
+
+/// One member at one lesson. Written by the teacher; never deleted, only corrected.
+model LessonAttendance {
+  id           Int              @id @default(autoincrement())
+  lessonId     Int              @map("lesson_id")
+  userId       Int              @map("user_id")
+  status       AttendanceStatus
+  note         String?          @db.VarChar(200)
+  /// who wrote it down last, and when
+  recordedById Int?             @map("recorded_by_id")
+  recordedAt   DateTime         @default(now()) @updatedAt @map("recorded_at") @db.Timestamptz(6)
+
+  lesson     Lesson @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+  user       User   @relation("Attendee", fields: [userId], references: [id], onDelete: Cascade)
+  recordedBy User?  @relation("Recorder", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@unique([lessonId, userId])
+  @@index([userId])
+  @@map("lesson_attendance")
 }
