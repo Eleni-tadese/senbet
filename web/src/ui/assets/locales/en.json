@@ -2183,9 +2183,11 @@
   "tch_subject": "Subject",
   "tch_subject_hint": "Leave it as \"The whole grade\" for a class teacher.",
   "tch_teacher": "Teacher",
-  "tch_teacher_hint": "Type a name or email and pick the person.",
+  "tch_teacher_hint": "Pick a teacher from the list, or type a name to find someone else.",
   "tch_pick_level": "Choose a grade",
   "tch_level_required": "Choose a grade.",
   "tch_teacher_required": "Choose the teacher.",
-  "tch_remove_q": "Take {{name}} off this grade?"
+  "tch_remove_q": "Take {{name}} off this grade?",
+  "tch_current_teachers": "People who are teachers now",
+  "pick_none_suggested": "Nobody in this list yet. Type a name to find a person."
 }

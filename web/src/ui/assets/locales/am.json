@@ -2183,9 +2183,11 @@
   "tch_subject": "የትምህርት ዓይነት",
   "tch_subject_hint": "ለክፍል መምህር \"ሙሉ ክፍሉ\" እንዳለ ይተዉት።",
   "tch_teacher": "መምህር",
-  "tch_teacher_hint": "ስም ወይም ኢሜይል ጽፈው ሰውየውን ይምረጡ።",
+  "tch_teacher_hint": "ከዝርዝሩ መምህር ይምረጡ፣ ወይም ሌላ ሰው ለማግኘት ስም ይጻፉ።",
   "tch_pick_level": "ክፍል ይምረጡ",
   "tch_level_required": "ክፍል ይምረጡ።",
   "tch_teacher_required": "መምህሩን ይምረጡ።",
-  "tch_remove_q": "{{name}}ን ከዚህ ክፍል ያንሱ?"
+  "tch_remove_q": "{{name}}ን ከዚህ ክፍል ያንሱ?",
+  "tch_current_teachers": "አሁን መምህር የሆኑ ሰዎች",
+  "pick_none_suggested": "በዚህ ዝርዝር ገና ማንም የለም። ሰው ለማግኘት ስም ይጻፉ።"
 }

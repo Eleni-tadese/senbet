@@ -10,27 +10,36 @@ export interface PickedUser { id: number; full_name: string; email?: string }
  * Search for one person by name or email and pick them.
  * With `role`, only people who already hold that role are listed (and the list shows without typing).
  * With `limited`, only name and email are searched (the Family Admin may not read the full user list).
+ * With `suggestRole`, the people who hold that role are listed at once, ready to pick; typing still searches everybody.
  */
 const UserPicker = ({
-  value, onChange, label, role, hint, limited,
-}: { value: PickedUser | null; onChange: (u: PickedUser | null) => void; label: string; role?: string; hint?: string; limited?: boolean }) => {
+  value, onChange, label, role, hint, limited, suggestRole, suggestLabel,
+}: {
+  value: PickedUser | null; onChange: (u: PickedUser | null) => void; label: string; role?: string; hint?: string; limited?: boolean;
+  suggestRole?: string; suggestLabel?: string;
+}) => {
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [results, setResults] = useState<AdminUser[]>([]);
   const [busy, setBusy] = useState(false);
-  const needsTyping = !role;
+  const typed = search.trim().length >= 2;
+  // with a role, or a suggested role, a list shows before anything is typed
+  const needsTyping = !role && !suggestRole;
 
   useEffect(() => {
     if (needsTyping && search.trim().length < 2) { setResults([]); return; }
     setBusy(true);
     const timer = setTimeout(() => {
-      (limited ? adminApi.familyPeople(search.trim()) : adminApi.users({ search: search.trim() || undefined, role }))
+      // nothing typed yet and a role is suggested: list the people who hold it; otherwise search (everybody, or within `role`)
+      (limited
+        ? adminApi.familyPeople(search.trim())
+        : adminApi.users({ search: search.trim() || undefined, role: role ?? (!typed ? suggestRole : undefined), page_size: 50 }))
         .then((d) => setResults(d.results.filter((u) => u.is_active)))
         .catch(() => setResults([]))
         .finally(() => setBusy(false));
     }, 300);
     return () => clearTimeout(timer);
-  }, [search, role, needsTyping, limited]);
+  }, [search, role, needsTyping, limited, suggestRole, typed]);
 
   const showList = !needsTyping || search.trim().length >= 2;
 
@@ -49,13 +58,16 @@ const UserPicker = ({
       ) : (
         <div className="mt-1">
           <SearchBar value={search} onChange={setSearch} placeholder={t("adm_search_users", "Search by name or email...")} />
+          {showList && suggestRole && !typed && results.length > 0 && suggestLabel && <p className="mt-2 text-xs font-medium text-muted-foreground">{suggestLabel}</p>}
           {showList && (
             <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-border">
               {busy ? (
                 <p className="p-3 text-center text-sm text-muted-foreground">{t("adm_working", "Working...")}</p>
               ) : results.length === 0 ? (
                 <p className="p-3 text-center text-sm text-muted-foreground">
-                  {role && !search.trim()
+                  {suggestRole && !typed
+                    ? t("pick_none_suggested")
+                    : role && !search.trim()
                     ? t("adm_no_role_users", "Nobody holds this role yet. Give it in Users & roles first.")
                     : t("adm_no_users", "No users match your search.")}
                 </p>

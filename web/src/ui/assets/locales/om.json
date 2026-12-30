@@ -2183,9 +2183,11 @@
   "tch_subject": "Gosa barnootaa",
   "tch_subject_hint": "Barsiisaa kutaaf \"Kutaa guutuu\" akkuma jirutti dhiisi.",
   "tch_teacher": "Barsiisaa",
-  "tch_teacher_hint": "Maqaa ykn imeelii barreessiitii namicha fili.",
+  "tch_teacher_hint": "Tarree keessaa barsiisaa fili, ykn nama biraa argachuuf maqaa barreessi.",
   "tch_pick_level": "Kutaa fili",
   "tch_level_required": "Kutaa fili.",
   "tch_teacher_required": "Barsiisaa fili.",
-  "tch_remove_q": "{{name}} kutaa kana irraa ni kaaftaa?"
+  "tch_remove_q": "{{name}} kutaa kana irraa ni kaaftaa?",
+  "tch_current_teachers": "Namoota amma barsiisota ta'an",
+  "pick_none_suggested": "Tarree kana keessa ammas namni hin jiru. Nama argachuuf maqaa barreessi."
 }

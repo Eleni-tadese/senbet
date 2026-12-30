@@ -140,7 +140,7 @@ const TeachersPage = () => {
               </select>
               <span className="mt-1 block text-xs font-normal text-muted-foreground">{t("tch_subject_hint")}</span>
             </label>
-            <UserPicker value={form.teacher} onChange={(teacher) => setForm({ ...form, teacher })} label={t("tch_teacher")} hint={t("tch_teacher_hint")} />
+            <UserPicker value={form.teacher} onChange={(teacher) => setForm({ ...form, teacher })} label={t("tch_teacher")} hint={t("tch_teacher_hint")} suggestRole="Teacher" suggestLabel={t("tch_current_teachers")} />
           </div>
         </Modal>
       )}
