@@ -3,7 +3,7 @@
 
 /** The roles that may decide who teaches what. */
 export const TEACHING_MANAGERS = ["SuperAdmin", "EducationHead"];
-/** The role a person holds while they teach something in the current year. */
+/** The role of a person who may teach. Given by the administrator, or by itself with the first assignment. */
 export const TEACHER = "Teacher";
 
 export type NewTeaching = { levelId: number; subjectId: number | null; teacherId: number; yearId: number | null };

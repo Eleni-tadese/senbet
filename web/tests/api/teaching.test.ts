@@ -30,7 +30,7 @@ test("only the system administrator and the education head decide who teaches", 
   assert.equal((await call("GET", ADMIN, undefined, head.access)).status, 200);
 });
 
-test("a teacher is given a whole level or one subject, and gets the Teacher role by itself", async () => {
+test("a teacher is given a whole level or one subject, gets the Teacher role by itself, and keeps it", async () => {
   const { admin, level, subject } = await setUp();
   const teacher = await signedIn();
   assert.deepEqual((await call("GET", "/api/teaching/mine/", undefined, teacher.access)).data, []);
@@ -55,11 +55,14 @@ test("a teacher is given a whole level or one subject, and gets the Teacher role
   const all = (await call("GET", ADMIN, undefined, admin.access)).data as { teacher: { id: number } }[];
   assert.equal(all.filter((a) => a.teacher.id === teacher.id).length, 2);
 
-  // taking the last one away takes the role away; one of two keeps it
+  // taking the assignments away does not take the role away: the person stays in the list of teachers
   assert.equal((await call("DELETE", `${ADMIN}${whole.data.id}/`, undefined, admin.access)).status, 204);
-  assert.deepEqual(await rolesOf(teacher.id), ["Teacher"]);
   assert.equal((await call("DELETE", `${ADMIN}${one.data.id}/`, undefined, admin.access)).status, 204);
-  assert.deepEqual(await rolesOf(teacher.id), []);
+  assert.deepEqual(await rolesOf(teacher.id), ["Teacher"]);
+  assert.deepEqual((await call("GET", "/api/teaching/mine/", undefined, teacher.access)).data, []);
+  // the administrator's list of people with the Teacher role still has them
+  const teachers = await call("GET", `/api/admin-console/users/?role=Teacher&search=${encodeURIComponent(teacher.email)}`, undefined, admin.access);
+  assert.equal(teachers.data.count, 1);
   assert.equal((await call("DELETE", `${ADMIN}${one.data.id}/`, undefined, admin.access)).status, 404);
 });
 

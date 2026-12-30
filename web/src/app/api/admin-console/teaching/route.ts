@@ -1,6 +1,6 @@
 import { requireUser } from "@server/auth/guard";
 import { db } from "@server/db";
-import { syncTeacherRole, TEACHING_WITH_NAMES } from "@server/education/teacher-role";
+import { giveTeacherRole, TEACHING_WITH_NAMES } from "@server/education/teacher-role";
 import { checkTeaching, TEACHING_MANAGERS, teachingJson } from "@server/education/teaching";
 import { detail, fieldErrors, json, readBody } from "@server/http";
 
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
   const made = await db.$transaction(async (tx) => {
     const created = await tx.teachingAssignment.create({ data: { yearId: year.id, levelId, subjectId, teacherId }, include: TEACHING_WITH_NAMES });
-    await syncTeacherRole(tx, [teacherId]);
+    await giveTeacherRole(tx, [teacherId]);
     return created;
   });
   return json(teachingJson(made), 201);

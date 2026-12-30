@@ -1,6 +1,5 @@
 import { requireUser } from "@server/auth/guard";
 import { db } from "@server/db";
-import { syncTeacherRole } from "@server/education/teacher-role";
 import { TEACHING_MANAGERS } from "@server/education/teaching";
 import { detail } from "@server/http";
 
@@ -12,9 +11,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
   const id = Number.parseInt((await context.params).id, 10);
   const existing = Number.isFinite(id) ? await db.teachingAssignment.findUnique({ where: { id } }) : null;
   if (!existing) return detail("Assignment not found.", 404);
-  await db.$transaction(async (tx) => {
-    await tx.teachingAssignment.delete({ where: { id } });
-    await syncTeacherRole(tx, [existing.teacherId]);
-  });
+  // the person keeps the Teacher role: they can be given another grade later
+  await db.teachingAssignment.delete({ where: { id } });
   return new Response(null, { status: 204 });
 }
