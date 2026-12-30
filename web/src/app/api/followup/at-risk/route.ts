@@ -25,6 +25,9 @@ export async function GET(request: Request) {
   const risky = [...marks.entries()].map(([userId, list]) => ({ userId, risk: riskOf(list, threshold) })).filter((x) => x.risk !== null);
   const people = await db.user.findMany({ where: { id: { in: risky.map((r) => r.userId) } }, include: { profile: { include: { level: true } } } });
   const byId = new Map(people.map((u) => [u.id, u]));
+  // who already has an open follow-up case
+  const open = await db.followupCase.findMany({ where: { status: "OPEN", userId: { in: risky.map((r) => r.userId) } }, select: { id: true, userId: true } });
+  const caseOf = new Map(open.map((c) => [c.userId, c.id]));
 
   const members = risky
     .map(({ userId, risk }) => {
@@ -40,6 +43,7 @@ export async function GET(request: Request) {
           guardian_phone: u.profile?.guardianPhone ?? null,
         },
         ...risk!,
+        open_case: caseOf.get(userId) ?? null,
       };
     })
     .sort((a, b) => b.absences - a.absences || a.user.full_name.localeCompare(b.user.full_name));
