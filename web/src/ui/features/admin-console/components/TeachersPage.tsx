@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FiTrash2 } from "react-icons/fi";
 import { firstApiError } from "../../resources/utils";
@@ -92,7 +93,10 @@ const TeachersPage = () => {
               <section key={level.id} className="rounded-2xl border border-border bg-card p-4">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <h2 className="font-semibold text-foreground">{localName(level, i18n.language)}</h2>
-                  <button onClick={() => open(level.id)} disabled={!year} className="text-xs font-medium text-primary hover:underline">{t("tch_add_here")}</button>
+                  <span className="flex items-center gap-3">
+                    <Link to={`/dashboard/lessons/${level.id}`} className="text-xs font-medium text-primary hover:underline">{t("les_link")}</Link>
+                    <button onClick={() => open(level.id)} disabled={!year} className="text-xs font-medium text-primary hover:underline">{t("tch_add_here")}</button>
+                  </span>
                 </div>
                 {mine.length === 0 ? <p className="text-sm text-muted-foreground">{t("tch_none_here")}</p> : (
                   <ul className="divide-y divide-border">
