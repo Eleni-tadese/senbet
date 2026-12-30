@@ -2232,5 +2232,9 @@
   "att_no_members": "Kutaa kana keessatti ammas miseensi ramadame hin jiru.",
   "att_locked_future": "Guyyaan barnootaa osoo hin ga'in argamuun hin galmaa'u.",
   "att_locked_skipped": "Barnoonni kun hin gaggeeffamne; kanaaf argamuu hin qabu.",
-  "att_not_yours": "Argamuu barnoota kanaa kan galmeessu barsiisaa isaa qofa."
+  "att_not_yours": "Argamuu barnoota kanaa kan galmeessu barsiisaa isaa qofa.",
+  "my_les_no_grade": "Ammas kutaa keessatti hin ramadamne. Bulchaan yeroo si ramadu barnoonni kutaa keetii asitti mul'ata.",
+  "my_att_title": "Argamuu koo",
+  "my_att_desc": "Bara barnootaa {{year}} keessatti barnoota irratti argamuu kee. Argamuunis barfachuunis akka dhufeetti lakkaa'ama.",
+  "my_att_none": "Hanga ammaatti argamuun siif galmaa'e hin jiru."
 }

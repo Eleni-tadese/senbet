@@ -2232,5 +2232,9 @@
   "att_no_members": "No member is placed in this grade yet. An administrator places members in a grade on the Users & roles page.",
   "att_locked_future": "Attendance cannot be taken before the day of the lesson.",
   "att_locked_skipped": "This lesson did not take place, so it has no attendance.",
-  "att_not_yours": "Only the teacher of this lesson takes its attendance."
+  "att_not_yours": "Only the teacher of this lesson takes its attendance.",
+  "my_les_no_grade": "You are not placed in a grade yet. When an administrator places you, the lessons of your grade appear here.",
+  "my_att_title": "My attendance",
+  "my_att_desc": "Your attendance at lessons in the school year {{year}}. Present and late both count as came.",
+  "my_att_none": "No attendance has been taken for you yet."
 }

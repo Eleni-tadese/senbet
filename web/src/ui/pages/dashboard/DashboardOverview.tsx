@@ -1,3 +1,5 @@
+import { formatEthiopian } from "../../lib/ethiopianDate";
+import { lessonsApi } from "../../features/lessons/api";
 import { useState, useEffect } from "react";
 import { etDate } from "../../lib/ethiopiaTime";
 import { Link } from "react-router-dom";
@@ -37,10 +39,11 @@ type DashboardEvent = {
 };
 
 const DashboardOverview = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const [events, setEvents] = useState<DashboardEvent[]>([]);
   const [loadingEvents, setLoadingEvents] = useState(true);
+  const [rate, setRate] = useState<number | null>(null);
   const [attendance, setAttendance] = useState<any[]>([]);
   const [loadingAttendance, setLoadingAttendance] = useState(true);
   const [donationReminder, setDonationReminder] = useState(false);
@@ -49,13 +52,21 @@ const DashboardOverview = () => {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const upcomingEvents = await api.getEvents();
-        setEvents((upcomingEvents || []) as DashboardEvent[]);
+        // each part loads on its own: one part failing must not empty the others
+        try {
+          const upcomingEvents = await api.getEvents();
+          setEvents((upcomingEvents || []) as DashboardEvent[]);
+        } catch {
+          setEvents([]);
+        }
 
         try {
-          const attendanceHistory = await api.getAttendance();
-          setAttendance(attendanceHistory || []);
+          const mine = await lessonsApi.myAttendance();
+          setRate(mine.summary.rate);
+          // the two newest lessons, in the shape the box below shows
+          setAttendance(mine.rows.map((r) => ({ id: r.lesson.id, event_title: r.lesson.topic, date: formatEthiopian(r.lesson.date, i18n.language), status: r.status })));
         } catch {
+          setRate(null);
           setAttendance([]);
         } finally {
           setLoadingAttendance(false);
@@ -100,10 +111,8 @@ const DashboardOverview = () => {
     .filter((e) => e.status !== "COMPLETED")
     .sort((a, b) => new Date(a.start_date || 0).getTime() - new Date(b.start_date || 0).getTime());
 
-  const presentCount = attendance.filter((a) => a.status === "PRESENT").length;
-  const attendanceRate = attendance.length > 0
-    ? Math.round((presentCount / attendance.length) * 100)
-    : 0;
+  // the member's own rate at lessons this year (no lessons yet shows a dash, not 0%)
+  const attendanceRate = rate;
 
   const quickActions = [
     { label: t("make_donation", "Make a Donation"), icon: FiHeart, to: "/dashboard/donations/give", color: "bg-success/10 text-success" },
@@ -119,7 +128,7 @@ const DashboardOverview = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           title={t("attendance_rate", "Attendance Rate")}
-          value={`${attendanceRate}%`}
+          value={attendanceRate === null ? "—" : `${attendanceRate}%`}
           icon={<FiTrendingUp className="h-5 w-5 text-blue-600" />}
         />
         <StatsCard
@@ -237,7 +246,7 @@ const DashboardOverview = () => {
                               : "warning"
                           }
                         >
-                          {String(t("status_" + record.status.toLowerCase(), { defaultValue: record.status }))}
+                          {t(`att_${record.status}`)}
                         </Badge>
                       </div>
                     ))
