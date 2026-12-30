@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { firstApiError } from "../resources/utils";
@@ -129,9 +129,14 @@ const LevelLessonsPage = () => {
               </div>
               {lesson.can_edit && (
                 <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
-                  {lesson.status !== "TAUGHT" && lesson.date <= today() && <button disabled={busy} onClick={() => mark(lesson, "TAUGHT")} className="btn-primary px-3 py-1.5 text-xs">{t("les_mark_taught")}</button>}
+                  {lesson.status !== "SKIPPED" && lesson.date <= today() && (
+                    <Link to={`/dashboard/lessons/${levelId}/attendance/${lesson.id}`} className="btn-primary px-3 py-1.5 text-xs">
+                      {lesson.attendance_taken ? t("att_open_taken", { n: lesson.attendance_taken }) : t("att_open")}
+                    </Link>
+                  )}
+                  {lesson.status !== "TAUGHT" && lesson.date <= today() && <button disabled={busy} onClick={() => mark(lesson, "TAUGHT")} className="btn-outline px-3 py-1.5 text-xs">{t("les_mark_taught")}</button>}
                   {lesson.status === "PLANNED" && <button disabled={busy} onClick={() => mark(lesson, "SKIPPED")} className="btn-outline px-3 py-1.5 text-xs">{t("les_mark_skipped")}</button>}
-                  {lesson.status !== "PLANNED" && <button disabled={busy} onClick={() => mark(lesson, "PLANNED")} className="btn-outline px-3 py-1.5 text-xs">{t("les_mark_planned")}</button>}
+                  {lesson.status !== "PLANNED" && !lesson.attendance_taken && <button disabled={busy} onClick={() => mark(lesson, "PLANNED")} className="btn-outline px-3 py-1.5 text-xs">{t("les_mark_planned")}</button>}
                   <button disabled={busy} onClick={() => open(lesson)} className="btn-outline px-3 py-1.5 text-xs">{t("edit", "Edit")}</button>
                   {lesson.status === "PLANNED" && <button disabled={busy} onClick={() => remove(lesson)} className="btn-outline px-3 py-1.5 text-xs text-destructive">{t("les_remove")}</button>}
                 </div>
