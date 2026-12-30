@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import toast from "react-hot-toast";
 import axiosInstance from "../../lib/axios";
 import { formatEthiopian } from "../../lib/ethiopianDate";
 import { levelName as localName } from "../../lib/levels";
 import { Chip, Empty, Loading, PageHeader } from "../admin-console/components/AdminUi";
+import { followupApi } from "./api";
 
 type Mark = { date: string; status: "PRESENT" | "LATE" | "EXCUSED" | "ABSENT" };
 type Member = {
   user: { id: number; full_name: string; gender: string | null; phone: string | null; level: { id: number; name: string; name_am: string | null } | null; guardian_name: string | null; guardian_phone: string | null };
   absences: number; last_came: string | null; recent: Mark[];
+  /** the number of this member's open follow-up case, if there is one */
+  open_case: number | null;
 };
 // one small coloured square per recent lesson, newest first
 const SQUARE: Record<Mark["status"], string> = { PRESENT: "bg-green-500", LATE: "bg-amber-400", EXCUSED: "bg-sky-500", ABSENT: "bg-red-500" };
@@ -19,6 +24,23 @@ const AtRiskPage = () => {
   const [threshold, setThreshold] = useState(3);
   const [members, setMembers] = useState<Member[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
+
+  // open a case for this member and go straight to it
+  const openCase = async (userId: number) => {
+    setBusy(true);
+    try {
+      const made = await followupApi.open(userId);
+      navigate(`/dashboard/follow-up/cases/${made.id}`);
+    } catch (e: any) {
+      const existing = e?.response?.data?.case;
+      if (existing) navigate(`/dashboard/follow-up/cases/${existing}`);
+      else toast.error(e?.response?.data?.detail || t("adm_save_failed", "Could not save."));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   useEffect(() => {
     setMembers(null);
@@ -29,7 +51,7 @@ const AtRiskPage = () => {
 
   return (
     <div>
-      <PageHeader title={t("fu_title")} description={t("fu_desc")} />
+      <PageHeader title={t("fu_title")} description={t("fu_desc")} actions={<Link to="/dashboard/follow-up/cases" className="btn-outline px-4 py-2 text-sm">{t("fu_cases_title")}</Link>} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm font-medium text-foreground">
           {t("fu_threshold")}
@@ -61,6 +83,11 @@ const AtRiskPage = () => {
                   {m.recent.map((mark, i) => <span key={i} title={`${formatEthiopian(mark.date, i18n.language)}: ${t(`att_${mark.status}`)}`} className={`h-3.5 w-3.5 rounded ${SQUARE[mark.status]}`} />)}
                 </span>
                 <span>{m.last_came ? t("fu_last_came", { day: formatEthiopian(m.last_came, i18n.language) }) : t("fu_never_came")}</span>
+              </div>
+              <div className="mt-3 border-t border-border pt-3">
+                {m.open_case
+                  ? <Link to={`/dashboard/follow-up/cases/${m.open_case}`} className="btn-outline px-3 py-1.5 text-xs">{t("fu_see_case")}</Link>
+                  : <button disabled={busy} onClick={() => openCase(m.user.id)} className="btn-primary px-3 py-1.5 text-xs">{t("fu_open_case")}</button>}
               </div>
             </li>
           ))}
