@@ -68,6 +68,12 @@ model User {
   hymns        Hymn[]
   libraryItems LibraryItem[]
 
+  /// the announcements this person wrote; this person's contributions; the contributions this person wrote down or cancelled
+  announcements         Announcement[]
+  contributions         Contribution[] @relation("ContributionOf")
+  contributionsRecorded Contribution[] @relation("ContributionRecorder")
+  contributionsVoided   Contribution[] @relation("ContributionVoider")
+
   @@map("users")
 }
 
@@ -191,6 +197,8 @@ model Level {
 
   results     YearResult[] @relation("ResultLevel")
   resultsNext YearResult[] @relation("ResultNextLevel")
+
+  announcements Announcement[]
 
   @@map("levels")
 }
@@ -713,4 +721,59 @@ model LibraryItem {
   createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
 
   @@map("library_items")
+}
+
+/// Who an announcement is for.
+enum Audience {
+  PUBLIC  /// shown on the website to everyone
+  MEMBERS /// shown only to signed-in members
+
+  @@map("audience")
+}
+
+/// A notice of the Sunday school. It shows from `publish_at` until `ends_at` (empty = no end). Never deleted: it is ended.
+model Announcement {
+  id          Int       @id @default(autoincrement())
+  title       String    @db.VarChar(200)
+  body        String
+  audience    Audience  @default(MEMBERS)
+  /// only for one level (empty = everyone in the audience)
+  levelId     Int?      @map("level_id")
+  publishAt   DateTime  @default(now()) @map("publish_at") @db.Timestamptz(6)
+  endsAt      DateTime? @map("ends_at") @db.Timestamptz(6)
+  createdById Int?      @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  level     Level? @relation(fields: [levelId], references: [id], onDelete: SetNull)
+  createdBy User?  @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([publishAt])
+  @@map("announcements")
+}
+
+/// A member's monthly contribution for one month of the Ethiopian calendar.
+/// Never deleted: a wrong one is cancelled (voided) with a reason, and written again.
+model Contribution {
+  id           Int       @id @default(autoincrement())
+  userId       Int       @map("user_id")
+  /// the month it is for, in the Ethiopian calendar (month 1 = Meskerem … 13 = Pagume)
+  ethYear      Int       @map("eth_year")
+  ethMonth     Int       @map("eth_month")
+  amount       Decimal   @db.Decimal(10, 2)
+  receiptNo    String?   @map("receipt_no") @db.VarChar(50)
+  paidOn       DateTime  @map("paid_on") @db.Date
+  note         String?   @db.VarChar(200)
+  recordedById Int?      @map("recorded_by_id")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  voidedAt     DateTime? @map("voided_at") @db.Timestamptz(6)
+  voidedById   Int?      @map("voided_by_id")
+  voidReason   String?   @map("void_reason") @db.VarChar(200)
+
+  user       User  @relation("ContributionOf", fields: [userId], references: [id], onDelete: Restrict)
+  recordedBy User? @relation("ContributionRecorder", fields: [recordedById], references: [id], onDelete: SetNull)
+  voidedBy   User? @relation("ContributionVoider", fields: [voidedById], references: [id], onDelete: SetNull)
+
+  @@index([ethYear, ethMonth])
+  @@index([userId])
+  @@map("contributions")
 }
