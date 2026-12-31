@@ -110,7 +110,12 @@ const LevelLessonsPage = ({ levelId: given }: { levelId?: number }) => {
       <PageHeader
         title={t("les_title", { level: title })}
         description={canAdd ? t("les_desc_teacher") : t("les_desc_member")}
-        actions={canAdd ? <button onClick={() => open("new")} className="btn-primary px-4 py-2 text-sm">{t("les_add")}</button> : undefined}
+        actions={canAdd ? (
+          <>
+            <Link to={`/dashboard/lessons/${levelId}/marks`} className="btn-outline px-4 py-2 text-sm">{t("mk_link")}</Link>
+            <button onClick={() => open("new")} className="btn-primary px-4 py-2 text-sm">{t("les_add")}</button>
+          </>
+        ) : undefined}
       />
       {lessons.length === 0 ? <Empty>{t("les_none")}</Empty> : (
         <ul className="space-y-3">

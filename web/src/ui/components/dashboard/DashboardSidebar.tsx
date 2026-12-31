@@ -56,6 +56,7 @@ const DashboardSidebar = ({
     { to: "/dashboard/check-in", label: t("checkin_title", "Check in"), icon: FiCamera },
     { to: "/dashboard/my-badge", label: t("badge_title", "My badge"), icon: FiShield },
     { to: "/dashboard/my-courses", label: t("mc_title", "My courses"), icon: FiBookOpen },
+    { to: "/dashboard/my-marks", label: t("mym_title"), icon: FiTrendingUp },
     { to: "/dashboard/questions", label: t("qa"), icon: FiMessageCircle },
     { to: "/dashboard/service", label: t("tab_groups"), icon: FiBriefcase },
     { to: "/dashboard/donations", label: t("nav_contributions", "Contributions"), icon: FiHeart },
@@ -72,6 +73,9 @@ const DashboardSidebar = ({
   }
   if (hasRole(user, "member_affairs", "chairperson")) {
     navItems.push({ to: "/dashboard/follow-up", label: t("fu_title"), icon: FiHeart });
+  }
+  if (hasRole(user, "Course_coordinator")) {
+    navItems.push({ to: "/dashboard/promotion", label: t("pr_title"), icon: FiTrendingUp });
   }
   if (hasRole(user, "teacher")) {
     navItems.push({ to: "/dashboard/teaching", label: t("cls_title"), icon: RectangleGroupIcon });
@@ -92,6 +96,7 @@ const DashboardSidebar = ({
       { to: "/dashboard/admin/groups", label: t("adm_nav_groups", "Service groups"), icon: FiBriefcase, heading: t("adm_nav_h_fellowship", "Fellowship") },
       { to: "/dashboard/admin/subjects", label: t("sub_title"), icon: FiBookOpen },
       { to: "/dashboard/admin/teachers", label: t("tch_title"), icon: FiUser },
+      { to: "/dashboard/promotion", label: t("pr_title"), icon: FiTrendingUp },
       { to: "/dashboard/admin/events", label: t("adm_nav_events", "Events"), icon: FiCalendar },
       { to: "/dashboard/admin/qa", label: t("adm_nav_qa", "Private Q&A"), icon: FiMessageCircle },
       { to: "/dashboard/admin/year", label: t("adm_nav_year", "Academic year"), icon: FiTrendingUp, heading: t("adm_nav_h_setup", "Yearly setup") },
