@@ -64,6 +64,10 @@ model User {
   yearResults  YearResult[] @relation("ResultOf")
   yearDecided  YearResult[] @relation("ResultDecider")
 
+  /// the hymns and library items this person added
+  hymns        Hymn[]
+  libraryItems LibraryItem[]
+
   @@map("users")
 }
 
@@ -641,4 +645,72 @@ model YearResult {
   @@unique([yearId, userId])
   @@index([levelId, yearId])
   @@map("year_results")
+}
+
+/// When a hymn is sung.
+enum HymnCategory {
+  WEEKLY  /// the weekly programme
+  FEAST   /// a feast day (Meskel, Gena, Timket, Hosanna, Fasika, a saint's day…)
+  SPECIAL /// a special event
+
+  @@map("hymn_category")
+}
+
+/// DRAFT = only the hymn department sees it. PUBLISHED = approved, every member sees it.
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+
+  @@map("publish_status")
+}
+
+/// A hymn (መዝሙር) with its words. Only hymns approved by the hymn department are published.
+model Hymn {
+  id          Int           @id @default(autoincrement())
+  title       String        @db.VarChar(200)
+  category    HymnCategory  @default(WEEKLY)
+  /// the feast or event it belongs to, in words (optional)
+  occasion    String?       @db.VarChar(100)
+  lyrics      String
+  /// a link to a recording (optional)
+  audioUrl    String?       @map("audio_url") @db.VarChar(500)
+  source      String?       @db.VarChar(200)
+  status      PublishStatus @default(DRAFT)
+  createdById Int?          @map("created_by_id")
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([category])
+  @@map("hymns")
+}
+
+/// FILE = something to open or download by a link. BOOK = a paper book kept in the library.
+enum LibraryKind {
+  FILE
+  BOOK
+
+  @@map("library_kind")
+}
+
+/// A book or a file of the Sunday school's library.
+model LibraryItem {
+  id          Int         @id @default(autoincrement())
+  title       String      @db.VarChar(200)
+  author      String?     @db.VarChar(150)
+  category    String?     @db.VarChar(100)
+  kind        LibraryKind @default(FILE)
+  description String?
+  /// where the file is (for a FILE)
+  url         String?     @db.VarChar(500)
+  /// how many paper copies the library has (for a BOOK)
+  copies      Int?
+  /// false = taken out of the list (kept, never deleted)
+  isActive    Boolean     @default(true) @map("is_active")
+  createdById Int?        @map("created_by_id")
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@map("library_items")
 }
