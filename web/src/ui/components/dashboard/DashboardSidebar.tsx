@@ -76,6 +76,9 @@ const DashboardSidebar = ({
   if (hasRole(user, "member_affairs", "chairperson")) {
     navItems.push({ to: "/dashboard/follow-up", label: t("fu_title"), icon: FiHeart });
   }
+  if (hasRole(user, "chairperson", "secretary", "auditor", "parish_viewer")) {
+    navItems.push({ to: "/dashboard/reports", label: t("rp_title"), icon: FiTrendingUp });
+  }
   if (hasRole(user, "treasurer", "auditor", "chairperson")) {
     navItems.push({ to: "/dashboard/contributions-book", label: t("cb_title"), icon: FiBriefcase });
   }
@@ -106,7 +109,8 @@ const DashboardSidebar = ({
       { to: "/dashboard/admin/qa", label: t("adm_nav_qa", "Private Q&A"), icon: FiMessageCircle },
       { to: "/dashboard/admin/year", label: t("adm_nav_year", "Academic year"), icon: FiTrendingUp, heading: t("adm_nav_h_setup", "Yearly setup") },
       { to: "/dashboard/admin/grades", label: t("lvl_title"), icon: FiLayers },
-      { to: "/dashboard/contributions-book", label: t("cb_title"), icon: FiBriefcase, heading: t("adm_nav_h_reports", "Reports and messages") },
+      { to: "/dashboard/reports", label: t("rp_title"), icon: FiTrendingUp, heading: t("adm_nav_h_reports", "Reports and messages") },
+      { to: "/dashboard/contributions-book", label: t("cb_title"), icon: FiBriefcase },
       { to: "/dashboard/admin/donations", label: t("adm_nav_donations", "Donations"), icon: FiHeart },
       { to: "/dashboard/admin/sms", label: t("adm_nav_messages", "Messages"), icon: FiSmartphone },
       { to: "/dashboard/admin/exports", label: t("adm_nav_exports", "Export to Excel"), icon: FiDownload },
