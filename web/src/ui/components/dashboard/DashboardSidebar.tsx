@@ -59,7 +59,8 @@ const DashboardSidebar = ({
     { to: "/dashboard/my-marks", label: t("mym_title"), icon: FiTrendingUp },
     { to: "/dashboard/questions", label: t("qa"), icon: FiMessageCircle },
     { to: "/dashboard/service", label: t("tab_groups"), icon: FiBriefcase },
-    { to: "/dashboard/donations", label: t("nav_contributions", "Contributions"), icon: FiHeart },
+    { to: "/dashboard/announcements", label: t("an_title"), icon: FiMessageCircle },
+    { to: "/dashboard/contributions", label: t("nav_contributions", "Contributions"), icon: FiHeart },
     { to: "/dashboard/hymns", label: t("hy_title"), icon: FiLayers },
     { to: "/dashboard/library", label: t("lib_title"), icon: FiFile },
   ];
@@ -74,6 +75,9 @@ const DashboardSidebar = ({
   }
   if (hasRole(user, "member_affairs", "chairperson")) {
     navItems.push({ to: "/dashboard/follow-up", label: t("fu_title"), icon: FiHeart });
+  }
+  if (hasRole(user, "treasurer", "auditor", "chairperson")) {
+    navItems.push({ to: "/dashboard/contributions-book", label: t("cb_title"), icon: FiBriefcase });
   }
   if (hasRole(user, "Course_coordinator")) {
     navItems.push({ to: "/dashboard/promotion", label: t("pr_title"), icon: FiTrendingUp });
@@ -102,7 +106,8 @@ const DashboardSidebar = ({
       { to: "/dashboard/admin/qa", label: t("adm_nav_qa", "Private Q&A"), icon: FiMessageCircle },
       { to: "/dashboard/admin/year", label: t("adm_nav_year", "Academic year"), icon: FiTrendingUp, heading: t("adm_nav_h_setup", "Yearly setup") },
       { to: "/dashboard/admin/grades", label: t("lvl_title"), icon: FiLayers },
-      { to: "/dashboard/admin/donations", label: t("adm_nav_donations", "Donations"), icon: FiHeart, heading: t("adm_nav_h_reports", "Reports and messages") },
+      { to: "/dashboard/contributions-book", label: t("cb_title"), icon: FiBriefcase, heading: t("adm_nav_h_reports", "Reports and messages") },
+      { to: "/dashboard/admin/donations", label: t("adm_nav_donations", "Donations"), icon: FiHeart },
       { to: "/dashboard/admin/sms", label: t("adm_nav_messages", "Messages"), icon: FiSmartphone },
       { to: "/dashboard/admin/exports", label: t("adm_nav_exports", "Export to Excel"), icon: FiDownload },
     );

@@ -57,6 +57,9 @@ import AnonymousIntro from "../pages/qa/AnonymousIntro";
 import QuestionList from "../pages/qa/QuestionList";
 import AskQuestion from "../pages/qa/AskQuestion";
 import HymnsPage from "../features/catalogue/HymnsPage";
+import AnnouncementsPage from "../features/office/AnnouncementsPage";
+import ContributionsBookPage from "../features/office/ContributionsBookPage";
+import MyContributionsPage from "../features/office/MyContributionsPage";
 import LibraryPage from "../features/catalogue/LibraryPage";
 
 import {
@@ -144,6 +147,9 @@ export default function AppRoutes() {
               <Route path="questions/ask" element={<AskQuestion />} />
               <Route path="notifications" element={<DashboardNotifications />}/>
               <Route path="hymns" element={<HymnsPage />} />
+              <Route path="announcements" element={<AnnouncementsPage />} />
+              <Route path="contributions" element={<MyContributionsPage />} />
+              <Route path="contributions-book" element={<ContributionsBookPage />} />
               <Route path="library" element={<LibraryPage />} />
               {/* Role-specific admin routes: each page is reachable only by the role that uses it */}
               <Route element={<ProtectedRoute allowedRoles={["Super_admin"]} />}>

@@ -11,6 +11,7 @@ import {
 import BackToTop from "../../components/ui/BackToTop";
 import PhotoCarousel from "../../components/home/PhotoCarousel";
 import LiveStats from "../../components/home/LiveStats";
+import PublicAnnouncements from "../../components/home/PublicAnnouncements";
 import AboutImageCarousel from "./AboutImageCarousel";
 import LanguageSelector from "../../components/ui/LanguageSelector";
 
@@ -109,6 +110,7 @@ const HomePage = () => {
 
       {/* About Section - Card with Read More */}
       <LiveStats />
+      <PublicAnnouncements />
 
       <section id="about" className="py-20 sm:py-28 bg-background">
         <div className="container mx-auto px-4">
