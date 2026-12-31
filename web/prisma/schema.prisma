@@ -55,6 +55,15 @@ model User {
   eventAttendance EventAttendance[] @relation("EventAttendee")
   eventRecorded   EventAttendance[] @relation("EventRecorder")
 
+  /// the tests this person set, the marks this person got, and the marks this person wrote down
+  assessments   Assessment[]
+  marks         Mark[] @relation("MarkOf")
+  marksRecorded Mark[] @relation("MarkRecorder")
+
+  /// this person's result of each school year, and the results this person decided
+  yearResults  YearResult[] @relation("ResultOf")
+  yearDecided  YearResult[] @relation("ResultDecider")
+
   @@map("users")
 }
 
@@ -174,6 +183,11 @@ model Level {
   teachers TeachingAssignment[]
   lessons  Lesson[]
 
+  assessments Assessment[]
+
+  results     YearResult[] @relation("ResultLevel")
+  resultsNext YearResult[] @relation("ResultNextLevel")
+
   @@map("levels")
 }
 
@@ -191,6 +205,10 @@ model AcademicYear {
 
   teaching TeachingAssignment[]
   lessons  Lesson[]
+
+  assessments Assessment[]
+
+  results YearResult[]
 
   @@map("academic_years")
 }
@@ -272,6 +290,8 @@ model Subject {
   levels   LevelSubject[]
   teachers TeachingAssignment[]
   lessons  Lesson[]
+
+  assessments Assessment[]
 
   @@map("subjects")
 }
@@ -531,4 +551,94 @@ model EventAttendance {
   @@unique([eventId, userId])
   @@index([userId])
   @@map("event_attendance")
+}
+
+/// What kind of test it is.
+enum AssessmentKind {
+  QUIZ
+  ASSIGNMENT
+  ORAL /// an oral test
+  EXAM
+
+  @@map("assessment_kind")
+}
+
+/// A quiz, assignment, oral test or exam of one level (and one subject, or the whole level) in a school year.
+model Assessment {
+  id          Int            @id @default(autoincrement())
+  yearId      Int            @map("year_id")
+  levelId     Int            @map("level_id")
+  /// empty = for the whole level, not one subject
+  subjectId   Int?           @map("subject_id")
+  kind        AssessmentKind
+  title       String         @db.VarChar(200)
+  date        DateTime       @db.Date
+  /// the highest score that can be given
+  maxScore    Int            @map("max_score")
+  createdById Int?           @map("created_by_id")
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  year      AcademicYear @relation(fields: [yearId], references: [id], onDelete: Restrict)
+  level     Level        @relation(fields: [levelId], references: [id], onDelete: Restrict)
+  subject   Subject?     @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  createdBy User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  marks Mark[]
+
+  @@index([levelId, yearId])
+  @@map("assessments")
+}
+
+/// One member's score in one test. Written by the teacher; never deleted, only corrected.
+model Mark {
+  id           Int      @id @default(autoincrement())
+  assessmentId Int      @map("assessment_id")
+  userId       Int      @map("user_id")
+  score        Float
+  note         String?  @db.VarChar(200)
+  recordedById Int?     @map("recorded_by_id")
+  recordedAt   DateTime @default(now()) @updatedAt @map("recorded_at") @db.Timestamptz(6)
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id], onDelete: Restrict)
+  user       User       @relation("MarkOf", fields: [userId], references: [id], onDelete: Cascade)
+  recordedBy User?      @relation("MarkRecorder", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@unique([assessmentId, userId])
+  @@index([userId])
+  @@map("marks")
+}
+
+/// How a member's school year ended.
+enum YearOutcome {
+  PASSED /// moves up to the next level
+  REPEAT /// stays in the same level next year
+
+  @@map("year_outcome")
+}
+
+/// One member's result of one school year: the level they were in, their percent, and what was decided.
+/// One per member per year; every year's result is kept.
+model YearResult {
+  id          Int         @id @default(autoincrement())
+  yearId      Int         @map("year_id")
+  userId      Int         @map("user_id")
+  /// the level the member was in during that year
+  levelId     Int         @map("level_id")
+  /// all points got out of all points possible in that level, in percent (empty = no marks)
+  percent     Float?
+  outcome     YearOutcome
+  /// the level the member moved to (empty when they repeat, or passed the last level)
+  nextLevelId Int?        @map("next_level_id")
+  decidedById Int?        @map("decided_by_id")
+  decidedAt   DateTime    @default(now()) @map("decided_at") @db.Timestamptz(6)
+
+  year      AcademicYear @relation(fields: [yearId], references: [id], onDelete: Restrict)
+  user      User         @relation("ResultOf", fields: [userId], references: [id], onDelete: Cascade)
+  level     Level        @relation("ResultLevel", fields: [levelId], references: [id], onDelete: Restrict)
+  nextLevel Level?       @relation("ResultNextLevel", fields: [nextLevelId], references: [id], onDelete: SetNull)
+  decidedBy User?        @relation("ResultDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+
+  @@unique([yearId, userId])
+  @@index([levelId, yearId])
+  @@map("year_results")
 }
