@@ -49,6 +49,8 @@ model User {
   casesClosed     FollowupCase[]   @relation("CaseCloser")
   /// the follow-up tries this person wrote down
   followupActions FollowupAction[]
+  /// the events this person made
+  events Event[]
 
   @@map("users")
 }
@@ -214,6 +216,9 @@ model ServiceDepartment {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   members DepartmentMember[]
+
+  /// the events this department owns
+  events Event[]
 
   @@map("service_departments")
 }
@@ -452,4 +457,55 @@ model FollowupAction {
 
   @@index([caseId])
   @@map("followup_actions")
+}
+
+/// What kind of event it is.
+enum EventKind {
+  FEAST      /// a feast-day service
+  TRIP       /// a trip, for example to a monastery
+  CONFERENCE
+  TRAINING
+  ANNUAL_DAY /// the annual day of the Sunday school
+  ASSEMBLY   /// a general or monthly assembly
+  OTHER
+
+  @@map("event_kind")
+}
+
+/// DRAFT = only its makers see it. PUBLISHED = every member sees it. CANCELLED = shown as cancelled.
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+
+  @@map("event_status")
+}
+
+/// A feast-day service, a trip, a conference, a training, the annual day…
+model Event {
+  id            Int         @id @default(autoincrement())
+  title         String      @db.VarChar(200)
+  titleAm       String?     @map("title_am") @db.VarChar(200)
+  kind          EventKind   @default(OTHER)
+  description   String?
+  place         String?     @db.VarChar(200)
+  startsAt      DateTime    @map("starts_at") @db.Timestamptz(6)
+  /// empty = no set end
+  endsAt        DateTime?   @map("ends_at") @db.Timestamptz(6)
+  /// the service department that owns it (optional)
+  departmentId  Int?        @map("department_id")
+  /// people sleep away from home. Needs the parish council's written permission before it is published.
+  isOvernight   Boolean     @default(false) @map("is_overnight")
+  /// the number or date of the parish council's permission letter
+  permissionRef String?     @map("permission_ref") @db.VarChar(100)
+  status        EventStatus @default(DRAFT)
+  /// who made it: an event organiser manages only their own events
+  createdById   Int?        @map("created_by_id")
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  department ServiceDepartment? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  createdBy  User?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([startsAt])
+  @@map("events")
 }
