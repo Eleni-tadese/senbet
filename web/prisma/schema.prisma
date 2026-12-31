@@ -51,6 +51,9 @@ model User {
   followupActions FollowupAction[]
   /// the events this person made
   events Event[]
+  /// the events this person came to, and the rows this person wrote down
+  eventAttendance EventAttendance[] @relation("EventAttendee")
+  eventRecorded   EventAttendance[] @relation("EventRecorder")
 
   @@map("users")
 }
@@ -506,6 +509,26 @@ model Event {
   department ServiceDepartment? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
   createdBy  User?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
 
+  attendance EventAttendance[]
+
   @@index([startsAt])
   @@map("events")
+}
+
+/// One member at one event. Written by the organiser; never deleted, only corrected (present true or false).
+model EventAttendance {
+  id           Int      @id @default(autoincrement())
+  eventId      Int      @map("event_id")
+  userId       Int      @map("user_id")
+  present      Boolean  @default(true)
+  recordedById Int?     @map("recorded_by_id")
+  recordedAt   DateTime @default(now()) @updatedAt @map("recorded_at") @db.Timestamptz(6)
+
+  event      Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  user       User  @relation("EventAttendee", fields: [userId], references: [id], onDelete: Cascade)
+  recordedBy User? @relation("EventRecorder", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@unique([eventId, userId])
+  @@index([userId])
+  @@map("event_attendance")
 }
