@@ -56,7 +56,8 @@ import EditProfile from "../pages/profile/EditProfile";
 import AnonymousIntro from "../pages/qa/AnonymousIntro";
 import QuestionList from "../pages/qa/QuestionList";
 import AskQuestion from "../pages/qa/AskQuestion";
-import ResourcesList from "../pages/resources/ResourcesList";
+import HymnsPage from "../features/catalogue/HymnsPage";
+import LibraryPage from "../features/catalogue/LibraryPage";
 
 import {
   DonationOutside,
@@ -142,7 +143,8 @@ export default function AppRoutes() {
               <Route path="questions" element={<DashboardQuestions />} />
               <Route path="questions/ask" element={<AskQuestion />} />
               <Route path="notifications" element={<DashboardNotifications />}/>
-              <Route path="resources" element={<ResourcesList />} />
+              <Route path="hymns" element={<HymnsPage />} />
+              <Route path="library" element={<LibraryPage />} />
               {/* Role-specific admin routes: each page is reachable only by the role that uses it */}
               <Route element={<ProtectedRoute allowedRoles={["Super_admin"]} />}>
                 <Route path="admin" element={<AdminOverviewPage />} />

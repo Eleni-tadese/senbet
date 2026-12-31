@@ -60,7 +60,8 @@ const DashboardSidebar = ({
     { to: "/dashboard/questions", label: t("qa"), icon: FiMessageCircle },
     { to: "/dashboard/service", label: t("tab_groups"), icon: FiBriefcase },
     { to: "/dashboard/donations", label: t("nav_contributions", "Contributions"), icon: FiHeart },
-    { to: "/dashboard/resources", label: t("resources"), icon: FiFile },
+    { to: "/dashboard/hymns", label: t("hy_title"), icon: FiLayers },
+    { to: "/dashboard/library", label: t("lib_title"), icon: FiFile },
   ];
   const memberPageCount = navItems.length; // the pages every member sees (before role pages are added)
 
