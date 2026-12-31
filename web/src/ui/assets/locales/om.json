@@ -2346,5 +2346,19 @@
   "ev_save_draft": "Wixineen olkaa'i",
   "ev_save_publish": "Olkaa'ii ifa godhi",
   "ev_title_required": "Sagantaaf maqaa kenni.",
-  "ev_when_required": "Guyyaa fi sa'aatii jalqabaa galchi."
+  "ev_when_required": "Guyyaa fi sa'aatii jalqabaa galchi.",
+  "eva_title": "Argama sagantaa",
+  "eva_not_yours": "Argama sagantaa kanaa kan galmeessu qopheessaa qofa.",
+  "eva_locked_future": "Sagantaan osoo hin jalqabin argamni hin galmaa'u.",
+  "eva_locked_cancelled": "Sagantaan kun haqameera; argama hin qabu.",
+  "eva_locked_draft": "Dura sagantaa ifa godhi.",
+  "eva_search": "Maqaa barbaadi…",
+  "eva_only_came": "Kan argaman qofa",
+  "eva_count": "Kan argaman: {{n}} / {{all}}",
+  "eva_none": "Kan wal fakkaatu hin jiru.",
+  "eva_came": "Argameera ✓",
+  "eva_mark": "Argameera jedhi",
+  "eva_nothing_changed": "Wanti jijjiirame hin jiru.",
+  "eva_i_came": "Argamtaniittu",
+  "eva_open_taken": "Argama ({{n}} argaman)"
 }

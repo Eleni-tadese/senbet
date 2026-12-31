@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { useConfirm } from "../../components/ui/ConfirmProvider";
@@ -121,10 +122,14 @@ const EventsPage = () => {
                   {e.is_overnight && <Chip tone="muted">{t("ev_overnight_chip")}</Chip>}
                   {e.status === "DRAFT" && <Chip tone="amber">{t("ev_status_DRAFT")}</Chip>}
                   {e.status === "CANCELLED" && <Chip tone="red">{t("ev_status_CANCELLED")}</Chip>}
+                  {e.i_attended && <Chip tone="green">{t("eva_i_came")}</Chip>}
                 </div>
               </div>
               {e.can_edit && (
                 <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
+                  {e.status === "PUBLISHED" && e.started && (
+                    <Link to={`/dashboard/events/${e.id}/attendance`} className="btn-primary px-3 py-1.5 text-xs">{e.attendance_taken ? t("eva_open_taken", { n: e.attendance_taken }) : t("att_open")}</Link>
+                  )}
                   {e.status === "DRAFT" && <button disabled={busy} onClick={() => setStatus(e, "PUBLISHED")} className="btn-primary px-3 py-1.5 text-xs">{t("ev_publish")}</button>}
                   {e.status !== "CANCELLED" && <button disabled={busy} onClick={() => open(e)} className="btn-outline px-3 py-1.5 text-xs">{t("edit", "Edit")}</button>}
                   {e.status === "PUBLISHED" && !e.over && <button disabled={busy} onClick={() => setStatus(e, "CANCELLED")} className="btn-outline px-3 py-1.5 text-xs text-destructive">{t("ev_cancel")}</button>}

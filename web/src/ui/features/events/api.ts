@@ -14,9 +14,23 @@ export type SchoolEvent = {
   can_edit: boolean;
   /** the parish council's permission letter (only sent to those who manage the event) */
   permission_ref?: string | null;
+  /** true when I was written down as present */
+  i_attended?: boolean;
+  /** how many came (only sent to those who manage the event) */
+  attendance_taken?: number;
+};
+
+export type EventSheet = {
+  event: SchoolEvent;
+  /** null when attendance can be taken; otherwise the reason it cannot */
+  locked: string | null;
+  present: number;
+  rows: { user: { id: number; full_name: string; gender: string | null; level: Named | null }; present: boolean }[];
 };
 
 export const eventsApi = {
+  attendance: (id: number) => axiosInstance.get<EventSheet>(`/api/events/${id}/attendance/`).then((r) => r.data),
+  saveAttendance: (id: number, entries: unknown[]) => axiosInstance.put<EventSheet>(`/api/events/${id}/attendance/`, { entries }).then((r) => r.data),
   list: (when: "upcoming" | "past") => axiosInstance.get<{ can_add: boolean; events: SchoolEvent[] }>("/api/events/", { params: { when } }).then((r) => r.data),
   add: (body: Record<string, unknown>) => axiosInstance.post<SchoolEvent>("/api/events/", body).then((r) => r.data),
   change: (id: number, body: Record<string, unknown>) => axiosInstance.patch<SchoolEvent>(`/api/events/${id}/`, body).then((r) => r.data),

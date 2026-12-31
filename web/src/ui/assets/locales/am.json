@@ -2346,5 +2346,19 @@
   "ev_save_draft": "በረቂቅ አስቀምጥ",
   "ev_save_publish": "አስቀምጥና ይፋ አድርግ",
   "ev_title_required": "ለመርሐ ግብሩ ስም ይስጡ።",
-  "ev_when_required": "ቀኑንና የሚጀምርበትን ሰዓት ያስገቡ።"
+  "ev_when_required": "ቀኑንና የሚጀምርበትን ሰዓት ያስገቡ።",
+  "eva_title": "የመርሐ ግብር መገኘት",
+  "eva_not_yours": "የዚህን መርሐ ግብር መገኘት የሚመዘግበው አዘጋጁ ብቻ ነው።",
+  "eva_locked_future": "መርሐ ግብሩ ከመጀመሩ በፊት መገኘት አይመዘገብም።",
+  "eva_locked_cancelled": "ይህ መርሐ ግብር ተሰርዟል፤ መገኘት የለውም።",
+  "eva_locked_draft": "መጀመሪያ መርሐ ግብሩን ይፋ ያድርጉ።",
+  "eva_search": "ስም ፈልግ…",
+  "eva_only_came": "የተገኙ ብቻ",
+  "eva_count": "የተገኙ፦ {{n}} ከ {{all}}",
+  "eva_none": "የሚመሳሰል የለም።",
+  "eva_came": "ተገኝቷል ✓",
+  "eva_mark": "ተገኝቷል በል",
+  "eva_nothing_changed": "የተቀየረ ነገር የለም።",
+  "eva_i_came": "ተገኝተዋል",
+  "eva_open_taken": "መገኘት ({{n}} ተገኝተዋል)"
 }

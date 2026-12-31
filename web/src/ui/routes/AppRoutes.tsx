@@ -29,6 +29,7 @@ import AdminImportPage from "../features/admin-console/components/ImportStudents
 import AccountPage from "../pages/dashboard/AccountPage";
 import DashboardProfile from "../pages/dashboard/DashboardProfile";
 import EventsPage from "../features/events/EventsPage";
+import EventAttendancePage from "../features/events/EventAttendancePage";
 import DashboardAttendance from "../pages/dashboard/DashboardAttendance";
 import ScanAttendancePage from "../features/attendance/components/ScanAttendancePage";
 import MyBadgePage from "../features/attendance/components/MyBadgePage";
@@ -109,6 +110,7 @@ export default function AppRoutes() {
               <Route path="profile/edit" element={<EditProfile />} />
               <Route path="account" element={<AccountPage />} />
               <Route path="events" element={<EventsPage />} />
+              <Route path="events/:id/attendance" element={<EventAttendancePage />} />
               <Route path="attendance" element={<MyAttendancePage />} />
               <Route path="attendance-scan" element={<ScanAttendancePage />} />
               <Route path="my-badge" element={<MyBadgePage />} />

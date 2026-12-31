@@ -2346,5 +2346,19 @@
   "ev_save_draft": "Save as a draft",
   "ev_save_publish": "Save and publish",
   "ev_title_required": "Give the event a name.",
-  "ev_when_required": "Enter the day and the start time."
+  "ev_when_required": "Enter the day and the start time.",
+  "eva_title": "Event attendance",
+  "eva_not_yours": "Only the organiser of this event takes its attendance.",
+  "eva_locked_future": "Attendance cannot be taken before the event starts.",
+  "eva_locked_cancelled": "This event was cancelled, so it has no attendance.",
+  "eva_locked_draft": "Publish the event first.",
+  "eva_search": "Search a name…",
+  "eva_only_came": "Only those who came",
+  "eva_count": "Came: {{n}} of {{all}}",
+  "eva_none": "Nobody matches.",
+  "eva_came": "Came ✓",
+  "eva_mark": "Mark as came",
+  "eva_nothing_changed": "Nothing changed.",
+  "eva_i_came": "You came",
+  "eva_open_taken": "Attendance ({{n}} came)"
 }
