@@ -1,6 +1,7 @@
 // Runs the API tests against the TEST database only (the address in .env.test).
 //   npm run test:api            build, start a private copy of the app, run the tests, stop it
 //   npm run test:api -- --no-build   the same, but reuse the last build
+//   TEST_FILES="events profile"      run only tests/api/events.test.ts and profile.test.ts (after a network drop)
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { parse } from "dotenv";
@@ -73,7 +74,8 @@ if (!(await ready())) { stop(); fail("the app did not start:\n" + log); }
 
 // 4. Run the tests, then stop the app.
 console.log("\n== run the API tests");
-const tests = spawnSync(node, ["--test", "--test-concurrency=1", "tests/api/*.test.ts"], { env, stdio: "inherit" });
+const only = (process.env.TEST_FILES ?? "").split(/[\s,]+/).filter(Boolean).map((name) => `tests/api/${name}.test.ts`);
+const tests = spawnSync(node, ["--test", "--test-concurrency=1", ...(only.length ? only : ["tests/api/*.test.ts"])], { env, stdio: "inherit" });
 stop();
 if (tests.status !== 0 && log.trim()) console.log("\n-- app output --\n" + log.slice(-3000));
 process.exit(tests.status ?? 1);
