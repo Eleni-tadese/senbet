@@ -79,9 +79,6 @@ const DashboardSidebar = ({
   if (hasRole(user, "QA_moderator")) {
     navItems.push({ to: "/dashboard/counselor/approve", label: t("moderator_queue"), icon: ShieldCheckIcon });
   }
-  if (hasRole(user, "Event_manager")) {
-    navItems.push({ to: "/dashboard/event-management", label: t("event_management"), icon: FiCalendar });
-  }
 
   // Super Admin: the admin menu comes first; the student pages live in a drop-down so the list stays short.
   const isSuperAdmin = hasRole(user, "Super_admin");

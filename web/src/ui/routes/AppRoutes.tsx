@@ -24,12 +24,11 @@ import AdminQaPage from "../features/admin-console/components/QaAdminPage";
 import AdminFamiliesPage from "../features/admin-console/components/FamiliesAdminPage";
 import AdminSmsPage from "../features/admin-console/components/SmsAdminPage";
 import AdminDonationsPage from "../features/admin-console/components/DonationsAdminPage";
-import AdminEventsPage from "../features/admin-console/components/EventsAdminPage";
 import AdminExportsPage from "../features/admin-console/components/ExportsPage";
 import AdminImportPage from "../features/admin-console/components/ImportStudentsPage";
 import AccountPage from "../pages/dashboard/AccountPage";
 import DashboardProfile from "../pages/dashboard/DashboardProfile";
-import DashboardEvents from "../pages/dashboard/DashboardEvents";
+import EventsPage from "../features/events/EventsPage";
 import DashboardAttendance from "../pages/dashboard/DashboardAttendance";
 import ScanAttendancePage from "../features/attendance/components/ScanAttendancePage";
 import MyBadgePage from "../features/attendance/components/MyBadgePage";
@@ -67,7 +66,6 @@ import ManageAgeglotDashboard from "../pages/admin/ManageAgeglotDashboard";
 import ProtectedRoute from "../features/auth/components/ProtectedRoute";
 import CourseManagement from "@/pages/course/CoordinatorCourses";
 import TakeAttendance from "@/pages/course/TakeAttendance";
-import EventManagement from "@/pages/admin/EventManagement";
 import CounselorQueue from "../pages/admin/CounselorQueue";
 import ModeratorQueue from "@/pages/admin/ModeratorQueue";
 import CoordinatorCourses from "@/pages/course/CoordinatorCourses";
@@ -110,7 +108,7 @@ export default function AppRoutes() {
               <Route path="profile" element={<DashboardProfile />} />
               <Route path="profile/edit" element={<EditProfile />} />
               <Route path="account" element={<AccountPage />} />
-              <Route path="events" element={<DashboardEvents />} />
+              <Route path="events" element={<EventsPage />} />
               <Route path="attendance" element={<MyAttendancePage />} />
               <Route path="attendance-scan" element={<ScanAttendancePage />} />
               <Route path="my-badge" element={<MyBadgePage />} />
@@ -140,7 +138,7 @@ export default function AppRoutes() {
                 <Route path="admin" element={<AdminOverviewPage />} />
                 <Route path="admin/groups" element={<AdminGroupsPage />} />
                 <Route path="admin/courses" element={<AdminCoursesPage />} />
-                <Route path="admin/events" element={<AdminEventsPage />} />
+                <Route path="admin/events" element={<EventsPage />} />
                 <Route path="admin/year" element={<AdminYearPage />} />
                 <Route path="admin/departments" element={<AdminDepartmentsPage />} />
                 <Route path="admin/grades" element={<AdminLevelsPage />} />
@@ -167,9 +165,6 @@ export default function AppRoutes() {
                 <Route path="courses/:id/attendance" element={<TakeAttendance />} />
                 <Route path="courses/:id/report" element={<AttendanceReportPage />} />
                 <Route path="courses/:id/materials" element={<CourseMaterialsPage />} />
-              </Route>
-              <Route element={<ProtectedRoute allowedRoles={["Event_manager"]} />}>
-                <Route path="event-management" element={<EventManagement />} />
               </Route>
               <Route element={<ProtectedRoute allowedRoles={["QA_moderator"]} />}>
                 <Route path="counselor/approve" element={<ModeratorQueue />} />
