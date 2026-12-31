@@ -76,3 +76,19 @@ test("an event has not started before its start, and is over after its end or it
   assert.equal(isOver(open, new Date("2027-01-19T20:00:00Z")), false);
   assert.equal(isOver(open, new Date("2027-01-19T21:30:00Z")), true);
 });
+
+test("attendance is not taken before the event starts, for a draft or for a cancelled event", async () => {
+  const { eventAttendanceProblem, checkPresence } = await import("./rules.ts");
+  const e = made({ ...base, status: "PUBLISHED" });
+  assert.match(eventAttendanceProblem(e, new Date("2027-01-19T02:59:00Z"))!, /before the event starts/);
+  assert.equal(eventAttendanceProblem(e, new Date("2027-01-19T03:00:00Z")), null);
+  assert.match(eventAttendanceProblem({ ...e, status: "DRAFT" }, new Date("2027-02-01T00:00:00Z"))!, /Publish/);
+  assert.match(eventAttendanceProblem({ ...e, status: "CANCELLED" }, new Date("2027-02-01T00:00:00Z"))!, /cancelled/);
+
+  const allowed = new Set([1, 2]);
+  assert.deepEqual(checkPresence([{ user: 1, present: true }, { user: 2, present: false }], allowed), { entries: [{ userId: 1, present: true }, { userId: 2, present: false }] });
+  assert.ok("error" in checkPresence([], allowed));
+  assert.ok("error" in checkPresence([{ user: 3, present: true }], allowed));
+  assert.ok("error" in checkPresence([{ user: 1, present: true }, { user: 1, present: false }], allowed));
+  assert.ok("error" in checkPresence([{ user: 1, present: "yes" }], allowed));
+});

@@ -21,6 +21,7 @@ export async function cleanUp() {
   await sql(`DELETE FROM "lesson_attendance" WHERE "lesson_id" IN (SELECT "id" FROM "lessons" WHERE "topic" LIKE $1)`, [TEST_PREFIX + "%"]);
   // lessons made by tests carry a topic that starts with the test prefix
   await sql(`DELETE FROM "lessons" WHERE "topic" LIKE $1`, [TEST_PREFIX + "%"]);
+  await sql(`DELETE FROM "event_attendance" WHERE "event_id" IN (SELECT "id" FROM "events" WHERE "title" LIKE $1)`, [TEST_PREFIX + "%"]);
   // events made by tests carry a title that starts with the test prefix
   await sql(`DELETE FROM "events" WHERE "title" LIKE $1`, [TEST_PREFIX + "%"]);
   await sql(`DELETE FROM "users" WHERE "email" LIKE $1`, ["%" + TEST_DOMAIN]);

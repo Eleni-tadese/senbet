@@ -23,7 +23,21 @@ export async function GET(request: Request) {
     orderBy: [{ startsAt: past ? "desc" : "asc" }, { id: "asc" }],
     take: 200,
   });
-  return json({ can_add: mayCreateEvents(person.roles), events: events.map((e) => eventJson(e, person, now)) });
+  // which of these I came to, and (for those who manage an event) how many came
+  const ids = events.map((e) => e.id);
+  const [mine, counts] = await Promise.all([
+    db.eventAttendance.findMany({ where: { userId: gate.user.id, present: true, eventId: { in: ids } }, select: { eventId: true } }),
+    db.eventAttendance.groupBy({ by: ["eventId"], where: { present: true, eventId: { in: ids } }, _count: { _all: true } }),
+  ]);
+  const attended = new Set(mine.map((m) => m.eventId));
+  const cameTo = new Map(counts.map((c) => [c.eventId, c._count._all]));
+  return json({
+    can_add: mayCreateEvents(person.roles),
+    events: events.map((e) => {
+      const out = eventJson(e, person, now);
+      return { ...out, i_attended: attended.has(e.id), ...(out.can_edit ? { attendance_taken: cameTo.get(e.id) ?? 0 } : {}) };
+    }),
+  });
 }
 
 // POST /api/events/  { title, date, start_time, kind?, place?, end_date?, end_time?, description?, department?,

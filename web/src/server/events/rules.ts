@@ -143,3 +143,33 @@ export function isOver(event: { startsAt: Date; endsAt: Date | null }, now: Date
   const end = event.endsAt ?? momentInEthiopia(partsInEthiopia(event.startsAt).day, "23:59");
   return end.getTime() < now.getTime();
 }
+
+// ---- attendance at an event
+
+/**
+ * Why attendance cannot be taken for this event, or null when it can.
+ * Nobody, not even an administrator, takes attendance for something that has not started.
+ */
+export function eventAttendanceProblem(event: { startsAt: Date; status: string }, now: Date = new Date()): string | null {
+  if (event.status === "DRAFT") return "Publish the event first.";
+  if (event.status === "CANCELLED") return "This event was cancelled, so it has no attendance.";
+  if (!hasStarted(event, now)) return "Attendance cannot be taken before the event starts.";
+  return null;
+}
+
+/** Check the list that was sent: [{ user, present }], each person once, each a member on the list. */
+export function checkPresence(sent: unknown, allowed: Set<number>): { entries: { userId: number; present: boolean }[] } | { error: string } {
+  if (!Array.isArray(sent) || sent.length === 0) return { error: "Send the list of members with who came." };
+  const entries: { userId: number; present: boolean }[] = [];
+  const seen = new Set<number>();
+  for (const item of sent) {
+    const row = (item ?? {}) as Record<string, unknown>;
+    const userId = Number(row.user);
+    if (!Number.isInteger(userId) || !allowed.has(userId)) return { error: "The list has a person who is not a member." };
+    if (seen.has(userId)) return { error: "The list has the same person twice." };
+    if (typeof row.present !== "boolean") return { error: "Say for each person whether they came (true or false)." };
+    seen.add(userId);
+    entries.push({ userId, present: row.present });
+  }
+  return { entries };
+}
