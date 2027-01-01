@@ -19,4 +19,6 @@ Each photo's page is `https://commons.wikimedia.org/wiki/File:<title>.jpg` (phot
 `kids1.jpg` to `kids5.jpg` (the children carousel on the home page) were given by the owner, who found them on Pinterest.
 Their photographers are not known to the project (two carry the mark "nitsare mijlochi"). If a photographer or a family asks, replace the photo.
 
+The pictures in `library/` were also given by the owner from Pinterest; they are listed in `LIBRARY.md`.
+
 `logo.svg` and `default-avatar.svg` were drawn for this project.
