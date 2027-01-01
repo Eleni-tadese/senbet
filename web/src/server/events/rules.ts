@@ -1,6 +1,6 @@
 // The rules for an event. No database code here, so the rules can be tested on their own.
 
-export const EVENT_KINDS = ["FEAST", "TRIP", "CONFERENCE", "TRAINING", "ANNUAL_DAY", "ASSEMBLY", "OTHER"] as const;
+export const EVENT_KINDS = ["FEAST", "TRIP", "CONFERENCE", "TRAINING", "ANNUAL_DAY", "ASSEMBLY", "HYMN_PRACTICE", "OTHER"] as const;
 export type EventKindName = (typeof EVENT_KINDS)[number];
 export const EVENT_STATUSES = ["DRAFT", "PUBLISHED", "CANCELLED"] as const;
 export type EventStatusName = (typeof EVENT_STATUSES)[number];
@@ -9,13 +9,15 @@ export type EventStatusName = (typeof EVENT_STATUSES)[number];
 export const EVENT_MANAGERS = ["SuperAdmin", "Chairperson"];
 /** An event organiser makes events and manages only their own. */
 export const EVENT_ORGANIZER = "EventOrganizer";
+/** The hymn leader does the same for the hymn department's practice sessions and programmes. */
+export const EVENT_MAKERS = [EVENT_ORGANIZER, "HymnLeader"];
 
-export const mayCreateEvents = (roles: string[]) => roles.some((r) => EVENT_MANAGERS.includes(r) || r === EVENT_ORGANIZER);
+export const mayCreateEvents = (roles: string[]) => roles.some((r) => EVENT_MANAGERS.includes(r) || EVENT_MAKERS.includes(r));
 
 /** May this person change this event? A manager always; an organiser only the events they made. */
 export function mayManageEvent(person: { id: number; roles: string[] }, event: { createdById: number | null }): boolean {
   if (person.roles.some((r) => EVENT_MANAGERS.includes(r))) return true;
-  return person.roles.includes(EVENT_ORGANIZER) && event.createdById === person.id;
+  return person.roles.some((r) => EVENT_MAKERS.includes(r)) && event.createdById === person.id;
 }
 
 // ---- days and clock times, as people in Ethiopia read them (UTC+3, no summer time)

@@ -32,3 +32,24 @@ test("a library file needs its link; a paper book does not", () => {
   const off = checkLibraryItem({ is_active: false }, (book as { item: Parameters<typeof checkLibraryItem>[1] }).item);
   assert.ok("item" in off && off.item.isActive === false && off.item.title === "Synaxarium");
 });
+
+test("a hymn plan needs a title and a day; published it needs a hymn; no hymn twice", async () => {
+  const { checkPlan, lendProblem } = await import("./rules.ts");
+  const bad = checkPlan({}, null);
+  assert.ok("errors" in bad && bad.errors.title && bad.errors.date);
+  const draft = checkPlan({ title: "Timket", date: "2027-01-19" }, null);
+  assert.ok("plan" in draft && draft.plan.status === "DRAFT" && draft.plan.hymnIds.length === 0);
+  const noHymn = checkPlan({ title: "Timket", date: "2027-01-19", status: "PUBLISHED" }, null);
+  assert.ok("errors" in noHymn && noHymn.errors.hymns);
+  assert.ok("errors" in checkPlan({ title: "x", date: "2027-01-19", hymns: [3, 3] }, null));
+  const ok = checkPlan({ title: "Timket", date: "2027-01-19", status: "PUBLISHED", hymns: [5, 2] }, null);
+  assert.ok("plan" in ok);
+  assert.deepEqual(ok.plan.hymnIds, [5, 2]); // the order is kept
+
+  // lending: only paper books in use, and only while a copy is left
+  assert.match(lendProblem({ kind: "FILE", isActive: true, copies: null }, 0)!, /Only paper books/);
+  assert.match(lendProblem({ kind: "BOOK", isActive: false, copies: 2 }, 0)!, /switched off/);
+  assert.equal(lendProblem({ kind: "BOOK", isActive: true, copies: 2 }, 1), null);
+  assert.match(lendProblem({ kind: "BOOK", isActive: true, copies: 2 }, 2)!, /All copies/);
+  assert.match(lendProblem({ kind: "BOOK", isActive: true, copies: null }, 1)!, /All copies/); // no number = one copy
+});

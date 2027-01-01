@@ -1,5 +1,5 @@
 // How an event is read from the database and sent to the screens.
-import { hasStarted, isOver, mayManageEvent, partsInEthiopia, EVENT_MANAGERS, EVENT_ORGANIZER } from "./rules";
+import { hasStarted, isOver, mayManageEvent, partsInEthiopia, EVENT_MANAGERS, EVENT_MAKERS } from "./rules";
 import type { UserWithRoles } from "../auth/users";
 
 export const EVENT_WITH_NAMES = {
@@ -20,7 +20,7 @@ export const personOf = (user: UserWithRoles) => ({ id: user.id, roles: user.rol
 export function visibleTo(person: { id: number; roles: string[] }) {
   if (person.roles.some((r) => EVENT_MANAGERS.includes(r))) return {};
   const seen = { status: { in: ["PUBLISHED", "CANCELLED"] as ("PUBLISHED" | "CANCELLED")[] } };
-  return person.roles.includes(EVENT_ORGANIZER) ? { OR: [seen, { createdById: person.id }] } : seen;
+  return person.roles.some((r) => EVENT_MAKERS.includes(r)) ? { OR: [seen, { createdById: person.id }] } : seen;
 }
 
 export function eventJson(e: EventRow, person: { id: number; roles: string[] }, now: Date = new Date()) {

@@ -113,3 +113,65 @@ export function checkLibraryItem(sent: Record<string, unknown>, existing: Librar
   if (Object.keys(errors).length) return { errors };
   return { item: { title, author, category, kind, description, url, copies: kind === "BOOK" ? copies : null, isActive } };
 }
+
+// ---- hymn plans
+
+export type PlanFields = { title: string; date: Date; note: string | null; status: "DRAFT" | "PUBLISHED"; eventId: number | null; hymnIds: number[] };
+const realDay = (v: unknown) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v ? new Date(v + "T00:00:00Z") : null);
+
+/** Check a hymn plan: a title, the day, and the hymns in order (each once). A published plan needs at least one hymn. */
+export function checkPlan(sent: Record<string, unknown>, existing: PlanFields | null): { plan: PlanFields } | { errors: Record<string, string[]> } {
+  const errors: Record<string, string[]> = {};
+  let title = existing?.title ?? "";
+  if ("title" in sent || !existing) {
+    title = words(sent.title);
+    if (!title) errors.title = ["Say what the plan is for (a Sunday, a feast…)."];
+    else if (title.length > 200) errors.title = ["Too long (200 characters at most)."];
+  }
+  let date = existing?.date ?? new Date(0);
+  if ("date" in sent || !existing) {
+    const day = realDay(sent.date);
+    if (day) date = day;
+    else errors.date = ["Choose the day."];
+  }
+  let note = existing?.note ?? null;
+  if ("note" in sent) {
+    const value = words(sent.note);
+    if (value.length > 2000) errors.note = ["The note is too long."];
+    note = value || null;
+  }
+  let eventId = existing?.eventId ?? null;
+  if ("event" in sent) {
+    if (empty(sent.event)) eventId = null;
+    else if (Number.isInteger(Number(sent.event)) && Number(sent.event) > 0) eventId = Number(sent.event);
+    else errors.event = ["Choose an event from the list, or leave it empty."];
+  }
+  let hymnIds = existing?.hymnIds ?? [];
+  if ("hymns" in sent) {
+    const list = Array.isArray(sent.hymns) ? sent.hymns.map(Number) : null;
+    if (!list || list.some((id) => !Number.isInteger(id) || id <= 0)) errors.hymns = ["Send the hymns as a list."];
+    else if (new Set(list).size !== list.length) errors.hymns = ["The same hymn is in the plan twice."];
+    else if (list.length > 40) errors.hymns = ["A plan can have at most 40 hymns."];
+    else hymnIds = list;
+  }
+  let status = existing?.status ?? "DRAFT";
+  if ("status" in sent && !empty(sent.status)) {
+    const s = words(sent.status).toUpperCase();
+    if (s === "DRAFT" || s === "PUBLISHED") status = s;
+    else errors.status = ["Choose draft or published."];
+  }
+  if (Object.keys(errors).length) return { errors };
+  if (status === "PUBLISHED" && hymnIds.length === 0) return { errors: { hymns: ["Add at least one hymn before publishing."] } };
+  return { plan: { title, date, note, status, eventId, hymnIds } };
+}
+
+// ---- lending paper books
+
+/** Why this book cannot be lent now, or null when it can. `out` = how many copies are with members now. */
+export function lendProblem(item: { kind: string; isActive: boolean; copies: number | null }, out: number): string | null {
+  if (item.kind !== "BOOK") return "Only paper books are lent. A file is opened by its link.";
+  if (!item.isActive) return "This book is switched off.";
+  // a book with no number of copies written down counts as one copy
+  if (out >= (item.copies ?? 1)) return "All copies of this book are with members now.";
+  return null;
+}
