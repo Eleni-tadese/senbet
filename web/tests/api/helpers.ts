@@ -28,6 +28,8 @@ export async function cleanUp() {
   await sql(`DELETE FROM "announcements" WHERE "title" LIKE $1`, [TEST_PREFIX + "%"]);
   // contributions of test accounts go before the accounts (a member with money records cannot be removed)
   await sql(`DELETE FROM "contributions" WHERE "user_id" IN (SELECT "id" FROM "users" WHERE "email" LIKE $1)`, ["%" + TEST_DOMAIN]);
+  await sql(`DELETE FROM "service_plans" WHERE "title" LIKE $1`, [TEST_PREFIX + "%"]);
+  await sql(`DELETE FROM "library_loans" WHERE "item_id" IN (SELECT "id" FROM "library_items" WHERE "title" LIKE $1)`, [TEST_PREFIX + "%"]);
   await sql(`DELETE FROM "hymns" WHERE "title" LIKE $1`, [TEST_PREFIX + "%"]);
   await sql(`DELETE FROM "library_items" WHERE "title" LIKE $1`, [TEST_PREFIX + "%"]);
   // events made by tests carry a title that starts with the test prefix

@@ -18,7 +18,10 @@ export async function GET(request: Request) {
     orderBy: [{ title: "asc" }, { id: "asc" }],
     take: 300,
   });
-  return json({ can_manage: canManage, items: items.map(libraryJson) });
+  // how many copies of each book are with members now
+  const out = await db.libraryLoan.groupBy({ by: ["itemId"], where: { returnedOn: null, itemId: { in: items.map((i) => i.id) } }, _count: { _all: true } });
+  const outOf = new Map(out.map((o) => [o.itemId, o._count._all]));
+  return json({ can_manage: canManage, items: items.map((i) => ({ ...libraryJson(i), on_loan: outOf.get(i.id) ?? 0 })) });
 }
 
 // POST /api/library/  { title, kind?, url?, author?, category?, description?, copies? }  : add a book or a file.
