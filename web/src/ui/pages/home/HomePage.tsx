@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
-  HeartIcon,
-  ChatBubbleLeftRightIcon,
   SparklesIcon,
   ArrowRightIcon,
 } from "@heroicons/react/24/outline";
@@ -12,6 +10,8 @@ import BackToTop from "../../components/ui/BackToTop";
 import PhotoCarousel from "../../components/home/PhotoCarousel";
 import LiveStats from "../../components/home/LiveStats";
 import PublicAnnouncements from "../../components/home/PublicAnnouncements";
+import VerseBand from "../../components/home/VerseBand";
+import ThreeWays from "../../components/home/ThreeWays";
 import AboutImageCarousel from "./AboutImageCarousel";
 import LanguageSelector from "../../components/ui/LanguageSelector";
 
@@ -85,16 +85,6 @@ const HomePage = () => {
             </motion.div>
 
 
-            <motion.div variants={fadeInUp}>
-              <Link
-                to="/anonymous"
-                className="inline-flex items-center text-white/70 hover:text-accent text-base font-medium transition group"
-              >
-                <ChatBubbleLeftRightIcon className="h-5 w-5 mr-2" />
-                {t("anonymous_qa_forum")}
-                <ArrowRightIcon className="h-4 w-4 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-              </Link>
-            </motion.div>
           </motion.div>
         </div>
 
@@ -171,61 +161,11 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* CTA Section - Donate & Q&A */}
-      <section className="py-20 bg-muted">
-        <div className="container mx-auto px-4">
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-10"
-          >
-            <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">{t("get_involved")}</h3>
-            <p className="text-muted-foreground">{t("support_mission")}</p>
-          </motion.div>
+      {/* A photo with a verse, between the About part and the next part */}
+      <VerseBand />
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="flex flex-col sm:flex-row justify-center items-center gap-6"
-          >
-            <motion.div variants={fadeInUp}>
-              <Link
-                to="/donate"
-                className="group flex items-center gap-3 card hover:shadow-elevated transition-all hover:-translate-y-1 px-8 py-5 border-success/20"
-              >
-                <div className="p-2.5 bg-success/10 rounded-xl">
-                  <HeartIcon className="h-6 w-6 text-success" />
-                </div>
-                <div className="text-left">
-                  <span className="font-semibold text-foreground block">{t("donate")}</span>
-                  <span className="text-sm text-muted-foreground">{t("support_fellowship")}</span>
-                </div>
-                <ArrowRightIcon className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform ml-4" />
-              </Link>
-            </motion.div>
-
-            <motion.div variants={fadeInUp}>
-              <Link
-                to="/anonymous"
-                className="group flex items-center gap-3 card hover:shadow-elevated transition-all hover:-translate-y-1 px-8 py-5 border-primary/20"
-              >
-                <div className="p-2.5 bg-primary/10 rounded-xl">
-                  <ChatBubbleLeftRightIcon className="h-6 w-6 text-primary" />
-                </div>
-                <div className="text-left">
-                  <span className="font-semibold text-foreground block">{t("anonymous_qa")}</span>
-                  <span className="text-sm text-muted-foreground">{t("ask_safely")}</span>
-                </div>
-                <ArrowRightIcon className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform ml-4" />
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+      {/* Three ways to take part: learn, serve, sing */}
+      <ThreeWays />
 
       {/* Photo Carousel */}
       <PhotoCarousel />
