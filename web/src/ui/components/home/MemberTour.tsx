@@ -49,11 +49,8 @@ const TEXT: Record<Lang, Words> = {
   },
 };
 const ICONS = [ClipboardDocumentCheckIcon, ChartBarIcon, CalendarDaysIcon, MusicalNoteIcon, BookOpenIcon, HeartIcon];
-// One photo behind each example card, from the picture library (see public/images/LIBRARY.md),
-// and which part of a tall photo to keep in view (from the top).
+// One photo behind each example card, from the picture library (see public/images/LIBRARY.md).
 const PHOTOS = ["class-girls", "children-books", "timket-crowd", "kebero-drum", "manuscript-priest", "candles-church"].map((n) => `/images/library/${n}.jpg`);
-// (chosen so that no head is cut at the top, on a tall panel and on a short wide one)
-const FOCUS = ["74%", "40%", "22%", "85%", "20%", "40%"];
 const SECONDS = 4;
 
 const Chip = ({ children, tone = "navy" }: { children: ReactNode; tone?: "navy" | "gold" | "green" }) => (
@@ -101,7 +98,7 @@ function Example({ index, w }: { index: number; w: Words["w"] }) {
       <>
         <p className="font-ethiopic text-lg font-bold text-white">ሃሌ ሉያ</p>
         <p className="mt-2 whitespace-pre-line font-ethiopic text-base leading-8 text-white/90">{"ሃሌ ሉያ ሃሌ ሉያ\nለአብ ወወልድ ወመንፈስ ቅዱስ\nስብሐት ለእግዚአብሔር"}</p>
-        <span className="mt-4 inline-block rounded-xl border border-white/60 px-4 py-2 text-sm font-semibold text-white">♪ {w.listen}</span>
+        <span className="mt-4 inline-block self-start rounded-xl border border-white/60 px-4 py-2 text-sm font-semibold text-white">♪ {w.listen}</span>
       </>
     );
   }
@@ -125,8 +122,8 @@ function Example({ index, w }: { index: number; w: Words["w"] }) {
 
 /**
  * A part of the home page that walks through the six things a member gets.
- * The list on one side moves by itself every few seconds; beside it a photo fills a panel, and a small
- * see-through example card on it (clear dark glass, white words) shows what that part looks like. Clicking an item jumps to it.
+ * The list on one side moves by itself every few seconds; beside it a panel shows, in two halves,
+ * an example of that part (white words on a soft copy of the photo) and the photo itself. Clicking an item jumps to it.
  * The whole part is one screen tall.
  */
 const MemberTour = () => {
@@ -144,7 +141,7 @@ const MemberTour = () => {
   }, [paused, at, text.items.length]);
 
   return (
-    <section className="flex min-h-screen flex-col justify-center bg-background pb-6 pt-[88px]">
+    <section className="flex flex-col justify-center bg-background pb-10 pt-12 lg:min-h-screen lg:pb-6 lg:pt-[88px]">
       <div className="container mx-auto px-4">
         <div className="mb-4 text-center">
           <h3 className="mb-1 text-2xl font-bold text-foreground sm:text-3xl">{text.title}</h3>
@@ -153,18 +150,18 @@ const MemberTour = () => {
 
         <div className="mx-auto grid max-w-6xl items-stretch gap-6 lg:grid-cols-[1fr_1.15fr]">
           {/* the six items */}
-          <ul className="flex flex-col justify-center gap-1">
+          <ul className="grid grid-cols-2 content-center gap-1 sm:grid-cols-3 lg:flex lg:flex-col lg:justify-center">
             {text.items.map((item, i) => {
               const Icon = ICONS[i];
               const on = i === at;
               return (
                 <li key={item.name}>
-                  <button type="button" onClick={() => setAt(i)} aria-current={on} className={`relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border px-4 py-2 text-left transition-all ${on ? "border-accent bg-card shadow-card" : "border-transparent hover:bg-muted"}`}>
+                  <button type="button" onClick={() => setAt(i)} aria-current={on} className={`relative flex h-full w-full items-center gap-3 overflow-hidden rounded-2xl border px-3 py-2 text-left transition-all lg:gap-4 lg:px-4 ${on ? "border-accent bg-card shadow-card" : "border-transparent hover:bg-muted"}`}>
                     <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-xl transition-colors ${on ? "bg-primary text-white" : "bg-primary/10 text-primary"}`}><Icon className="h-5 w-5" /></span>
                     <span className="min-w-0">
-                      <span className="block font-semibold text-foreground">{item.name}</span>
+                      <span className="block text-sm font-semibold text-foreground lg:text-base">{item.name}</span>
                       {/* only the open item shows its sentence, so the six items stay short */}
-                      {on && <span className="block text-sm text-muted-foreground">{item.about}</span>}
+                      {on && <span className="hidden text-sm text-muted-foreground lg:block">{item.about}</span>}
                     </span>
                     {/* a thin line that fills while this item is shown */}
                     {on && !paused && <motion.span key={at} initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: SECONDS, ease: "linear" }} className="absolute bottom-0 left-0 h-1 bg-accent" />}
@@ -174,35 +171,25 @@ const MemberTour = () => {
             })}
           </ul>
 
-          {/* the photo fills the panel; the example card lies on it like a pane of glass, so the photo shows through */}
-          <div className="relative h-[clamp(320px,calc(100vh_-_210px),640px)] overflow-hidden rounded-3xl bg-primary shadow-elevated" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          {/* the panel has two halves that never overlap: the example on the left, the photo on the right.
+              Behind both lies a soft, darkened copy of the photo, so the left half has the photo's colours.
+              On a phone the photo is on top and the example under it. The whole panel slides in from the right. */}
+          <div className="relative h-[520px] overflow-hidden rounded-3xl bg-primary shadow-elevated sm:h-[400px] lg:h-[clamp(320px,calc(100vh_-_210px),640px)]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
             {/* all six photos are fetched ahead (unseen), so the one that slides in is already there */}
             {PHOTOS.map((src) => <img key={src} src={src} alt="" aria-hidden className="absolute h-px w-px opacity-0" />)}
-            {/* the new photo comes in from the right while the old one leaves to the left */}
             <AnimatePresence initial={false}>
-              <motion.img
-                key={at}
-                src={PHOTOS[at]}
-                alt=""
-                aria-hidden
-                style={{ objectPosition: `center ${FOCUS[at]}` }}
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "-100%" }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </AnimatePresence>
-            <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6">
-              <AnimatePresence mode="wait">
-                {/* the card follows the photo: in from the right, out to the left, a moment later */}
-                <motion.div key={at} initial={{ opacity: 0, x: 80 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -80 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="w-full rounded-2xl border border-white/35 bg-black/25 p-5 text-white backdrop-blur-[1.5px] [text-shadow:0_1px_5px_rgba(0,0,0,0.75)] sm:p-6">
+              <motion.div key={at} initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 grid grid-rows-[42%_58%] sm:grid-cols-2 sm:grid-rows-1">
+                <img src={PHOTOS[at]} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl brightness-[0.6]" />
+                {/* the example: on the left half (under the photo on a phone) */}
+                <div className="relative order-2 flex min-h-0 flex-col justify-center p-5 text-white [text-shadow:0_1px_5px_rgba(0,0,0,0.75)] sm:order-1 sm:p-7">
                   <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-accent">{(() => { const Icon = ICONS[at]; return <Icon className="h-4 w-4" />; })()}{text.items[at].name}</p>
                   <Example index={at} w={text.w} />
-                </motion.div>
-              </AnimatePresence>
-              <p className="mt-2 text-center text-xs font-medium text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">{text.example}</p>
-            </div>
+                  <p className="mt-4 text-xs font-medium text-white/70">{text.example}</p>
+                </div>
+                {/* the photo: the right half, sharp */}
+                <img src={PHOTOS[at]} alt="" aria-hidden className="relative order-1 h-full w-full min-h-0 object-cover sm:order-2" />
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
