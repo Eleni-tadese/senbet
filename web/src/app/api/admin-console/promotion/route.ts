@@ -44,7 +44,7 @@ async function listFor(levelId: number, passMark: number) {
         })
         .sort((a, b) => a.user.full_name.localeCompare(b.user.full_name)),
       decided: decided
-        .map((r) => ({ user: person(r.user), percent: r.percent, outcome: r.outcome, next_level: levelBrief(r.nextLevel), decided_at: r.decidedAt.toISOString() }))
+        .map((r) => ({ id: r.id, corrected: r.correctedAt !== null, user: person(r.user), percent: r.percent, outcome: r.outcome, next_level: levelBrief(r.nextLevel), decided_at: r.decidedAt.toISOString() }))
         .sort((a, b) => a.user.full_name.localeCompare(b.user.full_name)),
     },
   };
