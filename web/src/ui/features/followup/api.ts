@@ -18,6 +18,7 @@ export type FollowupCase = {
 
 export const followupApi = {
   cases: (state: "open" | "closed") => axiosInstance.get<FollowupCase[]>("/api/followup/cases/", { params: { state } }).then((r) => r.data),
+  servants: () => axiosInstance.get<{ id: number; full_name: string }[]>("/api/followup/servants/").then((r) => r.data),
   open: (user: number) => axiosInstance.post<FollowupCase>("/api/followup/cases/", { user }).then((r) => r.data),
   one: (id: number) => axiosInstance.get<FollowupCase>(`/api/followup/cases/${id}/`).then((r) => r.data),
   change: (id: number, body: Record<string, unknown>) => axiosInstance.patch<FollowupCase>(`/api/followup/cases/${id}/`, body).then((r) => r.data),

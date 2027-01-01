@@ -22,7 +22,9 @@ const CasePage = () => {
   const [busy, setBusy] = useState(false);
   const [closing, setClosing] = useState<(typeof OUTCOMES)[number] | null>(null);
   const [closingNote, setClosingNote] = useState("");
+  const [servants, setServants] = useState<{ id: number; full_name: string }[]>([]);
 
+  useEffect(() => { followupApi.servants().then(setServants).catch(() => undefined); }, []);
   useEffect(() => {
     followupApi.one(id).then((data) => { setCase(data); setState("ok"); }).catch(() => setState("denied"));
   }, [id]);
@@ -58,6 +60,13 @@ const CasePage = () => {
             <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("prof_sec_guardian")}</dt><dd>{[m.guardian_name, m.guardian_phone].filter(Boolean).join(" · ") || "—"}</dd></div>
             <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("fu_opened")}</dt><dd>{dayOf(c.opened_at)}{c.opened_by ? ` · ${c.opened_by.full_name}` : ""}</dd></div>
           </dl>
+          <label className="mt-3 block text-sm font-medium text-foreground">{t("fu_servant")}
+            <select className="input mt-1 w-full" value={c.assigned_to?.id ?? ""} disabled={!isOpen || busy} onChange={(e) => run(() => followupApi.change(c.id, { assigned_to: Number(e.target.value) }))}>
+              {!c.assigned_to && <option value="">—</option>}
+              {c.assigned_to && !servants.some((s) => s.id === c.assigned_to!.id) && <option value={c.assigned_to.id}>{c.assigned_to.full_name}</option>}
+              {servants.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}
+            </select>
+          </label>
         </section>
 
         <section className="rounded-2xl border border-border bg-card p-4">

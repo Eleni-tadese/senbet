@@ -37,9 +37,18 @@ export async function PATCH(request: Request, context: Context) {
     if (!reason) return fieldErrors({ reason: ["Choose a reason from the list."] });
   }
 
+  // hand the case to another servant (someone who holds a follow-up role)
+  let assignedToId: number | undefined;
+  if ("assigned_to" in body) {
+    const wanted = Number(body.assigned_to);
+    const servant = Number.isInteger(wanted) ? await db.user.findFirst({ where: { id: wanted, isActive: true, roles: { some: { role: { name: { in: FOLLOWUP_ROLES } } } } } }) : null;
+    if (!servant) return fieldErrors({ assigned_to: ["Choose a Member Affairs servant or the chairperson."] });
+    assignedToId = servant.id;
+  }
+
   if (!("close" in body)) {
-    if (!reason) return fieldErrors({ reason: ["Nothing to change."] });
-    await db.followupCase.update({ where: { id: found.id }, data: { reason } });
+    if (!reason && assignedToId === undefined) return fieldErrors({ reason: ["Nothing to change."] });
+    await db.followupCase.update({ where: { id: found.id }, data: { ...(reason ? { reason } : {}), ...(assignedToId !== undefined ? { assignedToId } : {}) } });
     return json(caseJson((await find(context))!, true));
   }
 
