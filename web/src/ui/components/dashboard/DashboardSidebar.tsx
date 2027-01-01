@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
 import { AuthUser } from "../../types";
 import { hasRole } from "../../features/auth/roles";
-import { FiGrid, FiUser, FiCalendar, FiCamera, FiCheckCircle, FiUsers, FiBriefcase, FiHeart, FiMessageCircle, FiLogOut, FiChevronLeft, FiChevronRight, FiChevronDown, FiSettings, FiFile, FiShield, FiSmartphone, FiDownload, FiBookOpen, FiTrendingUp, FiLayers } from "react-icons/fi";
-import { ChatBubbleLeftRightIcon, RectangleGroupIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+import { FiGrid, FiUser, FiCalendar, FiCheckCircle, FiUsers, FiBriefcase, FiHeart, FiMessageCircle, FiLogOut, FiChevronLeft, FiChevronRight, FiChevronDown, FiSettings, FiFile, FiBookOpen, FiTrendingUp, FiLayers } from "react-icons/fi";
+import { RectangleGroupIcon } from "@heroicons/react/24/outline";
 
 type NavItem = {
   to: string;
@@ -53,11 +53,8 @@ const DashboardSidebar = ({
     { to: "/dashboard/profile", label: t("profile"), icon: FiUser },
     { to: "/dashboard/events", label: t("tab_events"), icon: FiCalendar },
     { to: "/dashboard/attendance", label: t("tab_attendance"), icon: FiCheckCircle },
-    { to: "/dashboard/check-in", label: t("checkin_title", "Check in"), icon: FiCamera },
-    { to: "/dashboard/my-badge", label: t("badge_title", "My badge"), icon: FiShield },
     { to: "/dashboard/my-courses", label: t("mc_title", "My courses"), icon: FiBookOpen },
     { to: "/dashboard/my-marks", label: t("mym_title"), icon: FiTrendingUp },
-    { to: "/dashboard/questions", label: t("qa"), icon: FiMessageCircle },
     { to: "/dashboard/service", label: t("tab_groups"), icon: FiBriefcase },
     { to: "/dashboard/announcements", label: t("an_title"), icon: FiMessageCircle },
     { to: "/dashboard/contributions", label: t("nav_contributions", "Contributions"), icon: FiHeart },
@@ -70,9 +67,6 @@ const DashboardSidebar = ({
   if (hasRole(user, "service_admin")) {
     // a department head manages their people from the Service departments page (the "People" button)
   }
-  if (hasRole(user, "QA_counselor")) {
-    navItems.push({ to: "/dashboard/counselor/queue", label: t("counselor_queue"), icon: ChatBubbleLeftRightIcon });
-  }
   if (hasRole(user, "member_affairs", "chairperson")) {
     navItems.push({ to: "/dashboard/follow-up", label: t("fu_title"), icon: FiHeart });
   }
@@ -83,13 +77,17 @@ const DashboardSidebar = ({
     navItems.push({ to: "/dashboard/contributions-book", label: t("cb_title"), icon: FiBriefcase });
   }
   if (hasRole(user, "Course_coordinator")) {
-    navItems.push({ to: "/dashboard/promotion", label: t("pr_title"), icon: FiTrendingUp });
+    // the education head sets up the school year: grades, subjects, teachers, and the year's results
+    navItems.push(
+      { to: "/dashboard/admin/year", label: t("adm_nav_year", "Academic year"), icon: FiTrendingUp },
+      { to: "/dashboard/admin/grades", label: t("lvl_title"), icon: FiLayers },
+      { to: "/dashboard/admin/subjects", label: t("sub_title"), icon: FiBookOpen },
+      { to: "/dashboard/admin/teachers", label: t("tch_title"), icon: FiUser },
+      { to: "/dashboard/promotion", label: t("pr_title"), icon: FiTrendingUp },
+    );
   }
   if (hasRole(user, "teacher")) {
     navItems.push({ to: "/dashboard/teaching", label: t("cls_title"), icon: RectangleGroupIcon });
-  }
-  if (hasRole(user, "QA_moderator")) {
-    navItems.push({ to: "/dashboard/counselor/approve", label: t("moderator_queue"), icon: ShieldCheckIcon });
   }
 
   // Super Admin: the admin menu comes first; the student pages live in a drop-down so the list stays short.
@@ -100,20 +98,15 @@ const DashboardSidebar = ({
     navItems.splice(0, navItems.length,
       { to: "/dashboard/admin", label: t("adm_nav_overview", "Overview"), icon: FiGrid, end: true },
       { to: "/dashboard/admin/users", label: t("adm_nav_users", "Users & roles"), icon: FiUsers, heading: t("adm_nav_h_people", "People") },
-      { to: "/dashboard/admin/sub-admins", label: t("adm_nav_sub_admins", "Sub-admins"), icon: FiShield },
       { to: "/dashboard/admin/groups", label: t("adm_nav_groups", "Service groups"), icon: FiBriefcase, heading: t("adm_nav_h_fellowship", "Fellowship") },
       { to: "/dashboard/admin/subjects", label: t("sub_title"), icon: FiBookOpen },
       { to: "/dashboard/admin/teachers", label: t("tch_title"), icon: FiUser },
       { to: "/dashboard/promotion", label: t("pr_title"), icon: FiTrendingUp },
       { to: "/dashboard/admin/events", label: t("adm_nav_events", "Events"), icon: FiCalendar },
-      { to: "/dashboard/admin/qa", label: t("adm_nav_qa", "Private Q&A"), icon: FiMessageCircle },
       { to: "/dashboard/admin/year", label: t("adm_nav_year", "Academic year"), icon: FiTrendingUp, heading: t("adm_nav_h_setup", "Yearly setup") },
       { to: "/dashboard/admin/grades", label: t("lvl_title"), icon: FiLayers },
       { to: "/dashboard/reports", label: t("rp_title"), icon: FiTrendingUp, heading: t("adm_nav_h_reports", "Reports and messages") },
       { to: "/dashboard/contributions-book", label: t("cb_title"), icon: FiBriefcase },
-      { to: "/dashboard/admin/donations", label: t("adm_nav_donations", "Donations"), icon: FiHeart },
-      { to: "/dashboard/admin/sms", label: t("adm_nav_messages", "Messages"), icon: FiSmartphone },
-      { to: "/dashboard/admin/exports", label: t("adm_nav_exports", "Export to Excel"), icon: FiDownload },
     );
   }
 
