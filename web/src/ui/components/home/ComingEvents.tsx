@@ -29,7 +29,7 @@ const ComingEvents = () => {
 
   const soon = (day: string) => { const n = daysUntil(day); return n <= 0 ? text.today : n === 1 ? text.tomorrow : text.inDays(n); };
   return (
-    <section className="relative overflow-hidden bg-primary py-20 text-white">
+    <section className="relative overflow-hidden bg-primary py-12 text-white sm:py-20">
       {/* people with candles at night, faint, behind the tickets */}
       <img src="/images/library/candles-lalibela.jpg" alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[center_35%] opacity-30" />
       <div className="container relative mx-auto px-4">
@@ -37,7 +37,7 @@ const ComingEvents = () => {
           <h3 className="mb-3 text-2xl font-bold sm:text-3xl">{text.title}</h3>
           <p className="text-white/70">{text.sub}</p>
         </div>
-        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-xl gap-5 lg:max-w-5xl lg:grid-cols-2 lg:gap-6">
           {events.map((e, i) => {
             const eth = toEthiopian(e.date);
             const first = i === 0;
