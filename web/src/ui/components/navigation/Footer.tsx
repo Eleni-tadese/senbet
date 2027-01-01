@@ -12,85 +12,49 @@ const Footer = () => {
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
+  // One short layer: the name, two links, how to reach the school, and the copyright line. About 150 px tall on a wide screen.
+  const contact = [
+    { icon: EnvelopeIcon, text: SITE.email },
+    { icon: PhoneIcon, text: SITE.phone },
+    { icon: MapPinIcon, text: t("site_location") },
+  ].filter((row) => row.text);
+  const socials = [
+    { href: SITE.socials.telegram, icon: FaTelegram, label: "Telegram" },
+    { href: SITE.socials.instagram, icon: FaInstagram, label: "Instagram" },
+    { href: SITE.socials.tiktok, icon: FaTiktok, label: "TikTok" },
+  ].filter((row) => row.href);
+
   return (
-    <footer id="footer" className="bg-primary text-primary-foreground pt-16 pb-8">
+    <footer id="footer" className="bg-primary py-6 text-primary-foreground md:flex md:min-h-[150px] md:items-center">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* About */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <img src="/images/logo.svg" alt="senbet" className="h-8 w-8" />
-              <h3 className="text-2xl font-bold text-accent">senbet</h3>
-            </div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              {t("contact_desc")}
-            </p>
-          </div>
+        <div className="flex flex-col items-center gap-4 text-sm md:flex-row md:justify-between">
+          <Link to="/" className="flex items-center space-x-2">
+            <img src="/images/logo.svg" alt="senbet" className="h-8 w-8" />
+            <span className="text-xl font-bold text-accent">senbet</span>
+          </Link>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-accent">{t("quick_links")}</h3>
-            <ul className="space-y-2.5 text-sm">
-              {[
-                { href: "/about", label: t("about") },
-                { href: "/register", label: t("get_started") },
-                { href: "/donate", label: t("donate") },
-                { href: "/anonymous", label: t("anonymous_qa") },
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link to={link.href} className="text-white/70 hover:text-accent transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav className="flex items-center gap-5" aria-label={t("quick_links")}>
+            <Link to="/about" className="text-white/70 transition-colors hover:text-accent">{t("about")}</Link>
+            <Link to="/contact" className="text-white/70 transition-colors hover:text-accent">{t("contact")}</Link>
+            <Link to="/register" className="text-white/70 transition-colors hover:text-accent">{t("get_started")}</Link>
+          </nav>
 
-          {/* Contact */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-accent">{t("contact")}</h3>
-            <div className="space-y-3 text-sm">
-              {[
-                { icon: EnvelopeIcon, text: SITE.email },
-                { icon: PhoneIcon, text: SITE.phone },
-                { icon: MapPinIcon, text: t("site_location") },
-              ].filter((row) => row.text).map(({ icon: Icon, text }) => (
-                <p key={text} className="flex items-center space-x-3 text-white/70">
-                  <Icon className="h-4 w-4 text-accent flex-shrink-0" />
-                  <span>{text}</span>
-                </p>
-              ))}
-            </div>
-          </div>
-
-          {/* Social */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-accent">{t("follow_us")}</h3>
-            <div className="flex space-x-3">
-              {[
-                { href: SITE.socials.telegram, icon: FaTelegram, label: "Telegram" },
-                { href: SITE.socials.instagram, icon: FaInstagram, label: "Instagram" },
-                { href: SITE.socials.tiktok, icon: FaTiktok, label: "TikTok" },
-              ].filter((row) => row.href).map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white/10 p-2.5 rounded-xl text-white/70 hover:text-accent hover:bg-white/20 transition-all"
-                  aria-label={label}
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {contact.map(({ icon: Icon, text }) => (
+              <span key={text} className="flex items-center gap-2 text-white/70">
+                <Icon className="h-4 w-4 flex-shrink-0 text-accent" />
+                {text}
+              </span>
+            ))}
+            {socials.map(({ href, icon: Icon, label }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="rounded-xl bg-white/10 p-2 text-white/70 transition-all hover:bg-white/20 hover:text-accent">
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-6 text-center text-white/50 text-sm">
-          <p>&copy; {currentYear} senbet. {t("all_rights_reserved")}</p>
-          <p className="mt-1">{t("built_with_heart")}</p>
-        </div>
+        <p className="mt-4 text-center text-xs text-white/50">&copy; {currentYear} senbet. {t("all_rights_reserved")} · {t("built_with_heart")}</p>
       </div>
     </footer>
   );
