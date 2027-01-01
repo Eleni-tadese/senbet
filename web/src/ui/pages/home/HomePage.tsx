@@ -70,17 +70,17 @@ const HomePage = () => {
               {t("fellowship_desc")}
             </motion.p>
 
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row justify-center gap-4 mb-4">
+            <motion.div variants={fadeInUp} className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-4">
               <Link
                 to="/register"
-                className="btn-primary text-lg px-8 py-4 inline-flex items-center justify-center group"
+                className="btn-primary text-base sm:text-lg px-6 py-3 sm:px-8 sm:py-4 inline-flex items-center justify-center group"
               >
                 {t("get_started")}
                 <ArrowRightIcon className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 to="/login"
-                className="bg-white/10 backdrop-blur-sm text-white border border-white/20 px-8 py-4 rounded-xl font-semibold hover:bg-white/20 transition-all text-lg inline-flex items-center justify-center"
+                className="bg-white/10 backdrop-blur-sm text-white border border-white/20 px-6 py-3 sm:px-8 sm:py-4 rounded-xl font-semibold hover:bg-white/20 transition-all text-base sm:text-lg inline-flex items-center justify-center"
               >
                 {t("sign_in")}
               </Link>
