@@ -12,6 +12,8 @@ import LiveStats from "../../components/home/LiveStats";
 import PublicAnnouncements from "../../components/home/PublicAnnouncements";
 import VerseBand from "../../components/home/VerseBand";
 import ThreeWays from "../../components/home/ThreeWays";
+import MemberTour from "../../components/home/MemberTour";
+import ComingEvents from "../../components/home/ComingEvents";
 import AboutImageCarousel from "./AboutImageCarousel";
 import LanguageSelector from "../../components/ui/LanguageSelector";
 
@@ -166,6 +168,12 @@ const HomePage = () => {
 
       {/* Three ways to take part: learn, serve, sing */}
       <ThreeWays />
+
+      {/* What a member gets: six things, shown one after the other with an example card */}
+      <MemberTour />
+
+      {/* The next events, as tickets (nothing is shown when no event is announced) */}
+      <ComingEvents />
 
       {/* Photo Carousel */}
       <PhotoCarousel />
