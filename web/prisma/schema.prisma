@@ -74,6 +74,11 @@ model User {
   contributionsRecorded Contribution[] @relation("ContributionRecorder")
   contributionsVoided   Contribution[] @relation("ContributionVoider")
 
+  /// the year results this person corrected; this person's certificates; the certificates this person wrote down
+  yearCorrected        YearResult[]  @relation("ResultCorrector")
+  certificates         Certificate[] @relation("CertificateOf")
+  certificatesRecorded Certificate[] @relation("CertificateRecorder")
+
   @@map("users")
 }
 
@@ -199,6 +204,8 @@ model Level {
   resultsNext YearResult[] @relation("ResultNextLevel")
 
   announcements Announcement[]
+
+  certificates Certificate[]
 
   @@map("levels")
 }
@@ -571,6 +578,8 @@ enum AssessmentKind {
   ASSIGNMENT
   ORAL /// an oral test
   EXAM
+  DIOCESE_EXAM  /// the diocese's exam (grades 4, 8 and 10)
+  NATIONAL_EXAM /// the national exam (grade 12)
 
   @@map("assessment_kind")
 }
@@ -643,12 +652,16 @@ model YearResult {
   nextLevelId Int?        @map("next_level_id")
   decidedById Int?        @map("decided_by_id")
   decidedAt   DateTime    @default(now()) @map("decided_at") @db.Timestamptz(6)
+  /// set when a wrong decision was corrected afterwards (who and when)
+  correctedById Int?      @map("corrected_by_id")
+  correctedAt   DateTime? @map("corrected_at") @db.Timestamptz(6)
 
   year      AcademicYear @relation(fields: [yearId], references: [id], onDelete: Restrict)
   user      User         @relation("ResultOf", fields: [userId], references: [id], onDelete: Cascade)
   level     Level        @relation("ResultLevel", fields: [levelId], references: [id], onDelete: Restrict)
   nextLevel Level?       @relation("ResultNextLevel", fields: [nextLevelId], references: [id], onDelete: SetNull)
   decidedBy User?        @relation("ResultDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  correctedBy User?      @relation("ResultCorrector", fields: [correctedById], references: [id], onDelete: SetNull)
 
   @@unique([yearId, userId])
   @@index([levelId, yearId])
@@ -776,4 +789,27 @@ model Contribution {
   @@index([ethYear, ethMonth])
   @@index([userId])
   @@map("contributions")
+}
+
+/// A certificate a member received. The system only keeps its number, date and issuer. Never deleted.
+model Certificate {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  title       String   @db.VarChar(200)
+  number      String   @db.VarChar(50)
+  issuedOn    DateTime @map("issued_on") @db.Date
+  /// who issued it (the Sunday school, the diocese, the national department…)
+  issuer      String   @db.VarChar(200)
+  /// the level it is for (optional)
+  levelId     Int?     @map("level_id")
+  note        String?  @db.VarChar(200)
+  createdById Int?     @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user      User   @relation("CertificateOf", fields: [userId], references: [id], onDelete: Cascade)
+  level     Level? @relation(fields: [levelId], references: [id], onDelete: SetNull)
+  createdBy User?  @relation("CertificateRecorder", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("certificates")
 }
