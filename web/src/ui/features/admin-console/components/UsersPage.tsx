@@ -14,6 +14,7 @@ import type { AdminUser, Department, RoleOption, Specialization, UserFilterOptio
 import { eligibilityProblem } from "../eligibility";
 import StudentCard from "../../../components/people/StudentCard";
 import { slipsHtml, type Credential } from "../slips";
+import axiosInstance from "../../../lib/axios";
 import { Chip, Empty, Loading, Modal, PageHeader } from "./AdminUi";
 
 const UsersPage = () => {
@@ -40,6 +41,7 @@ const UsersPage = () => {
   useEffect(() => { adminApi.levels().then(setLevels).catch(() => undefined); }, []);
   const [viewing, setViewing] = useState<AdminUser | null>(null);
   const [slip, setSlip] = useState<{ cred: Credential; days: number } | null>(null);
+  const [fresh, setFresh] = useState<{ name: string; email: string; password: string } | null>(null);
   const [detailsForm, setDetailsForm] = useState({ level: "", first: "", middle: "", last: "", gender: "", email: "" });
 
   useEffect(() => {
@@ -112,6 +114,17 @@ const UsersPage = () => {
       load();
     } catch (e: any) {
       toast.error(firstApiError(e?.response?.data) || t("adm_save_failed", "Could not save."));
+    }
+  };
+
+  // someone forgot their password: make a new one and show it once
+  const newPassword = async (user: AdminUser) => {
+    if (!(await confirm(t("np_confirm", { name: user.full_name })))) return;
+    try {
+      const res = await axiosInstance.post<{ temporary_password: string }>(`/api/admin-console/users/${user.id}/reset-password/`, {});
+      setFresh({ name: user.full_name, email: user.email, password: res.data.temporary_password });
+    } catch (e: any) {
+      toast.error(firstApiError(e?.response?.data) || e?.response?.data?.detail || t("adm_save_failed", "Could not save."));
     }
   };
 
@@ -274,6 +287,7 @@ const UsersPage = () => {
                       <button onClick={() => openEditor(u)} className="btn-outline px-3 py-1.5 text-xs">{t("adm_edit_roles", "Edit roles")}</button>
                       {u.setup?.pending && <button onClick={() => reissue(u)} className="btn-outline px-3 py-1.5 text-xs">{t("slip_reissue", "New slip")}</button>}
                       {u.student_status && <button onClick={() => newBadge(u)} className="btn-outline px-3 py-1.5 text-xs">{t("badge_reissue", "New badge")}</button>}
+                      {u.is_active && <button onClick={() => newPassword(u)} className="btn-outline px-3 py-1.5 text-xs">{t("np_button")}</button>}
                       <button onClick={() => toggleActive(u)} className="btn-outline px-3 py-1.5 text-xs">
                         {u.is_active ? t("adm_deactivate", "Deactivate") : t("adm_activate", "Activate")}
                       </button>
@@ -338,6 +352,15 @@ const UsersPage = () => {
           <p className="mt-3 text-xs text-muted-foreground">
             {t("adm_roles_hint", "A person can have several roles. Super Admin gives full access, so give it with care.")}
           </p>
+        </Modal>
+      )}
+      {fresh && (
+        <Modal title={t("np_title", { name: fresh.name })} onClose={() => setFresh(null)} footer={<button onClick={() => setFresh(null)} className="btn-primary px-4 py-2 text-sm">{t("close")}</button>}>
+          <p className="mb-3 text-sm text-muted-foreground">{t("np_shown_once")}</p>
+          <div className="space-y-1 rounded-xl bg-muted/50 p-4 text-sm">
+            <p><span className="text-muted-foreground">{t("email", "Email")}:</span> <code className="select-all font-semibold text-foreground">{fresh.email}</code></p>
+            <p><span className="text-muted-foreground">{t("password", "Password")}:</span> <code className="select-all text-lg font-bold tracking-wider text-foreground">{fresh.password}</code></p>
+          </div>
         </Modal>
       )}
       {slip && (

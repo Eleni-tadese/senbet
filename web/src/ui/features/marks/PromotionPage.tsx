@@ -13,7 +13,7 @@ type Person = { id: number; full_name: string; gender: string | null };
 type List = {
   year: number; level: Named; next_level: Named | null; pass_mark: number;
   members: { user: Person; percent: number | null; tests: number; proposal: Outcome | null }[];
-  decided: { user: Person; percent: number | null; outcome: Outcome; next_level: Named | null }[];
+  decided: { id: number; corrected: boolean; user: Person; percent: number | null; outcome: Outcome; next_level: Named | null }[];
 };
 
 /** The end of the school year, grade by grade: who passes and moves up, who repeats. */
@@ -49,6 +49,11 @@ const PromotionPage = () => {
       take(r.data);
       toast.success(t("adm_saved", "Saved."));
     } catch (e) { toast.error(firstError(e) || t("adm_save_failed", "Could not save.")); } finally { setBusy(false); }
+  };
+  const correct = async (d: List["decided"][number]) => {
+    if (!(await confirm(t(d.outcome === "PASSED" ? "pr_correct_q_to_repeat" : "pr_correct_q_to_passed", { name: d.user.full_name })))) return;
+    try { await axiosInstance.patch(`/api/admin-console/promotion/${d.id}/`, {}); toast.success(t("adm_saved", "Saved.")); load(); }
+    catch (e) { toast.error(firstError(e) || t("adm_save_failed", "Could not save.")); }
   };
   const percent = (p: number | null) => (p === null ? "—" : `${p}%`);
 
@@ -109,7 +114,9 @@ const PromotionPage = () => {
                         <p className="text-sm font-medium text-foreground">{d.user.full_name} <span className="font-normal text-muted-foreground">· {percent(d.percent)}</span></p>
                         <span className="flex items-center gap-2 text-xs text-muted-foreground">
                           {d.next_level && t("pr_moved_to", { level: localName(d.next_level, i18n.language) })}
+                          {d.corrected && <Chip tone="muted">{t("pr_corrected")}</Chip>}
                           <Chip tone={d.outcome === "PASSED" ? "green" : "amber"}>{t(`pr_${d.outcome}`)}</Chip>
+                          <button onClick={() => correct(d)} className="btn-outline px-2.5 py-1 text-xs">{t("pr_correct")}</button>
                         </span>
                       </li>
                     ))}

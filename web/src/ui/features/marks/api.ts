@@ -1,7 +1,7 @@
 import axiosInstance from "../../lib/axios";
 
 type Named = { id: number; name: string; name_am: string | null };
-export const KINDS = ["QUIZ", "ASSIGNMENT", "ORAL", "EXAM"] as const;
+export const KINDS = ["QUIZ", "ASSIGNMENT", "ORAL", "EXAM", "DIOCESE_EXAM", "NATIONAL_EXAM"] as const;
 export type Kind = (typeof KINDS)[number];
 export type Assessment = { id: number; year: number; level: Named; subject: Named | null; kind: Kind; title: string; date: string; max_score: number; /** how many members have a score */ marked?: number };
 export type MarkSheet = {
@@ -13,6 +13,7 @@ export type MarkSheet = {
 export type MyMarks = { year: number | null; /** null when there are no marks yet */ percent: number | null; rows: { score: number; note: string | null; assessment: Assessment }[];
   /** how each of my school years ended, newest first */
   results: { year: number; level: Named; percent: number | null; outcome: "PASSED" | "REPEAT"; next_level: Named | null }[];
+  certificates: { id: number; title: string; number: string; issued_on: string; issuer: string }[];
 };
 
 export const marksApi = {

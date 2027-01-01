@@ -84,6 +84,7 @@ const DashboardSidebar = ({
       { to: "/dashboard/admin/subjects", label: t("sub_title"), icon: FiBookOpen },
       { to: "/dashboard/admin/teachers", label: t("tch_title"), icon: FiUser },
       { to: "/dashboard/promotion", label: t("pr_title"), icon: FiTrendingUp },
+      { to: "/dashboard/certificates", label: t("ce_title"), icon: FiFile },
     );
   }
   if (hasRole(user, "teacher")) {
@@ -102,6 +103,7 @@ const DashboardSidebar = ({
       { to: "/dashboard/admin/subjects", label: t("sub_title"), icon: FiBookOpen },
       { to: "/dashboard/admin/teachers", label: t("tch_title"), icon: FiUser },
       { to: "/dashboard/promotion", label: t("pr_title"), icon: FiTrendingUp },
+      { to: "/dashboard/certificates", label: t("ce_title"), icon: FiFile },
       { to: "/dashboard/admin/events", label: t("adm_nav_events", "Events"), icon: FiCalendar },
       { to: "/dashboard/admin/year", label: t("adm_nav_year", "Academic year"), icon: FiTrendingUp, heading: t("adm_nav_h_setup", "Yearly setup") },
       { to: "/dashboard/admin/grades", label: t("lvl_title"), icon: FiLayers },

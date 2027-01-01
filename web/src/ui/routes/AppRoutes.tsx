@@ -47,6 +47,7 @@ import LevelMarksPage from "../features/marks/LevelMarksPage";
 import MarkSheetPage from "../features/marks/MarkSheetPage";
 import MyMarksPage from "../features/marks/MyMarksPage";
 import PromotionPage from "../features/marks/PromotionPage";
+import CertificatesPage from "../features/marks/CertificatesPage";
 import CasesPage from "../features/followup/CasesPage";
 import CasePage from "../features/followup/CasePage";
 import DashboardDonations from "../pages/dashboard/DashboardDonations";
@@ -137,6 +138,7 @@ export default function AppRoutes() {
               <Route path="lessons/:id/marks/:assessmentId" element={<MarkSheetPage />} />
               <Route path="my-marks" element={<MyMarksPage />} />
               <Route path="promotion" element={<PromotionPage />} />
+              <Route path="certificates" element={<CertificatesPage />} />
               <Route path="lessons/:id/attendance/:lessonId" element={<LessonAttendancePage />} />
               <Route path="service/:id" element={<ServiceGroupDetail />} />
               <Route path="service/select" element={<PreferenceForm />} />

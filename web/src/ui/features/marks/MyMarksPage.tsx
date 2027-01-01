@@ -34,6 +34,16 @@ const MyMarksPage = () => {
           ))}
         </ul>
       )}
+      {data.certificates.length > 0 && (
+        <ul className="mb-4 space-y-2">
+          {data.certificates.map((c) => (
+            <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm">
+              <span className="text-foreground"><span className="font-medium">{t("ce_one")}:</span> {c.title} · {c.issuer} · {formatEthiopian(c.issued_on, i18n.language)}</span>
+              <code className="rounded-lg bg-muted px-2 py-1 text-xs font-semibold">{c.number}</code>
+            </li>
+          ))}
+        </ul>
+      )}
       {data.rows.length === 0 ? <Empty>{t("mym_none")}</Empty> : (
         <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
           {data.rows.map((r) => (
