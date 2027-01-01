@@ -159,11 +159,7 @@ export default function AppRoutes() {
                 <Route path="admin/groups" element={<AdminGroupsPage />} />
                 <Route path="admin/courses" element={<AdminCoursesPage />} />
                 <Route path="admin/events" element={<EventsPage />} />
-                <Route path="admin/year" element={<AdminYearPage />} />
                 <Route path="admin/departments" element={<AdminDepartmentsPage />} />
-                <Route path="admin/grades" element={<AdminLevelsPage />} />
-                <Route path="admin/subjects" element={<AdminSubjectsPage />} />
-                <Route path="admin/teachers" element={<AdminTeachersPage />} />
                 <Route path="admin/sub-admins" element={<AdminSubAdminsPage />} />
                 <Route path="admin/users" element={<AdminUsersPage />} />
                 <Route path="admin/qa" element={<AdminQaPage />} />
@@ -171,6 +167,13 @@ export default function AppRoutes() {
                 <Route path="admin/sms" element={<AdminSmsPage />} />
                 <Route path="admin/exports" element={<AdminExportsPage />} />
                 <Route path="admin/import" element={<AdminImportPage />} />
+              </Route>
+              {/* the education pages: the administrator and the education head */}
+              <Route element={<ProtectedRoute allowedRoles={["Super_admin", "Course_coordinator"]} />}>
+                <Route path="admin/year" element={<AdminYearPage />} />
+                <Route path="admin/grades" element={<AdminLevelsPage />} />
+                <Route path="admin/subjects" element={<AdminSubjectsPage />} />
+                <Route path="admin/teachers" element={<AdminTeachersPage />} />
               </Route>
               <Route element={<ProtectedRoute allowedRoles={["Super_admin", "family_admin"]} />}>
                 <Route path="admin/families" element={<AdminFamiliesPage />} />
