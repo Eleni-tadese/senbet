@@ -1,4 +1,5 @@
 import { formatEthiopian } from "../../lib/ethiopianDate";
+import { eventsApi } from "../../features/events/api";
 import { lessonsApi } from "../../features/lessons/api";
 import { useState, useEffect } from "react";
 import { etDate } from "../../lib/ethiopiaTime";
@@ -54,8 +55,9 @@ const DashboardOverview = () => {
       try {
         // each part loads on its own: one part failing must not empty the others
         try {
-          const upcomingEvents = await api.getEvents();
-          setEvents((upcomingEvents || []) as DashboardEvent[]);
+          // the published events that are not over yet, in the shape the box below shows
+          const { events: coming } = await eventsApi.list("upcoming");
+          setEvents(coming.filter((e) => e.status === "PUBLISHED").map((e) => ({ id: e.id, title: e.title, description: e.description ?? undefined, start_date: e.starts_at, end_date: e.ends_at ?? undefined, place_name: e.place ?? undefined, status: e.status })) as DashboardEvent[]);
         } catch {
           setEvents([]);
         }

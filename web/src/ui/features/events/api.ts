@@ -8,6 +8,8 @@ export type SchoolEvent = {
   id: number; title: string; title_am: string | null; kind: EventKind; description: string | null; place: string | null;
   /** the day and clock time in Ethiopia */
   date: string; start_time: string; end_date: string | null; end_time: string | null;
+  /** the exact moments it starts and ends */
+  starts_at: string; ends_at: string | null;
   is_overnight: boolean; status: EventStatus; department: Named | null; created_by: { id: number; full_name: string } | null;
   started: boolean; over: boolean;
   /** true when I may change this event */
