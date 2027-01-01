@@ -42,22 +42,24 @@ const ThreeWays = () => {
   const lang = ((i18n.language || "en").slice(0, 2) as Lang) in TEXT ? ((i18n.language || "en").slice(0, 2) as Lang) : "en";
   const text = TEXT[lang];
   return (
-    <section className="bg-muted py-20">
+    <section className="bg-muted py-12 sm:py-20">
       <div className="container mx-auto px-4">
         <motion.div variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }} className="mb-10 text-center">
           <h3 className="mb-3 text-2xl font-bold text-foreground sm:text-3xl">{text.title}</h3>
           <p className="text-muted-foreground">{text.sub}</p>
         </motion.div>
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ visible: { transition: { staggerChildren: 0.15 } } }} className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ visible: { transition: { staggerChildren: 0.15 } } }} className="mx-auto grid max-w-5xl gap-3 sm:grid-cols-3 sm:gap-4 lg:gap-6">
           {text.ways.map((way, i) => {
             const Icon = ICONS[i];
             return (
               /* the key is the place, not the name: the name changes with the language, and a new key would
                  make a new card that waits for an animation that already ran, so it would stay invisible */
-              <motion.div key={i} variants={rise} className="rounded-2xl border border-border border-t-4 border-t-accent bg-card p-6 shadow-soft">
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-6 w-6" /></span>
+              <motion.div key={i} variants={rise} className="flex items-start gap-4 rounded-2xl border border-border border-t-4 border-t-accent bg-card p-4 shadow-soft sm:block sm:p-5 lg:p-6">
+                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-primary/10 text-primary sm:mb-4 sm:h-12 sm:w-12"><Icon className="h-6 w-6" /></span>
+                <div className="min-w-0">
                 <h4 className="mb-1 text-lg font-semibold text-foreground">{way.name}</h4>
                 <p className="text-sm leading-relaxed text-muted-foreground">{way.about}</p>
+                </div>
               </motion.div>
             );
           })}
