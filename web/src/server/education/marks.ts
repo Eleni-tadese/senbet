@@ -1,7 +1,7 @@
 // The rules for tests and marks. No database code here, so the rules can be tested on their own.
 import { readDay } from "./lessons.ts";
 
-export const ASSESSMENT_KINDS = ["QUIZ", "ASSIGNMENT", "ORAL", "EXAM"] as const;
+export const ASSESSMENT_KINDS = ["QUIZ", "ASSIGNMENT", "ORAL", "EXAM", "DIOCESE_EXAM", "NATIONAL_EXAM"] as const;
 export type AssessmentKindName = (typeof ASSESSMENT_KINDS)[number];
 
 /** The pass mark in percent, when nothing else is said (the documentation's starting value; the committee decides). */
@@ -32,7 +32,7 @@ export function checkAssessment(sent: Record<string, unknown>, existing: Assessm
   if ("kind" in sent || !existing) {
     const k = typeof sent.kind === "string" ? sent.kind.trim().toUpperCase() : "";
     if ((ASSESSMENT_KINDS as readonly string[]).includes(k)) kind = k as AssessmentKindName;
-    else errors.kind = ["Choose quiz, assignment, oral test or exam."];
+    else errors.kind = ["Choose the kind of test from the list."];
   }
   let title = existing?.title ?? "";
   if ("title" in sent || !existing) {

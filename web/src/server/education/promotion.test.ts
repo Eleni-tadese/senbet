@@ -25,3 +25,13 @@ test("each decision is for an undecided member of the grade, once, with a known 
   assert.ok("error" in checkDecisions([{ user: 1, outcome: "PASSED" }, { user: 1, outcome: "REPEAT" }], open));
   assert.ok("error" in checkDecisions([{ user: 1, outcome: "MAYBE" }], open));
 });
+
+test("correcting a decision moves the member back or up, from where they must still be", async () => {
+  const { correctionMove } = await import("./promotion.ts");
+  // passed by mistake: the member is in grade 6 (id 6) and goes back to grade 5 (id 5)
+  assert.deepEqual(correctionMove("PASSED", 5, 6, 6), { mustBeIn: 6, goesTo: 5, newNext: null });
+  // repeat by mistake: the member is still in grade 5 and moves up to grade 6
+  assert.deepEqual(correctionMove("REPEAT", 5, null, 6), { mustBeIn: 5, goesTo: 6, newNext: 6 });
+  // the last level: passed had no move, so the correction moves nobody
+  assert.deepEqual(correctionMove("PASSED", 12, null, null), { mustBeIn: 12, goesTo: null, newNext: null });
+});

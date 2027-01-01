@@ -50,3 +50,13 @@ test("the percent is all points got out of all points possible; no marks gives n
   assert.equal(readPassMark("75"), 75);
   assert.equal(readPassMark("500"), 100);
 });
+
+test("a certificate needs a member, a title, a number, an issuer and a day that has come", async () => {
+  const { checkCertificate } = await import("./certificates.ts");
+  const today = new Date("2027-01-01T00:00:00Z");
+  const bad = checkCertificate({}, today);
+  assert.ok("errors" in bad && bad.errors.user && bad.errors.title && bad.errors.number && bad.errors.issuer && bad.errors.issued_on);
+  assert.ok("errors" in checkCertificate({ user: 1, title: "Grade 12", number: "N-1", issuer: "Diocese", issued_on: "2027-02-01" }, today));
+  const ok = checkCertificate({ user: 1, title: " Grade 12 completion ", number: "N-1", issuer: "Diocese", issued_on: "2026-12-20", level: 14 }, today);
+  assert.ok("certificate" in ok && ok.certificate.title === "Grade 12 completion" && ok.certificate.levelId === 14 && ok.certificate.note === null);
+});

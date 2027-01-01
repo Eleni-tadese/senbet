@@ -44,3 +44,14 @@ export function checkDecisions(sent: unknown, open: Set<number>): { decisions: D
   }
   return { decisions };
 }
+
+/**
+ * Where a member must be for a wrong decision to be corrected, and where they go.
+ * PASSED -> REPEAT: the member must still be in the level they moved to, and goes back.
+ * REPEAT -> PASSED: the member must still be in the old level, and moves up.
+ * Null = nothing to move (the last level has no next one).
+ */
+export function correctionMove(was: Outcome, levelId: number, nextLevelId: number | null, nextOfLevel: number | null): { mustBeIn: number; goesTo: number | null; newNext: number | null } {
+  if (was === "PASSED") return { mustBeIn: nextLevelId ?? levelId, goesTo: nextLevelId ? levelId : null, newNext: null };
+  return { mustBeIn: levelId, goesTo: nextOfLevel, newNext: nextOfLevel };
+}
