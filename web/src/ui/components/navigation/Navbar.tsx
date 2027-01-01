@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import LanguageSelector from "../ui/LanguageSelector";
-import { Bars3Icon, XMarkIcon, HeartIcon, ChatBubbleLeftRightIcon, DocumentIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, XMarkIcon, DocumentIcon } from "@heroicons/react/24/outline";
 const Navbar = ({ solid = false }: { solid?: boolean }) => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -36,8 +36,8 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center py-3">
-          {/* Left: Logo + primary nav links */}
+        <div className="flex items-center justify-between py-3 md:justify-center md:gap-3">
+          {/* The logo. On a wide screen the logo and the links stand together in the middle of the page. */}
           <div className={`flex items-center space-x-6 px-4 py-1.5 transition-all ${pill}`}>
             <Link to="/" className="flex items-center space-x-2 group">
               <img
@@ -54,34 +54,9 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
               </span>
             </Link>
 
-            {/* Desktop nav links */}
-            <div className="hidden md:flex items-center space-x-1">
-              <Link
-                to="/donate"
-                className={`whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
-                  scrolled
-                    ? "text-foreground hover:text-accent hover:bg-muted"
-                    : "text-white/90 hover:text-accent hover:bg-white/10"
-                }`}
-              >
-                <HeartIcon className="h-4 w-4" />
-                {t("donate")}
-              </Link>
-              <Link
-                to="/anonymous"
-                className={`whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
-                  scrolled
-                    ? "text-foreground hover:text-accent hover:bg-muted"
-                    : "text-white/90 hover:text-accent hover:bg-white/10"
-                }`}
-              >
-                <ChatBubbleLeftRightIcon className="h-4 w-4" />
-                {t("anonymous_qa")}
-              </Link>
-            </div>
           </div>
 
-          {/* Right: About, Contact, Auth buttons */}
+          {/* About, Contact, Sign in, Register and the language */}
           <div className={`hidden md:flex items-center space-x-1 px-2 py-1.5 transition-all ${pill}`}>
             <Link
               to="/about"
@@ -164,22 +139,6 @@ const Navbar = ({ solid = false }: { solid?: boolean }) => {
                   className="flex items-center gap-2 py-3 px-4 text-foreground hover:text-accent hover:bg-muted rounded-xl transition font-medium text-sm"
                 >
                   {t("about")}
-                </Link>
-                <Link
-                  to="/donate"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 py-3 px-4 text-foreground hover:text-accent hover:bg-muted rounded-xl transition font-medium text-sm"
-                >
-                  <HeartIcon className="h-4 w-4 flex-shrink-0" />
-                  {t("donate")}
-                </Link>
-                <Link
-                  to="/anonymous"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 py-3 px-4 text-foreground hover:text-accent hover:bg-muted rounded-xl transition font-medium text-sm"
-                >
-                  <ChatBubbleLeftRightIcon className="h-4 w-4 flex-shrink-0" />
-                  {t("anonymous_qa")}
                 </Link>
                 <Link
                   to="/contact"
