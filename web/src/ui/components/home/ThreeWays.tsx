@@ -52,7 +52,9 @@ const ThreeWays = () => {
           {text.ways.map((way, i) => {
             const Icon = ICONS[i];
             return (
-              <motion.div key={way.name} variants={rise} className="rounded-2xl border border-border border-t-4 border-t-accent bg-card p-6 shadow-soft">
+              /* the key is the place, not the name: the name changes with the language, and a new key would
+                 make a new card that waits for an animation that already ran, so it would stay invisible */
+              <motion.div key={i} variants={rise} className="rounded-2xl border border-border border-t-4 border-t-accent bg-card p-6 shadow-soft">
                 <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-6 w-6" /></span>
                 <h4 className="mb-1 text-lg font-semibold text-foreground">{way.name}</h4>
                 <p className="text-sm leading-relaxed text-muted-foreground">{way.about}</p>
