@@ -79,6 +79,11 @@ model User {
   certificates         Certificate[] @relation("CertificateOf")
   certificatesRecorded Certificate[] @relation("CertificateRecorder")
 
+  /// the hymn plans this person made; the books this person borrowed; the loans this person wrote down
+  hymnPlans     ServicePlan[]
+  loans         LibraryLoan[] @relation("LoanOf")
+  loansRecorded LibraryLoan[] @relation("LoanRecorder")
+
   @@map("users")
 }
 
@@ -509,6 +514,7 @@ enum EventKind {
   TRAINING
   ANNUAL_DAY /// the annual day of the Sunday school
   ASSEMBLY   /// a general or monthly assembly
+  HYMN_PRACTICE /// a practice session of the hymn department
   OTHER
 
   @@map("event_kind")
@@ -551,6 +557,8 @@ model Event {
   attendance EventAttendance[]
 
   @@index([startsAt])
+  hymnPlans ServicePlan[]
+
   @@map("events")
 }
 
@@ -703,6 +711,8 @@ model Hymn {
   createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
 
   @@index([category])
+  plans ServicePlanHymn[]
+
   @@map("hymns")
 }
 
@@ -732,6 +742,8 @@ model LibraryItem {
   createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
 
   createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  loans LibraryLoan[]
 
   @@map("library_items")
 }
@@ -812,4 +824,57 @@ model Certificate {
 
   @@index([userId])
   @@map("certificates")
+}
+
+/// The hymns chosen for a coming Sunday, feast or event, so members study them at home before practice.
+model ServicePlan {
+  id          Int           @id @default(autoincrement())
+  title       String        @db.VarChar(200)
+  date        DateTime      @db.Date
+  note        String?
+  status      PublishStatus @default(DRAFT)
+  /// the event these hymns are for (optional): this is how "which hymns were sung at which event" is kept
+  eventId     Int?          @map("event_id")
+  createdById Int?          @map("created_by_id")
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  event     Event? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  createdBy User?  @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  hymns     ServicePlanHymn[]
+
+  @@index([date])
+  @@map("service_plans")
+}
+
+/// One hymn in a plan, with its place in the order.
+model ServicePlanHymn {
+  planId   Int @map("plan_id")
+  hymnId   Int @map("hymn_id")
+  position Int
+
+  plan ServicePlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  hymn Hymn        @relation(fields: [hymnId], references: [id], onDelete: Restrict)
+
+  @@id([planId, hymnId])
+  @@map("service_plan_hymns")
+}
+
+/// A paper book lent to a member. Never deleted: it is marked as returned.
+model LibraryLoan {
+  id           Int       @id @default(autoincrement())
+  itemId       Int       @map("item_id")
+  userId       Int       @map("user_id")
+  lentOn       DateTime  @map("lent_on") @db.Date
+  dueOn        DateTime? @map("due_on") @db.Date
+  returnedOn   DateTime? @map("returned_on") @db.Date
+  recordedById Int?      @map("recorded_by_id")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  item       LibraryItem @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  user       User        @relation("LoanOf", fields: [userId], references: [id], onDelete: Cascade)
+  recordedBy User?       @relation("LoanRecorder", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([itemId])
+  @@index([userId])
+  @@map("library_loans")
 }
