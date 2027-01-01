@@ -85,3 +85,20 @@ test("a draft can be removed by its maker; a past event is under past, not upcom
   assert.equal((await list(organiser.access)).events.some((x) => x.id === old.id), false);
   assert.equal((await list(organiser.access, "past")).events.some((x) => x.id === old.id), true);
 });
+
+test("the home page shows the next published events to everyone, but never a draft or an overnight trip", async () => {
+  const organiser = await signedInWithRoles("EventOrganizer");
+  // a day far in the past would not be "next"; these three are today, so they come before every other test event
+  const today = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+  const open = (await call("POST", "/api/events/", { title: newName(), date: today, start_time: "23:58", place: "Church yard", status: "PUBLISHED" }, organiser.access)).data as Ev;
+  const draft = (await call("POST", "/api/events/", { title: newName(), date: today, start_time: "23:58" }, organiser.access)).data as Ev;
+  const trip = (await call("POST", "/api/events/", { title: newName(), date: today, start_time: "23:58", is_overnight: true, permission_ref: "L-1", status: "PUBLISHED" }, organiser.access)).data as Ev;
+  const shown = (await call("GET", "/api/public/events/")).data as { id: number; place: string; created_by?: unknown }[];
+  assert.ok(shown.length <= 3);
+  const mine = shown.find((e) => e.id === open.id);
+  assert.ok(mine, "the published event of today is among the next three");
+  assert.equal(mine!.place, "Church yard");
+  assert.equal("created_by" in mine!, false); // no person in it
+  assert.equal(shown.some((e) => e.id === draft.id), false);
+  assert.equal(shown.some((e) => e.id === trip.id), false);
+});
