@@ -8,9 +8,14 @@ const SOURCE: Record<string, string> = {
   om: "Maatewos 19:14 · Daa'imman gara koo haa dhufan.",
 };
 // The photos of the children, shown one after the other.
-const PHOTOS = [1, 2, 3, 4, 5].map((n) => `/images/photos/kids${n}.jpg`);
-// The cards are square, so a tall photo is cut: this says which part to keep (where the faces are), from the top.
-const FOCUS = ["78%", "8%", "35%", "18%", "30%"];
+const PHOTOS = [
+  ...[1, 2, 3, 4, 5].map((n) => `/images/photos/kids${n}.jpg`),
+  // more photos with children, from the picture library (see public/images/LIBRARY.md)
+  ...["boy-kebero", "toddler-kebero", "boy-reading", "choir-girls"].map((n) => `/images/library/${n}.jpg`),
+];
+// The cards are square, so a tall or wide photo is cut: this says which part to keep (where the faces are),
+// as "from the left, from the top".
+const FOCUS = ["50% 78%", "50% 8%", "50% 35%", "50% 18%", "50% 30%", "50% 40%", "30% 50%", "50% 18%", "55% 50%"];
 const SECONDS = 4;
 
 /**
@@ -71,7 +76,7 @@ const VerseBand = () => {
                 onMouseLeave={() => setPaused(false)}
                 className={`absolute left-1/2 top-0 h-full w-auto rounded-2xl object-cover shadow-2xl ring-1 ring-white/20 transition-all duration-700 ease-out [aspect-ratio:1/1] ${d === 0 ? "z-30" : far === 1 ? "z-20 cursor-pointer" : "z-10 cursor-pointer max-md:!opacity-0"}`}
                 style={{
-                  objectPosition: `center ${FOCUS[i]}`,
+                  objectPosition: FOCUS[i],
                   // the neighbours stand 72% of a card away, the far ones 132%; each step is smaller and dimmer
                   transform: `translateX(calc(-50% + ${Math.sign(d) * (far === 1 ? 74 : far === 2 ? 136 : 0)}%)) scale(${far === 0 ? 1 : far === 1 ? 0.82 : 0.64})`,
                   opacity: far === 0 ? 1 : far === 1 ? 0.75 : shown ? 0.45 : 0,
