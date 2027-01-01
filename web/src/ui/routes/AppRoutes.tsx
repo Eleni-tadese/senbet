@@ -58,6 +58,7 @@ import AnonymousIntro from "../pages/qa/AnonymousIntro";
 import QuestionList from "../pages/qa/QuestionList";
 import AskQuestion from "../pages/qa/AskQuestion";
 import HymnsPage from "../features/catalogue/HymnsPage";
+import HymnPlansPage from "../features/catalogue/HymnPlansPage";
 import ReportsPage from "../features/reports/ReportsPage";
 import AnnouncementsPage from "../features/office/AnnouncementsPage";
 import ContributionsBookPage from "../features/office/ContributionsBookPage";
@@ -150,6 +151,7 @@ export default function AppRoutes() {
               <Route path="questions/ask" element={<AskQuestion />} />
               <Route path="notifications" element={<DashboardNotifications />}/>
               <Route path="hymns" element={<HymnsPage />} />
+              <Route path="hymn-plans" element={<HymnPlansPage />} />
               <Route path="reports" element={<ReportsPage />} />
               <Route path="announcements" element={<AnnouncementsPage />} />
               <Route path="contributions" element={<MyContributionsPage />} />

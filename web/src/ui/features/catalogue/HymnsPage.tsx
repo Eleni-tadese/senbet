@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import axiosInstance from "../../lib/axios";
@@ -60,7 +61,10 @@ const HymnsPage = () => {
 
   return (
     <div>
-      <PageHeader title={t("hy_title")} description={canManage ? t("hy_desc_leader") : t("hy_desc_member")} actions={canManage ? <button onClick={() => open("new")} className="btn-primary px-4 py-2 text-sm">{t("hy_add")}</button> : undefined} />
+      <PageHeader title={t("hy_title")} description={canManage ? t("hy_desc_leader") : t("hy_desc_member")} actions={<>
+        <Link to="/dashboard/hymn-plans" className="btn-outline px-4 py-2 text-sm">{t("hp_title")}</Link>
+        {canManage && <button onClick={() => open("new")} className="btn-primary px-4 py-2 text-sm">{t("hy_add")}</button>}
+      </>} />
       <div className="mb-4 flex flex-wrap gap-3">
         <input className="input !w-auto min-w-0 flex-1 basis-56 !py-2" placeholder={t("hy_search")} value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="input !w-auto !py-2" value={category} onChange={(e) => setCategory(e.target.value)} aria-label={t("hy_category")}>

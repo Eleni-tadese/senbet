@@ -1,7 +1,7 @@
 import axiosInstance from "../../lib/axios";
 
 type Named = { id: number; name: string; name_am: string | null };
-export const EVENT_KINDS = ["FEAST", "TRIP", "CONFERENCE", "TRAINING", "ANNUAL_DAY", "ASSEMBLY", "OTHER"] as const;
+export const EVENT_KINDS = ["FEAST", "TRIP", "CONFERENCE", "TRAINING", "ANNUAL_DAY", "ASSEMBLY", "HYMN_PRACTICE", "OTHER"] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 export type EventStatus = "DRAFT" | "PUBLISHED" | "CANCELLED";
 export type SchoolEvent = {
