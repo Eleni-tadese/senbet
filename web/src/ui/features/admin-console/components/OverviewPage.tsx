@@ -2,57 +2,59 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import axiosInstance from "../../../lib/axios";
 import { Card } from "../../../components/ui/Card";
-import { adminApi } from "../api";
-import type { Overview } from "../types";
 import { Loading, PageHeader } from "./AdminUi";
-import { EventInsightsPanel } from "../../attendance/components/AttendanceInsights";
 
-const Stat = ({ label, value, hint }: { label: string; value: string | number; hint?: string }) => (
-  <Card padding="md">
-    <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="mt-1 text-3xl font-bold text-foreground">{value}</p>
-    {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
-  </Card>
-);
+type Overview = {
+  school_year: number | null;
+  users: { total: number; active: number; by_role: Record<string, number> };
+  members: { total: number; no_grade: number; at_risk: number };
+  education: { grades: number; teachers: number; lessons_taught: number; attendance_rate: number | null; tests: number; grades_without_teacher: number };
+  events: { upcoming: number; published: number; drafts: number };
+  followup: { open: number };
+  hymns: number; library: number; announcements: number;
+};
+
+/** One number in a box. With `to`, the box is a link to the page where that number comes from. */
+const Stat = ({ label, value, hint, to }: { label: string; value: string | number; hint?: string; to?: string }) => {
+  const body = (
+    <Card padding="md" className={to ? "h-full transition hover:shadow-card" : "h-full"}>
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="mt-1 text-3xl font-bold text-foreground">{value}</p>
+      {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+    </Card>
+  );
+  return to ? <Link to={to} className="block">{body}</Link> : body;
+};
 
 const Attention = ({ to, children }: { to: string; children: string }) => (
-  <Link
-    to={to}
-    className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 transition hover:bg-amber-100"
-  >
+  <Link to={to} className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 transition hover:bg-amber-100">
     <ExclamationTriangleIcon className="h-5 w-5 shrink-0" />
     <span>{children}</span>
   </Link>
 );
 
+/** The administrator's first page: the Sunday school in numbers, and what needs attention today. */
 const OverviewPage = () => {
   const { t } = useTranslation();
   const [data, setData] = useState<Overview | null>(null);
   const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    adminApi.overview().then(setData).catch(() => setFailed(true));
-  }, []);
+  useEffect(() => { axiosInstance.get<Overview>("/api/admin-console/overview/").then((r) => setData(r.data)).catch(() => setFailed(true)); }, []);
 
   if (failed) return <p className="py-16 text-center text-muted-foreground">{t("adm_load_failed", "Could not load this page. Please try again.")}</p>;
   if (!data) return <Loading />;
 
+  // what the administrator can act on, each with the page where it is done
   const todo: { to: string; text: string }[] = [];
-  if (data.qa.needs_assignment > 0)
-    todo.push({ to: "/dashboard/admin/qa", text: t("adm_todo_assign", "{{n}} private question(s) need a counselor assigned.", { n: data.qa.needs_assignment }) });
-  if (data.qa.public_pending > 0)
-    todo.push({ to: "/dashboard/admin/qa", text: t("adm_todo_pending", "{{n}} public question(s) are waiting for a moderator.", { n: data.qa.public_pending }) });
-  if (data.donations && data.donations.pending > 0)
-    todo.push({ to: "/dashboard/admin/donations", text: t("adm_todo_donations", "{{n}} donation(s) are pending: the donor started paying but it is not confirmed yet.", { n: data.donations.pending }) });
-  if (data.email && data.email.failed > 0)
-    todo.push({ to: "/dashboard/admin/sms", text: t("adm_todo_emails", "{{n}} email(s) could not be sent. Open Messages to retry.", { n: data.email.failed }) });
-  if (data.families.unassigned_freshers > 0)
-    todo.push({ to: "/dashboard/admin/families", text: t("adm_todo_freshers", "{{n}} first-year student(s) are not in a family yet.", { n: data.families.unassigned_freshers }) });
+  if (data.school_year === null) todo.push({ to: "/dashboard/admin/year", text: t("ov_todo_year") });
+  if (data.members.no_grade > 0) todo.push({ to: "/dashboard/admin/users", text: t("ov_todo_no_grade", { n: data.members.no_grade }) });
+  if (data.education.grades_without_teacher > 0) todo.push({ to: "/dashboard/admin/teachers", text: t("ov_todo_no_teacher", { n: data.education.grades_without_teacher }) });
+  if (data.events.drafts > 0) todo.push({ to: "/dashboard/admin/events", text: t("ov_todo_drafts", { n: data.events.drafts }) });
 
   return (
     <div className="mx-auto max-w-5xl">
-      <PageHeader title={t("adm_overview_title", "Admin overview")} description={t("adm_overview_desc", "A quick look at the whole platform and what needs your attention.")} />
+      <PageHeader title={t("adm_overview_title", "Admin overview")} description={data.school_year ? t("ov_desc", { year: data.school_year }) : t("ov_desc_no_year")} />
 
       {todo.length > 0 && (
         <div className="mb-6 space-y-2">
@@ -61,37 +63,29 @@ const OverviewPage = () => {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label={t("adm_users_real", "Real accounts")} value={data.users.real} hint={t("adm_active_n", "{{n}} active", { n: data.users.real_active })} />
-        <Stat
-          label={t("adm_slips", "Login slips")}
-          value={data.users.slips_used + data.users.slips_unused}
-          hint={t("adm_slips_hint", "{{u}} signed in, {{n}} never used", { u: data.users.slips_used, n: data.users.slips_unused })}
-        />
-        <Stat
-          label={t("adm_students", "Student profiles")}
-          value={data.users.students_real}
-          hint={t("adm_on_slip_n", "{{n}} still on a slip", { n: data.users.students - data.users.students_real })}
-        />
-        <Stat label={t("adm_families", "Families")} value={data.families.total} />
-        <Stat label={t("adm_upcoming_events", "Upcoming events")} value={data.events.upcoming} hint={t("adm_of_total", "of {{n}} total", { n: data.events.total })} />
-        <Stat label={t("adm_private_q", "Private questions")} value={data.qa.private_total} hint={t("adm_unanswered_n", "{{n}} unanswered", { n: data.qa.private_unanswered })} />
-        <Stat label={t("adm_public_pending", "Public questions to review")} value={data.qa.public_pending} />
-        {data.donations && (
-          <Stat
-            label={t("adm_donations", "Donations collected")}
-            value={`${Number(data.donations.collected).toLocaleString(undefined, { maximumFractionDigits: 2 })} ETB`}
-            hint={t("adm_donations_hint", "{{n}} confirmed, {{p}} pending", { n: data.donations.completed, p: data.donations.pending })}
-          />
-        )}
-        <Stat
-          label={t("adm_sms", "SMS this month")}
-          value={`${data.sms.sent_this_month} / ${data.sms.monthly_limit}`}
-          hint={data.sms.enabled ? t("adm_sms_on", "Switched on") : t("adm_sms_off", "Switched off")}
-        />
+      <h2 className="mb-3 text-sm font-semibold text-foreground">{t("ov_people")}</h2>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Stat to="/dashboard/admin/users" label={t("ov_members")} value={data.members.total} hint={t("ov_accounts_hint", { n: data.users.total, a: data.users.active })} />
+        <Stat to="/dashboard/admin/users" label={t("ov_no_grade")} value={data.members.no_grade} />
+        <Stat label={t("ov_at_risk")} value={data.members.at_risk} hint={t("ov_cases_hint", { n: data.followup.open })} />
+        <Stat to="/dashboard/admin/teachers" label={t("ov_teachers")} value={data.education.teachers} />
       </div>
 
-      <div className="mt-8"><EventInsightsPanel scope="all" /></div>
+      <h2 className="mb-3 mt-8 text-sm font-semibold text-foreground">{t("ov_learning")}</h2>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Stat to="/dashboard/admin/grades" label={t("ov_grades")} value={data.education.grades} />
+        <Stat label={t("ov_lessons")} value={data.education.lessons_taught} />
+        <Stat label={t("ov_rate")} value={data.education.attendance_rate === null ? "—" : `${data.education.attendance_rate}%`} />
+        <Stat label={t("ov_tests")} value={data.education.tests} />
+      </div>
+
+      <h2 className="mb-3 mt-8 text-sm font-semibold text-foreground">{t("ov_life")}</h2>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Stat to="/dashboard/admin/events" label={t("ov_events")} value={data.events.upcoming} hint={t("ov_events_hint", { n: data.events.published })} />
+        <Stat to="/dashboard/hymns" label={t("hy_title")} value={data.hymns} />
+        <Stat to="/dashboard/library" label={t("lib_title")} value={data.library} />
+        <Stat to="/dashboard/announcements" label={t("ov_notices")} value={data.announcements} />
+      </div>
 
       <h2 className="mb-3 mt-8 text-sm font-semibold text-foreground">{t("adm_users_by_role", "Users by role")}</h2>
       <Card>
