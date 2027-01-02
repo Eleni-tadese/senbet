@@ -67,7 +67,7 @@ const ReportsPage = () => {
   return (
     <div>
       <PageHeader title={t("rp_title")} description={t("rp_desc", { year: r.school_year ?? "—" })} actions={<button onClick={download} className="btn-outline px-4 py-2 text-sm">{t("rp_download")}</button>} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <Card title={t("rp_members")}>
           <Line label={t("rp_all")} value={r.members.total} />
           <Line label={t("rp_male")} value={r.members.male} />
