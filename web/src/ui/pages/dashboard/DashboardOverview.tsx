@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 import { etDate } from "../../lib/ethiopiaTime";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { api } from "../../lib/api";
 import { Card, StatsCard, SectionHeader } from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import EmptyState from "../../components/ui/EmptyState";
@@ -47,8 +46,6 @@ const DashboardOverview = () => {
   const [rate, setRate] = useState<number | null>(null);
   const [attendance, setAttendance] = useState<any[]>([]);
   const [loadingAttendance, setLoadingAttendance] = useState(true);
-  const [donationReminder, setDonationReminder] = useState(false);
-  const [donatedThisWeek, setDonatedThisWeek] = useState(false);
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -73,26 +70,6 @@ const DashboardOverview = () => {
         } finally {
           setLoadingAttendance(false);
         }
-
-        try {
-          const donations = await api.getDonations();
-          const now = new Date();
-          const dayOfWeek = now.getDay();
-          const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-          const weekStart = new Date(now);
-          weekStart.setDate(now.getDate() - diffToMonday);
-          weekStart.setHours(0, 0, 0, 0);
-
-          const hasWeeklyDonation = (donations || []).some((d: any) => {
-            const donatedDate = new Date(d.donated_at || d.payment?.created_at);
-            return (
-              d.fund_category === "Weekly Donation" &&
-              d.payment?.status === "COMPLETED" &&
-              donatedDate >= weekStart
-            );
-          });
-          setDonatedThisWeek(hasWeeklyDonation);
-        } catch {}
       } catch (error) {
         console.error("Failed to fetch dashboard data", error);
       } finally {
@@ -101,7 +78,6 @@ const DashboardOverview = () => {
     };
 
     if (user) fetchDashboardData();
-    setDonationReminder(new Date().getDay() === 4);
   }, [user]);
 
   const profile = user?.profile || ({} as any);
@@ -117,10 +93,10 @@ const DashboardOverview = () => {
   const attendanceRate = rate;
 
   const quickActions = [
-    { label: t("make_donation", "Make a Donation"), icon: FiHeart, to: "/dashboard/donations/give", color: "bg-success/10 text-success" },
+    { label: t("nav_contributions", "Contributions"), icon: FiHeart, to: "/dashboard/contributions", color: "bg-success/10 text-success" },
     { label: t("view_events", "View Events"), icon: FiCalendar, to: "/dashboard/events", color: "bg-primary/10 text-primary" },
     { label: t("service_group", "Service Group"), icon: FiBriefcase, to: "/dashboard/service", color: "bg-accent/10 text-accent-foreground" },
-    { label: t("qa_forum", "Q&A Forum"), icon: FiMessageCircle, to: "/dashboard/questions", color: "bg-warning/10 text-warning" },
+    { label: t("an_title"), icon: FiMessageCircle, to: "/dashboard/announcements", color: "bg-warning/10 text-warning" },
   ];
 
   return (
