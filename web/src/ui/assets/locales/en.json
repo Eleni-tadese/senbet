@@ -2597,5 +2597,19 @@
   "ov_life": "Life of the Sunday school",
   "ov_events": "Coming events",
   "ov_events_hint": "{{n}} published in all",
-  "ov_notices": "Announcements shown now"
+  "ov_notices": "Announcements shown now",
+  "pw_rules": "At least 8 characters, and not only numbers.",
+  "acc_desc_password": "Type your current password, then the new one twice.",
+  "acc_wrong_current": "The current password is not right.",
+  "fp_intro": "Write the email you sign in with. We send a link to it, and with the link you choose a new password.",
+  "fp_email": "Your email",
+  "fp_send": "Send me the link",
+  "fp_sending": "Sending...",
+  "fp_sent_title": "Look in your email",
+  "fp_sent": "If an account uses {{email}}, a link is on its way. It works for 30 minutes and only once. Look in the spam folder too.",
+  "fp_no_mail": "No email arrived, or you cannot open your email?",
+  "fp_bad_email": "This does not look like an email address.",
+  "fp_try_later": "It did not work. Check your internet and try again.",
+  "reset_bad_link": "This link is wrong, was already used, or is older than 30 minutes. Ask for a new one.",
+  "reset_ask_again": "Ask for a new link"
 }

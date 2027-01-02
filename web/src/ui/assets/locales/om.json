@@ -2597,5 +2597,19 @@
   "ov_life": "Jireenya mana barumsaa Sanbataa",
   "ov_events": "Sagantaawwan dhufan",
   "ov_events_hint": "Waliigala {{n}} ifa ta'an",
-  "ov_notices": "Beeksisa amma mul'atu"
+  "ov_notices": "Beeksisa amma mul'atu",
+  "pw_rules": "Yoo xiqqaate qubee 8; lakkoofsa qofa ta'uu hin qabu.",
+  "acc_desc_password": "Jecha icciitii amma jiru barreessaa, itti aansuun isa haaraa si'a lama barreessaa.",
+  "acc_wrong_current": "Jechi icciitii amma jiru sirrii miti.",
+  "fp_intro": "Imeelii ittiin seentan barreessaa. Hidhaa itti ergina; hidhaa sanaan jecha icciitii haaraa filattu.",
+  "fp_email": "Imeelii keessan",
+  "fp_send": "Hidhaa naaf ergi",
+  "fp_sending": "Ergaa jira...",
+  "fp_sent_title": "Imeelii keessan ilaalaa",
+  "fp_sent": "Yoo {{email}} herrega qabaate, hidhaan dhufaa jira. Daqiiqaa 30 qofaaf hojjeta, al tokko qofas ni tajaajila. Galmee spam illee ilaalaa.",
+  "fp_no_mail": "Imeeliin hin dhufne moo imeelii keessan banuu hin dandeessan?",
+  "fp_bad_email": "Kun teessoo imeelii hin fakkaatu.",
+  "fp_try_later": "Hin milkoofne. Intarneetii keessan mirkaneessaatii irra deebi'aa yaalaa.",
+  "reset_bad_link": "Hidhaan kun sirrii miti, duraan itti fayyadamameera, yookaan daqiiqaa 30 darbeera. Haaraa gaafadhaa.",
+  "reset_ask_again": "Hidhaa haaraa gaafadhaa"
 }
