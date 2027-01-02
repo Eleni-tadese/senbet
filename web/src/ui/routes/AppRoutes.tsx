@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import Layout from "../layouts/MainLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
 import HomePage from "../pages/home/HomePage";
@@ -98,6 +98,8 @@ export default function AppRoutes() {
               <Route path="contributions" element={<MyContributionsPage />} />
               <Route path="contributions-book" element={<ContributionsBookPage />} />
               <Route path="library" element={<LibraryPage />} />
+              {/* an address that does not exist (an old link, a typing mistake) goes to the first page */}
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
               {/* Role-specific admin routes: each page is reachable only by the role that uses it */}
               <Route element={<ProtectedRoute allowedRoles={["Super_admin"]} />}>
                 <Route path="admin" element={<AdminOverviewPage />} />
@@ -115,6 +117,8 @@ export default function AppRoutes() {
             </Route>
           </Route>
 
+          {/* an address that does not exist goes to the home page */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>
