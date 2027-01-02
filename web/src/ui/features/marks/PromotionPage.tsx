@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import axiosInstance from "../../lib/axios";
@@ -32,10 +32,16 @@ const PromotionPage = () => {
     axiosInstance.get<Named[]>("/api/levels/").then((r) => { setLevels(r.data); setLevelId((id) => id ?? r.data[0]?.id ?? null); }).catch(() => setFailed(true));
   }, []);
   const take = (data: List) => { setList(data); setChoice(Object.fromEntries(data.members.map((m) => [m.user.id, m.proposal ?? undefined]))); };
+  // Each request gets a number. When the grade is changed quickly, an older answer can arrive after a newer one;
+  // an answer that is not the newest is thrown away, so the list always belongs to the grade that is chosen.
+  const newest = useRef(0);
   const load = useCallback(() => {
     if (!levelId) return;
+    const mine = ++newest.current;
     setList(null);
-    axiosInstance.get<List>("/api/admin-console/promotion/", { params: { level: levelId, pass } }).then((r) => { take(r.data); setFailed(false); }).catch(() => setFailed(true));
+    axiosInstance.get<List>("/api/admin-console/promotion/", { params: { level: levelId, pass } })
+      .then((r) => { if (mine === newest.current) { take(r.data); setFailed(false); } })
+      .catch(() => { if (mine === newest.current) setFailed(true); });
   }, [levelId, pass]);
   useEffect(() => { load(); }, [load]);
 

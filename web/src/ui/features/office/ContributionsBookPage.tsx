@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import axiosInstance from "../../lib/axios";
@@ -26,9 +26,15 @@ const ContributionsBookPage = () => {
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
 
+  // When the month is changed quickly, an older answer can arrive after a newer one: only the newest answer is kept,
+  // so the book always shows the month that is chosen.
+  const newest = useRef(0);
   const load = useCallback(() => {
+    const mine = ++newest.current;
     setBook(null);
-    axiosInstance.get<Book>("/api/contributions/", { params: { year, month } }).then((r) => { setBook(r.data); setFailed(false); }).catch(() => setFailed(true));
+    axiosInstance.get<Book>("/api/contributions/", { params: { year, month } })
+      .then((r) => { if (mine === newest.current) { setBook(r.data); setFailed(false); } })
+      .catch(() => { if (mine === newest.current) setFailed(true); });
   }, [year, month]);
   useEffect(() => { load(); }, [load]);
   const shown = useMemo(() => (book?.rows ?? []).filter((r) => r.user.full_name.toLowerCase().includes(search.trim().toLowerCase())), [book, search]);
