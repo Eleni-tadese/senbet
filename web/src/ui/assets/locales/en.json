@@ -2611,5 +2611,9 @@
   "fp_bad_email": "This does not look like an email address.",
   "fp_try_later": "It did not work. Check your internet and try again.",
   "reset_bad_link": "This link is wrong, was already used, or is older than 30 minutes. Ask for a new one.",
-  "reset_ask_again": "Ask for a new link"
+  "reset_ask_again": "Ask for a new link",
+  "fp_resend": "Send again",
+  "fp_resend_in": "Send again in {{n}} s",
+  "fp_sent_again_title": "Sent again. Look in your email",
+  "fp_other_email": "Use another email"
 }

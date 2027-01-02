@@ -2611,5 +2611,9 @@
   "fp_bad_email": "Kun teessoo imeelii hin fakkaatu.",
   "fp_try_later": "Hin milkoofne. Intarneetii keessan mirkaneessaatii irra deebi'aa yaalaa.",
   "reset_bad_link": "Hidhaan kun sirrii miti, duraan itti fayyadamameera, yookaan daqiiqaa 30 darbeera. Haaraa gaafadhaa.",
-  "reset_ask_again": "Hidhaa haaraa gaafadhaa"
+  "reset_ask_again": "Hidhaa haaraa gaafadhaa",
+  "fp_resend": "Irra deebi'ii ergi",
+  "fp_resend_in": "Sekondii {{n}} booda irra deebi'ii ergi",
+  "fp_sent_again_title": "Irra deebi'amee ergameera. Imeelii keessan ilaalaa",
+  "fp_other_email": "Imeelii biraa fayyadami"
 }
