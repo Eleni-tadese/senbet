@@ -22,7 +22,7 @@ const Section = ({ title, hint, children }: { title: string; hint?: string; chil
   <section className="rounded-2xl border border-border p-4 sm:p-5">
     <h2 className="text-base font-semibold text-foreground">{title}</h2>
     {hint && <p className="mb-4 mt-0.5 text-sm text-muted-foreground">{hint}</p>}
-    <div className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${hint ? "" : "mt-4"}`}>{children}</div>
+    <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${hint ? "" : "mt-4"}`}>{children}</div>
   </section>
 );
 
@@ -168,7 +168,7 @@ const EditProfile = () => {
             {tick("is_deacon", t("prof_is_deacon"))}
           </Section>
 
-          <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
+          <button type="submit" disabled={isSubmitting} className="btn-primary mx-auto block w-full sm:w-auto sm:min-w-[240px] sm:px-10">
             {isSubmitting ? t("saving") : t("save_changes")}
           </button>
         </form>

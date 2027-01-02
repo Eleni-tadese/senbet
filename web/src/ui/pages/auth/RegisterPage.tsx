@@ -196,7 +196,7 @@ const RegisterPage = () => {
             </div>
             </div>
 
-            <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
+            <button type="submit" disabled={isSubmitting} className="btn-primary mx-auto block w-full sm:w-auto sm:min-w-[240px] sm:px-10">
               {isSubmitting ? t("creating_account") : t("create_account")}
             </button>
 
