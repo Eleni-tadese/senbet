@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { AuthUser } from "../../types";
 import { FiMenu, FiSettings } from "react-icons/fi";
-import { NotificationBell } from "../notifications/NotificationBell";
 import LanguageSelector from "../ui/LanguageSelector";
 import ProfilePicture from "../ui/ProfilePicture";
 
@@ -60,7 +59,6 @@ const DashboardTopNav = ({ user, onMenuClick, notifCount, onLogout }: DashboardT
 
         <div className="flex items-center gap-3">
           <LanguageSelector />
-          <NotificationBell iconClassName={iconButtonClass} />
           <Link to="/dashboard/profile" className={`hidden sm:block ${iconButtonClass}`} aria-label={t("ui_settings")}>
             <FiSettings className="h-5 w-5" />
           </Link>
