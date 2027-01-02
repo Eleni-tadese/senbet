@@ -85,6 +85,14 @@ test("the overview counts people and roles", async () => {
   assert.equal(overview.status, 200);
   assert.ok(overview.data.users.total >= 1);
   assert.ok(overview.data.users.by_role.SuperAdmin >= 1);
+  // this system's own numbers are there, and nothing of the old system
+  assert.equal(typeof overview.data.members.total, "number");
+  assert.equal(typeof overview.data.members.no_grade, "number");
+  assert.ok(overview.data.education.grades >= 14);
+  assert.equal(typeof overview.data.events.upcoming, "number");
+  assert.equal(typeof overview.data.followup.open, "number");
+  for (const old of ["families", "qa", "sms", "donations", "email"]) assert.equal(old in overview.data, false, old);
+  assert.equal(JSON.stringify(overview.data).includes("@"), false); // numbers only, no person
   const roles = await call("GET", "/api/admin-console/roles/", undefined, admin.access);
   assert.ok(roles.data.some((r: { name: string; label: string }) => r.name === "SuperAdmin" && r.label === "System administrator"));
 });
