@@ -6,8 +6,11 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 // So it cannot be made or changed by anybody else, it ends by itself after RESET_MINUTES,
 // and it works only once: after the password changes, the old signature no longer matches.
 export const RESET_MINUTES = 30;
-/** One email per account in this many minutes, so nobody can fill another person's inbox. */
-export const RESET_MAIL_GAP_MINUTES = 2;
+/** What the page tells the person: "you can ask again in this many seconds". */
+export const RESET_WAIT_SECONDS = 60;
+// One email per account in this time, so nobody can fill another person's inbox.
+// A little shorter than what the page shows, because the email goes out a moment after the page got its answer.
+const RESET_MAIL_GAP_SECONDS = RESET_WAIT_SECONDS - 10;
 
 function signature(userId: number, endsAt: number, passwordHash: string): string {
   const secret = process.env.AUTH_SECRET;
@@ -45,5 +48,5 @@ export function resetTokenIsGood(token: string, userId: number, passwordHash: st
 
 /** May a new reset email go to this account now? (lastSent = when the last one went) */
 export function mayMailAgain(lastSent: Date | null, now = Date.now()): boolean {
-  return !lastSent || now - lastSent.getTime() >= RESET_MAIL_GAP_MINUTES * 60_000;
+  return !lastSent || now - lastSent.getTime() >= RESET_MAIL_GAP_SECONDS * 1000;
 }

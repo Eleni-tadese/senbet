@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { makeResetToken, makeUid, mayMailAgain } from "@server/auth/reset-link";
+import { makeResetToken, makeUid, mayMailAgain, RESET_WAIT_SECONDS } from "@server/auth/reset-link";
 import { db } from "@server/db";
 import { detail, fieldErrors, readBody, text } from "@server/http";
 import { resetMail } from "@server/mail/reset-mail";
@@ -8,8 +8,9 @@ import { mailIsSetUp, sendMail, siteAddress } from "@server/mail/send";
 const SCHOOL = "Senbet";
 
 // GET /auth/users/reset_password/  : can this site send the link at all? (the page shows the office way when it cannot)
+// and how long the person waits before asking again
 export async function GET() {
-  return Response.json({ available: mailIsSetUp() });
+  return Response.json({ available: mailIsSetUp(), wait_seconds: RESET_WAIT_SECONDS });
 }
 
 // POST /auth/users/reset_password/  { email, language? }  : "I forgot my password".

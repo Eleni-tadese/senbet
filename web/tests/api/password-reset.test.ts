@@ -41,7 +41,7 @@ function linkParts(mail: Mail) {
 const signIn = (email: string, password: string) => call("POST", "/auth/jwt/create/", { username: email, password });
 
 test("the forgot-password answer is the same for a known and an unknown email", async () => {
-  assert.deepEqual((await call("GET", "/auth/users/reset_password/")).data, { available: true });
+  assert.deepEqual((await call("GET", "/auth/users/reset_password/")).data, { available: true, wait_seconds: 60 });
   const me = await signedIn();
   const stranger = newEmail();
   const known = await call("POST", "/auth/users/reset_password/", { email: me.email });
@@ -102,12 +102,22 @@ test("a link never opens another person's account", async () => {
   }
 });
 
-test("one email per account in two minutes, and none for a switched-off account", async () => {
+test("quick asks give one email, asking again after the wait gives a second one, and a switched-off account gets none", async () => {
   const me = await signedIn();
   for (let i = 0; i < 3; i++) assert.equal((await call("POST", "/auth/users/reset_password/", { email: me.email })).status, 204);
   await mailFor(me.email);
   await wait(4000); // time for a wrong second email to show up
   assert.equal(mailsTo(me.email).length, 1);
+  // "Send again" after the wait: a second email, and its link works
+  await wait(52_000);
+  assert.equal((await call("POST", "/auth/users/reset_password/", { email: me.email })).status, 204);
+  const both = await mailFor(me.email, 2);
+  assert.equal(both.length, 2);
+  const { uid, token } = linkParts(both[1]);
+  assert.equal((await call("POST", "/auth/users/reset_password_confirm/", { uid, token, new_password: NEW })).status, 204);
+  // the first email's link died with the change
+  const first = linkParts(both[0]);
+  assert.equal((await call("POST", "/auth/users/reset_password_confirm/", { uid: first.uid, token: first.token, new_password: "Third-pass-2028" })).status, 400);
 
   const off = await signedIn();
   await sql(`UPDATE "users" SET "is_active" = false WHERE "email" = $1`, [off.email]);

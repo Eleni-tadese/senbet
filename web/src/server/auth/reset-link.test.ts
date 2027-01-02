@@ -42,8 +42,8 @@ test("a changed or made-up link is refused", () => {
   }
 });
 
-test("one email per account in two minutes", () => {
+test("one email per account in a minute", () => {
   assert.equal(mayMailAgain(null, NOW), true);
-  assert.equal(mayMailAgain(new Date(NOW - 1 * MINUTE), NOW), false);
-  assert.equal(mayMailAgain(new Date(NOW - 3 * MINUTE), NOW), true);
+  assert.equal(mayMailAgain(new Date(NOW - 20_000), NOW), false);
+  assert.equal(mayMailAgain(new Date(NOW - 1 * MINUTE), NOW), true);
 });
