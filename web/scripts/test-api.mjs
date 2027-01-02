@@ -3,7 +3,9 @@
 //   npm run test:api -- --no-build   the same, but reuse the last build
 //   TEST_FILES="events profile"      run only tests/api/events.test.ts and profile.test.ts (after a network drop)
 import { spawn, spawnSync } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { parse } from "dotenv";
 
 const PORT = "3101";
@@ -28,6 +30,12 @@ const env = {
   CLOUDINARY_CLOUD_NAME: "",
   CLOUDINARY_API_KEY: "",
   CLOUDINARY_API_SECRET: "",
+  // Tests never send real email: each email is written to a file in this folder, which is removed at the end.
+  MAIL_OUTBOX_DIR: mkdtempSync(path.join(tmpdir(), "senbet-test-mail-")),
+  SMTP_HOST: "",
+  SMTP_USER: "",
+  SMTP_PASS: "",
+  SITE_URL: "",
 };
 const node = process.execPath;
 const run = (args, label) => {
@@ -60,7 +68,7 @@ const server = spawn(node, ["node_modules/next/dist/bin/next", "start", "-p", PO
 let log = "";
 server.stdout.on("data", (d) => (log += d));
 server.stderr.on("data", (d) => (log += d));
-const stop = () => { try { server.kill(); } catch {} };
+const stop = () => { try { server.kill(); } catch {} try { rmSync(env.MAIL_OUTBOX_DIR, { recursive: true, force: true }); } catch {} };
 process.on("exit", stop);
 
 const ready = async () => {
