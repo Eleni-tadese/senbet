@@ -26,6 +26,8 @@ model User {
   isActive   Boolean   @default(true) @map("is_active")
   lastLogin  DateTime? @map("last_login") @db.Timestamptz(6)
   dateJoined DateTime  @default(now()) @map("date_joined") @db.Timestamptz(6)
+  /// when the last "forgot password" email went to this person (one email per two minutes)
+  resetMailAt DateTime? @map("reset_mail_at") @db.Timestamptz(6)
 
   roles   UserRole[]
   profile MemberProfile?
