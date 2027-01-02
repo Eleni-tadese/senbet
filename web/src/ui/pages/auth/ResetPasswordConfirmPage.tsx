@@ -66,7 +66,7 @@ const ResetPasswordConfirmPage = () => {
 
     setIsSubmitting(true);
     try {
-      await api.requestPasswordResetConfirm(uid, token, formData.new_password, formData.confirm_password);
+      await api.requestPasswordResetConfirm(uid, token, formData.new_password);
       Swal.fire({
         icon: "success",
         title: t("reset_success_title"),
@@ -80,7 +80,7 @@ const ResetPasswordConfirmPage = () => {
       Swal.fire({
         icon: "error",
         title: t("reset_failed_title"),
-        text: error?.response?.data?.detail || error.message || t("reset_failed_text"),
+        text: error?.response?.data?.token ? t("reset_bad_link") : String(error?.response?.data?.new_password?.[0] ?? t("reset_failed_text")),
         confirmButtonColor: "#fbbf24",
         background: "#142850",
         color: "#fff",
@@ -177,6 +177,10 @@ const ResetPasswordConfirmPage = () => {
                 className="text-primary hover:text-primary-light font-medium transition"
               >
                 {t("reset_back_login")}
+              </Link>
+              <span className="mx-2 text-muted-foreground">·</span>
+              <Link to="/forgot-password" className="text-primary hover:text-primary-light font-medium transition">
+                {t("reset_ask_again")}
               </Link>
             </div>
           </form>

@@ -150,24 +150,16 @@ export const api = {
       throw error;
     }
   },
-  requestPasswordReset: async (email: string) => {
-    await axiosInstance.post('/auth/users/reset_password/', { email });
-    return { success: true };
+  // "I forgot my password": can the site send the link, ask for it, and use it
+  canResetByEmail: async (): Promise<boolean> =>
+    Boolean((await axiosInstance.get('/auth/users/reset_password/')).data?.available),
+
+  requestPasswordReset: async (email: string, language: string) => {
+    await axiosInstance.post('/auth/users/reset_password/', { email, language });
   },
 
-  requestPasswordResetConfirm: async (
-    uid: string,
-    token: string,
-    new_password: string,
-    re_new_password: string
-  ) => {
-    await axiosInstance.post('/auth/users/reset_password_confirm/', {
-      uid,
-      token,
-      new_password,
-      re_new_password,
-    });
-    return { success: true };
+  requestPasswordResetConfirm: async (uid: string, token: string, new_password: string) => {
+    await axiosInstance.post('/auth/users/reset_password_confirm/', { uid, token, new_password });
   },
 
   updateProfile: async (profileData: Record<string, any>) => {
@@ -176,13 +168,7 @@ export const api = {
     return response.data;
   },
 
-  // the signed-in person's own email and password page
-  getAccountStatus: async () => (await axiosInstance.get('/api/account/status/')).data,
-  requestEmailCode: async (email: string, currentPassword: string) =>
-    (await axiosInstance.post('/api/account/email-code/', { email, current_password: currentPassword })).data,
-  saveNames: async (names: { first_name: string; middle_name: string; last_name: string; gender: string }) =>
-    (await axiosInstance.post('/api/account/names/', names)).data,
-  confirmEmail: async (code: string) => (await axiosInstance.post('/api/account/confirm-email/', { code })).data,
+  // the signed-in person changes their own password
   changePassword: async (currentPassword: string, newPassword: string) =>
     (await axiosInstance.post('/api/account/change-password/', { current_password: currentPassword, new_password: newPassword })).data,
 };
