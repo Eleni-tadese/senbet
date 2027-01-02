@@ -151,8 +151,10 @@ export const api = {
     }
   },
   // "I forgot my password": can the site send the link, ask for it, and use it
-  canResetByEmail: async (): Promise<boolean> =>
-    Boolean((await axiosInstance.get('/auth/users/reset_password/')).data?.available),
+  canResetByEmail: async (): Promise<{ available: boolean; waitSeconds: number }> => {
+    const { data } = await axiosInstance.get('/auth/users/reset_password/');
+    return { available: Boolean(data?.available), waitSeconds: Number(data?.wait_seconds) || 60 };
+  },
 
   requestPasswordReset: async (email: string, language: string) => {
     await axiosInstance.post('/auth/users/reset_password/', { email, language });
